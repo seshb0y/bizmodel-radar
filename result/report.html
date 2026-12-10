@@ -30,6 +30,17 @@ th{background:#fafaf7;font-weight:600}
 ul{margin:2px 0;padding-left:18px}a{color:var(--accent)}
 details summary{cursor:pointer;color:var(--accent)}
 button{font:inherit;padding:5px 12px;border:1px solid var(--line);background:var(--card);border-radius:6px;cursor:pointer}
+.pill{display:inline-block;min-width:52px;text-align:center;font-weight:700;border-radius:8px;padding:2px 8px;font-size:17px}
+.s-hi{background:#dff3e6;color:#156c39}.s-mid{background:#fdf1d6;color:#8a5a00}.s-lo{background:#fbe1df;color:#9b211a}
+.top3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0 6px}
+.lead{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none;color:inherit;display:block}
+.lead:hover{border-color:var(--accent)}.lead .place{font-size:12px;color:var(--muted);text-transform:none}
+.lead h4{margin:4px 0 2px;font-size:16px}.lead p{margin:6px 0 0;font-size:13px;color:var(--muted)}
+.ex{font-size:13px;color:var(--muted)}.ex b{color:var(--ink)}
+td.x{background:#fdecea}td.ok{color:var(--ok)}
+.ico{font-weight:700;font-size:15px}
+.section-note{margin:-4px 0 10px}
+@media(max-width:700px){.top3{grid-template-columns:1fr}}
 @media(max-width:700px){.grid{grid-template-columns:1fr}}
 </style>
 </head>
@@ -38,9 +49,10 @@ button{font:inherit;padding:5px 12px;border:1px solid var(--line);background:var
 
 
 
+
 <h1>Радар бизнес-моделей</h1>
 <p class="muted">Рейтинг — по оценке вероятности за 3 месяца запустить тест, проверить спрос и получить первую оплату.
-Прогон 10.12.2026 03:42. Кандидатов система нашла сама в открытом интернете.</p>
+Прогон 10.12.2026 11:17. Кандидатов система нашла сама в открытом интернете.</p>
 <div class="stats">
   <div class="stat"><b>30</b>проверено моделей</div>
   <div class="stat"><b>12</b>прошли все 5 критериев</div>
@@ -50,47 +62,58 @@ button{font:inherit;padding:5px 12px;border:1px solid var(--line);background:var
 <p class="small muted">Отсеяны по критериям (у модели может сработать несколько):
 1. Онлайн без лицензии — 16; 2. Повторные деньги — 4; 3. Без чужих денег — 12; 4. Не трейдинг/госуслуги — 1.</p>
 
+<div class="top3"><a class="lead" href="#gizmo">
+<span class="place">1 место · балл</span> <span class="pill s-hi">3.34</span>
+<h4>AI-платформа для обучения и подготовки к экзаменам для студентов</h4><span class="ex">пример: <b>Gizmo</b> · Глобальный</span>
+<p>сильные стороны: короткий цикл продажи (5 из 5), скорость MVP (4 из 5); слабое место: мало рисков (1.3 из 5)</p></a><a class="lead" href="#preply">
+<span class="place">2 место · балл</span> <span class="pill s-hi">3.12</span>
+<h4>Онлайн-платформа для поиска репетиторов и изучения иностранных языков для частных лиц</h4><span class="ex">пример: <b>Preply</b> · Глобальный</span>
+<p>сильные стороны: короткий цикл продажи (5 из 5), скорость MVP (4 из 5); слабое место: мало рисков (1 из 5)</p></a><a class="lead" href="#fanvue">
+<span class="place">3 место · балл</span> <span class="pill s-hi">3.01</span>
+<h4>Платформа для авторов контента, позволяющая монетизировать аудиторию через...</h4><span class="ex">пример: <b>Fanvue</b> · Глобальный</span>
+<p>сильные стороны: короткий цикл продажи (5 из 5), скорость MVP (4 из 5); слабое место: канал первых клиентов (2 из 5)</p></a></div>
+
 <h2>Рейтинг</h2>
 <p><button id="flip">Показать от слабой к сильной</button> <span class="muted small">Место 1 — самая перспективная. Клик по названию — карточка.</span></p>
 <table id="rating">
-<thead><tr><th>Место</th><th>Модель</th><th>Балл из 5</th><th>Почему здесь</th><th>Где сломается</th></tr></thead>
+<thead><tr><th>Место</th><th>Модель и пример компании</th><th>Балл из 5</th><th>Почему здесь</th><th>Где сломается</th></tr></thead>
 <tbody>
 
-<tr><td class="num">1</td><td><a href="#gizmo"><b>Gizmo</b></a><br><span class="small muted">Глобальный</span></td>
-<td class="num">3.34</td><td class="small">тянут вверх: короткий цикл продажи (5), скорость mvp (4); тянет вниз: риски (обратная шкала) (1.33)</td><td class="small">Получение доверия пользователей, так как рынок EdTech перенасыщен AI-решениями, и студенты крайне скептичны к новым инструментам без доказанной эффективности.</td></tr>
+<tr><td class="num">1</td><td><a href="#gizmo">AI-платформа для обучения и подготовки к экзаменам для студентов</a><br><span class="ex">пример: <b>Gizmo</b> · Глобальный</span></td>
+<td><span class="pill s-hi">3.34</span></td><td class="small">сильные стороны: короткий цикл продажи (5 из 5), скорость MVP (4 из 5); слабое место: мало рисков (1.3 из 5)</td><td class="small">Получение доверия пользователей, так как рынок EdTech перенасыщен AI-решениями, и студенты крайне скептичны к новым инструментам без доказанной эффективности.</td></tr>
 
-<tr><td class="num">2</td><td><a href="#preply"><b>Preply</b></a><br><span class="small muted">Глобальный</span></td>
-<td class="num">3.12</td><td class="small">тянут вверх: короткий цикл продажи (5), скорость mvp (4); тянет вниз: риски (обратная шкала) (1.0)</td><td class="small">Тест скорее всего сломается на этапе привлечения первых платящих клиентов из-за экстремально высокой конкуренции с устоявшимися гигантами вроде Preply и Italki.</td></tr>
+<tr><td class="num">2</td><td><a href="#preply">Онлайн-платформа для поиска репетиторов и изучения иностранных языков для частных лиц</a><br><span class="ex">пример: <b>Preply</b> · Глобальный</span></td>
+<td><span class="pill s-hi">3.12</span></td><td class="small">сильные стороны: короткий цикл продажи (5 из 5), скорость MVP (4 из 5); слабое место: мало рисков (1 из 5)</td><td class="small">Тест скорее всего сломается на этапе привлечения первых платящих клиентов из-за экстремально высокой конкуренции с устоявшимися гигантами вроде Preply и Italki.</td></tr>
 
-<tr><td class="num">3</td><td><a href="#fanvue"><b>Fanvue</b></a><br><span class="small muted">Глобальный</span></td>
-<td class="num">3.01</td><td class="small">тянут вверх: короткий цикл продажи (5), скорость mvp (4); тянет вниз: канал первых клиентов (2)</td><td class="small">Привлечение первых авторов, так как рынок высококонкурентен и требует значительных маркетинговых затрат для переманивания создателей контента с устоявшихся площадок.</td></tr>
+<tr><td class="num">3</td><td><a href="#fanvue">Платформа для авторов контента, позволяющая монетизировать аудиторию через платные подписки.</a><br><span class="ex">пример: <b>Fanvue</b> · Глобальный</span></td>
+<td><span class="pill s-hi">3.01</span></td><td class="small">сильные стороны: короткий цикл продажи (5 из 5), скорость MVP (4 из 5); слабое место: канал первых клиентов (2 из 5)</td><td class="small">Привлечение первых авторов, так как рынок высококонкурентен и требует значительных маркетинговых затрат для переманивания создателей контента с устоявшихся площадок.</td></tr>
 
-<tr><td class="num">4</td><td><a href="#whop"><b>Whop</b></a><br><span class="small muted">Глобальный</span></td>
-<td class="num">2.98</td><td class="small">тянут вверх: короткий цикл продажи (5), скорость mvp (4); тянет вниз: риски (обратная шкала) (1.0)</td><td class="small">Привлечение первых создателей контента, так как рынок перенасыщен крупными игроками (Gumroad, Whop) и требует высокого доверия к новой платформе.</td></tr>
+<tr><td class="num">4</td><td><a href="#whop">Платформа для продажи цифровых продуктов и доступа к закрытым сообществам.</a><br><span class="ex">пример: <b>Whop</b> · Глобальный</span></td>
+<td><span class="pill s-mid">2.98</span></td><td class="small">сильные стороны: короткий цикл продажи (5 из 5), скорость MVP (4 из 5); слабое место: мало рисков (1 из 5)</td><td class="small">Привлечение первых создателей контента, так как рынок перенасыщен крупными игроками (Gumroad, Whop) и требует высокого доверия к новой платформе.</td></tr>
 
-<tr><td class="num">5</td><td><a href="#capacity"><b>Capacity</b></a><br><span class="small muted">США</span></td>
-<td class="num">2.85</td><td class="small">тянут вверх: скорость mvp (4); тянет вниз: короткий цикл продажи (2)</td><td class="small">Получение доверия клиентов, так как рынок перенасыщен AI-решениями и бизнес опасается передавать поддержку критически важных процессов сторонним агентам.</td></tr>
+<tr><td class="num">5</td><td><a href="#capacity">Платформа автоматизации поддержки на базе AI-агентов</a><br><span class="ex">пример: <b>Capacity</b> · США</span></td>
+<td><span class="pill s-mid">2.85</span></td><td class="small">сильные стороны: скорость MVP (4 из 5); слабое место: короткий цикл продажи (2 из 5)</td><td class="small">Получение доверия клиентов, так как рынок перенасыщен AI-решениями и бизнес опасается передавать поддержку критически важных процессов сторонним агентам.</td></tr>
 
-<tr><td class="num">6</td><td><a href="#sarvam-ai"><b>Sarvam AI</b></a><br><span class="small muted">Индия</span></td>
-<td class="num">2.39</td><td class="small">тянет вниз: короткий цикл продажи (2)</td><td class="small">Получение доверия крупных корпоративных клиентов, так как рынок уже насыщен игроками вроде Sarvam AI и государственными инициативами типа BharatGen.</td></tr>
+<tr><td class="num">6</td><td><a href="#sarvam-ai">Разработка моделей искусственного интеллекта для индийских языков</a><br><span class="ex">пример: <b>Sarvam AI</b> · Индия</span></td>
+<td><span class="pill s-mid">2.39</span></td><td class="small">слабое место: короткий цикл продажи (2 из 5)</td><td class="small">Получение доверия крупных корпоративных клиентов, так как рынок уже насыщен игроками вроде Sarvam AI и государственными инициативами типа BharatGen.</td></tr>
 
-<tr><td class="num">7</td><td><a href="#retell"><b>Retell</b></a><br><span class="small muted">США</span></td>
-<td class="num">2.38</td><td class="small">тянет вниз: короткий цикл продажи (2)</td><td class="small">Получение доверия клиентов, так как рынок перенасыщен игроками, предлагающими критически важные решения для клиентского сервиса.</td></tr>
+<tr><td class="num">7</td><td><a href="#retell">Решение для оркестрации AI-агентов в голосовых коммуникациях</a><br><span class="ex">пример: <b>Retell</b> · США</span></td>
+<td><span class="pill s-mid">2.38</span></td><td class="small">слабое место: короткий цикл продажи (2 из 5)</td><td class="small">Получение доверия клиентов, так как рынок перенасыщен игроками, предлагающими критически важные решения для клиентского сервиса.</td></tr>
 
-<tr><td class="num">8</td><td><a href="#pulley"><b>Pulley</b></a><br><span class="small muted">США</span></td>
-<td class="num">2.3</td><td class="small">тянет вниз: скорость mvp (2)</td><td class="small">Получение доверия и интеграция в консервативные процессы девелоперов, так как ошибки в разрешительной документации несут высокие юридические и финансовые риски.</td></tr>
+<tr><td class="num">8</td><td><a href="#pulley">AI-платформа для автоматизации процессов получения разрешений на строительство</a><br><span class="ex">пример: <b>Pulley</b> · США</span></td>
+<td><span class="pill s-mid">2.3</span></td><td class="small">слабое место: скорость MVP (2 из 5)</td><td class="small">Получение доверия и интеграция в консервативные процессы девелоперов, так как ошибки в разрешительной документации несут высокие юридические и финансовые риски.</td></tr>
 
-<tr><td class="num">9</td><td><a href="#glean"><b>Glean</b></a><br><span class="small muted">США</span></td>
-<td class="num">2.2</td><td class="small">тянет вниз: скорость mvp (2)</td><td class="small">Получение доверия корпоративных клиентов, так как работа с внутренними данными компании требует высокого уровня безопасности и интеграций, которые сложно реализовать в MVP.</td></tr>
+<tr><td class="num">9</td><td><a href="#glean">Платформа для поиска и управления корпоративными знаниями</a><br><span class="ex">пример: <b>Glean</b> · США</span></td>
+<td><span class="pill s-lo">2.2</span></td><td class="small">слабое место: скорость MVP (2 из 5)</td><td class="small">Получение доверия корпоративных клиентов, так как работа с внутренними данными компании требует высокого уровня безопасности и интеграций, которые сложно реализовать в MVP.</td></tr>
 
-<tr><td class="num">10</td><td><a href="#legora"><b>Legora</b></a><br><span class="small muted">США</span></td>
-<td class="num">1.99</td><td class="small">тянет вниз: короткий цикл продажи (1)</td><td class="small">Получение доверия корпоративных клиентов, так как enterprise-сегмент требует строгих проверок безопасности, комплаенса и доказанной эффективности, что сложно обеспечить на этапе MVP.</td></tr>
+<tr><td class="num">10</td><td><a href="#legora">AI-платформа для корпоративного бизнеса</a><br><span class="ex">пример: <b>Legora</b> · США</span></td>
+<td><span class="pill s-lo">1.99</span></td><td class="small">слабое место: короткий цикл продажи (1 из 5)</td><td class="small">Получение доверия корпоративных клиентов, так как enterprise-сегмент требует строгих проверок безопасности, комплаенса и доказанной эффективности, что сложно обеспечить на этапе MVP.</td></tr>
 
-<tr><td class="num">11</td><td><a href="#prime-intellect"><b>Prime Intellect</b></a><br><span class="small muted">Глобальный</span></td>
-<td class="num">1.93</td><td class="small">тянет вниз: короткий цикл продажи (1)</td><td class="small">Получение доверия корпоративных клиентов, так как продажа инфраструктурных решений для ИИ требует длительного цикла согласования безопасности и комплаенса.</td></tr>
+<tr><td class="num">11</td><td><a href="#prime-intellect">Платформа с вычислительными мощностями и инструментами для создания ИИ-агентов.</a><br><span class="ex">пример: <b>Prime Intellect</b> · Глобальный</span></td>
+<td><span class="pill s-lo">1.93</span></td><td class="small">слабое место: короткий цикл продажи (1 из 5)</td><td class="small">Получение доверия корпоративных клиентов, так как продажа инфраструктурных решений для ИИ требует длительного цикла согласования безопасности и комплаенса.</td></tr>
 
-<tr><td class="num">12</td><td><a href="#veeva"><b>Veeva</b></a><br><span class="small muted">США</span></td>
-<td class="num">1.78</td><td class="small">тянет вниз: короткий цикл продажи (1)</td><td class="small">Получение доверия, так как фармацевтический сектор требует строгого соответствия регуляторным нормам (FDA/HIPAA) и длительного цикла проверки безопасности, что невозможно реализовать за 3 месяца.</td></tr>
+<tr><td class="num">12</td><td><a href="#veeva">Облачное программное обеспечение для фармацевтической и биотехнологической индустрии</a><br><span class="ex">пример: <b>Veeva</b> · США</span></td>
+<td><span class="pill s-lo">1.78</span></td><td class="small">слабое место: короткий цикл продажи (1 из 5)</td><td class="small">Получение доверия, так как фармацевтический сектор требует строгого соответствия регуляторным нормам (FDA/HIPAA) и длительного цикла проверки безопасности, что невозможно реализовать за 3 месяца.</td></tr>
 
 </tbody></table>
 
@@ -102,10 +125,10 @@ button{font:inherit;padding:5px 12px;border:1px solid var(--line);background:var
 <span class="badge m-нужен">нужен человек</span> источники спорят</p>
 
 <div class="card" id="gizmo">
-<div class="head"><h3>1. Gizmo</h3><span><span class="num">3.34</span> <span class="muted">из 5</span></span></div>
-<div class="small muted">Место 1 из 12: тянут вверх: короткий цикл продажи (5), скорость mvp (4); тянет вниз: риски (обратная шкала) (1.33)</div>
+<div class="head"><h3>1. AI-платформа для обучения и подготовки к экзаменам для студентов</h3><span><span class="pill s-hi">3.34</span> <span class="muted">из 5</span></span></div>
+<div class="ex">пример компании: <b>Gizmo</b></div>
+<div class="small muted">Место 1 из 12: сильные стороны: короткий цикл продажи (5 из 5), скорость MVP (4 из 5); слабое место: мало рисков (1.3 из 5)</div>
 <div class="grid">
-<div>Модель</div><div>AI-платформа для обучения и подготовки к экзаменам для студентов</div>
 <div>На чём зарабатывает</div><div>AI-платформа для персонализированной подготовки студентов к экзаменам с использованием адаптивного контента.<br><span class="small">Ежемесячная или годовая подписка через платежный шлюз (Stripe/Paddle).</span></div>
 <div>Формат выручки</div><div>подписка</div>
 <div>Кто клиент</div><div>Студенты</div>
@@ -114,11 +137,11 @@ button{font:inherit;padding:5px 12px;border:1px solid var(--line);background:var
 <div>Откуда узнали</div><div><a href="https://angelinvestorsnetwork.com/startups/series-a-ai-native-ed-tech-startup-funding-2026" target="_blank" rel="noopener">https://angelinvestorsnetwork.com/startups/series-a-ai-native-ed-te...</a> · May 9, 2026</div>
 <div>Аналог $300 млн+</div><div>Quizlet — Оценка компании превышает $1 млрд (статус единорога с 2020 года).<br><span class="badge m-суждение">суждение модели</span>
 <span class="muted small">уверенность: низкая</span></div>
-<div>Критерии отбора</div><div><table class="small"><tr><td>1. Онлайн без лицензии</td><td><span class="yes">да</span></td><td>Модель представляет собой чистое программное обеспечение (SaaS), не требующее лицензирования или физической инфраструктуры.<br><span class="badge m-суждение">суждение модели</span>
-<span class="muted small">уверенность: низкая</span></td></tr><tr><td>2. Повторные деньги</td><td><span class="yes">да</span></td><td>Модель основана на подписочной системе оплаты, что обеспечивает регулярный доход от пользователей.<br><span class="badge m-суждение">суждение модели</span>
-<span class="muted small">уверенность: низкая</span></td></tr><tr><td>3. Без чужих денег</td><td><span class="yes">да</span></td><td>Платформа является образовательным софтом и не предполагает хранения средств клиентов или кредитования.<br><span class="badge m-суждение">суждение модели</span>
-<span class="muted small">уверенность: низкая</span></td></tr><tr><td>4. Не трейдинг/госуслуги</td><td><span class="yes">да</span></td><td>Сервис является образовательным инструментом и не связан с финансовыми рынками или государственными закупками.<br><span class="badge m-суждение">суждение модели</span>
-<span class="muted small">уверенность: низкая</span></td></tr><tr><td>5. Аналог $300 млн+</td><td><span class="yes">да</span></td><td>На рынке существуют крупные игроки в сфере EdTech с подписочной моделью, такие как Quizlet, чья оценка значительно превышает $300 млн.<br><span class="badge m-суждение">суждение модели</span>
+<div>Критерии отбора</div><div><table class="small"><tr><td>1. Онлайн без лицензии</td><td><span class="yes ico">✓</span></td><td>Модель представляет собой чистое программное обеспечение (SaaS), не требующее лицензирования или физической инфраструктуры.<br><span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span></td></tr><tr><td>2. Повторные деньги</td><td><span class="yes ico">✓</span></td><td>Модель основана на подписочной системе оплаты, что обеспечивает регулярный доход от пользователей.<br><span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span></td></tr><tr><td>3. Без чужих денег</td><td><span class="yes ico">✓</span></td><td>Платформа является образовательным софтом и не предполагает хранения средств клиентов или кредитования.<br><span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span></td></tr><tr><td>4. Не трейдинг/госуслуги</td><td><span class="yes ico">✓</span></td><td>Сервис является образовательным инструментом и не связан с финансовыми рынками или государственными закупками.<br><span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span></td></tr><tr><td>5. Аналог $300 млн+</td><td><span class="yes ico">✓</span></td><td>На рынке существуют крупные игроки в сфере EdTech с подписочной моделью, такие как Quizlet, чья оценка значительно превышает $300 млн.<br><span class="badge m-суждение">суждение модели</span>
 <span class="muted small">уверенность: низкая</span></td></tr></table></div>
 <div>Оценка шансов</div><div><table class="small">
 <tr><td>Скорость MVP <span class="muted">· вес 25</span></td><td><b>4</b><div class="bar"><i style="width:80.0%"></i></div></td>
@@ -133,9 +156,9 @@ button{font:inherit;padding:5px 12px;border:1px solid var(--line);background:var
 </td></tr><tr><td>Незанятая ниша <span class="muted">· вес 15</span></td><td><b>2</b><div class="bar"><i style="width:40.0%"></i></div></td>
 <td>Рынок AI в образовании растет быстро, но крайне конкурентен, что затрудняет поиск свободной ниши без узкой специализации.<br><span class="badge m-первоисточник">первоисточник</span>
 <span class="muted small">уверенность: средняя · 2026-02-24</span> <a class="small" href="https://www.insightaceanalytic.com/report/ai-in-personalized-learning-and-education-technology-market/2692" target="_blank" rel="noopener">источник</a>
-</td></tr><tr><td>Риски (обратная шкала) <span class="muted">· вес 10</span></td><td><b>1.33</b><div class="bar"><i style="width:27.0%"></i></div></td>
+</td></tr><tr><td>Мало рисков <span class="muted">· вес 10</span></td><td><b>1.33</b><div class="bar"><i style="width:27.0%"></i></div></td>
 <td><span class="muted">из рисков критика</span>
-</td></tr><tr><td>Уверенность данных <span class="muted">· вес 10</span></td><td><b>3.11</b><div class="bar"><i style="width:62.0%"></i></div></td>
+</td></tr><tr><td>Подтверждённость данных <span class="muted">· вес 10</span></td><td><b>3.11</b><div class="bar"><i style="width:62.0%"></i></div></td>
 <td><span class="muted">доля утверждений с подтверждённым источником</span></td></tr>
 </table></div>
 <div>Главные риски</div><div><ul class="small">
@@ -161,23 +184,23 @@ button{font:inherit;padding:5px 12px;border:1px solid var(--line);background:var
 </div></div>
 
 <div class="card" id="preply">
-<div class="head"><h3>2. Preply</h3><span><span class="num">3.12</span> <span class="muted">из 5</span></span></div>
-<div class="small muted">Место 2 из 12: тянут вверх: короткий цикл продажи (5), скорость mvp (4); тянет вниз: риски (обратная шкала) (1.0)</div>
+<div class="head"><h3>2. Онлайн-платформа для поиска репетиторов и изучения иностранных языков для частных лиц</h3><span><span class="pill s-hi">3.12</span> <span class="muted">из 5</span></span></div>
+<div class="ex">пример компании: <b>Preply</b></div>
+<div class="small muted">Место 2 из 12: сильные стороны: короткий цикл продажи (5 из 5), скорость MVP (4 из 5); слабое место: мало рисков (1 из 5)</div>
 <div class="grid">
-<div>Модель</div><div>Онлайн-платформа для поиска репетиторов и изучения иностранных языков для частных лиц</div>
 <div>На чём зарабатывает</div><div>Создание маркетплейса для соединения частных репетиторов иностранных языков с учениками на глобальном рынке.<br><span class="small">Комиссия с каждой транзакции за проведенный урок.</span></div>
 <div>Формат выручки</div><div>комиссия с операций</div>
 <div>Кто клиент</div><div>Частные лица</div>
 <div>Рынок</div><div>Глобальный</div>
 <div>Где точка отказа</div><div class="fail">Тест скорее всего сломается на этапе привлечения первых платящих клиентов из-за экстремально высокой конкуренции с устоявшимися гигантами вроде Preply и Italki.</div>
-<div>Откуда узнали</div><div><a href="https://www.startupsraised.com/top/biggest-edtech-funding-rounds-2026" target="_blank" rel="noopener">https://www.startupsraised.com/top/biggest-edtech-funding-rounds-2026</a> · 5 days ago</div>
+<div>Откуда узнали</div><div><a href="https://www.startupsraised.com/top/biggest-edtech-funding-rounds-2026" target="_blank" rel="noopener">https://www.startupsraised.com/top/biggest-edtech-funding-rounds-2026</a> · 2026-12-05</div>
 <div>Аналог $300 млн+</div><div>Preply — 1.2 миллиарда долларов<br><span class="badge m-первоисточник">первоисточник</span>
 <span class="muted small">уверенность: высокая · 2026-11-21</span> <a class="small" href="https://tracxn.com/d/companies/preply/__NM3YeXRszSNk2UeGjGPFYxh0PCylpf6iBMYNRoUxW48" target="_blank" rel="noopener">источник</a></div>
-<div>Критерии отбора</div><div><table class="small"><tr><td>1. Онлайн без лицензии</td><td><span class="yes">да</span></td><td>Модель представляет собой маркетплейс услуг, не требующий лицензирования или физической инфраструктуры.<br><span class="badge m-суждение">суждение модели</span>
-<span class="muted small">уверенность: низкая</span></td></tr><tr><td>2. Повторные деньги</td><td><span class="yes">да</span></td><td>Изучение языков предполагает долгосрочное обучение и регулярную покупку пакетов уроков одним клиентом.<br><span class="badge m-суждение">суждение модели</span>
-<span class="muted small">уверенность: низкая</span></td></tr><tr><td>3. Без чужих денег</td><td><span class="yes">да</span></td><td>Платформа выступает посредником, принимая оплату через платежные шлюзы, не выступая финансовой организацией.<br><span class="badge m-суждение">суждение модели</span>
-<span class="muted small">уверенность: низкая</span></td></tr><tr><td>4. Не трейдинг/госуслуги</td><td><span class="yes">да</span></td><td>Модель является образовательным маркетплейсом, не связанным с трейдингом или государственными услугами.<br><span class="badge m-суждение">суждение модели</span>
-<span class="muted small">уверенность: низкая</span></td></tr><tr><td>5. Аналог $300 млн+</td><td><span class="yes">да</span></td><td>Preply имеет оценку в 1.2 миллиарда долларов, что значительно превышает порог в 300 миллионов.<br><span class="badge m-первоисточник">первоисточник</span>
+<div>Критерии отбора</div><div><table class="small"><tr><td>1. Онлайн без лицензии</td><td><span class="yes ico">✓</span></td><td>Модель представляет собой маркетплейс услуг, не требующий лицензирования или физической инфраструктуры.<br><span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span></td></tr><tr><td>2. Повторные деньги</td><td><span class="yes ico">✓</span></td><td>Изучение языков предполагает долгосрочное обучение и регулярную покупку пакетов уроков одним клиентом.<br><span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span></td></tr><tr><td>3. Без чужих денег</td><td><span class="yes ico">✓</span></td><td>Платформа выступает посредником, принимая оплату через платежные шлюзы, не выступая финансовой организацией.<br><span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span></td></tr><tr><td>4. Не трейдинг/госуслуги</td><td><span class="yes ico">✓</span></td><td>Модель является образовательным маркетплейсом, не связанным с трейдингом или государственными услугами.<br><span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span></td></tr><tr><td>5. Аналог $300 млн+</td><td><span class="yes ico">✓</span></td><td>Preply имеет оценку в 1.2 миллиарда долларов, что значительно превышает порог в 300 миллионов.<br><span class="badge m-первоисточник">первоисточник</span>
 <span class="muted small">уверенность: высокая · 2026-11-21</span> <a class="small" href="https://tracxn.com/d/companies/preply/__NM3YeXRszSNk2UeGjGPFYxh0PCylpf6iBMYNRoUxW48" target="_blank" rel="noopener">источник</a></td></tr></table></div>
 <div>Оценка шансов</div><div><table class="small">
 <tr><td>Скорость MVP <span class="muted">· вес 25</span></td><td><b>4</b><div class="bar"><i style="width:80.0%"></i></div></td>
@@ -192,9 +215,9 @@ button{font:inherit;padding:5px 12px;border:1px solid var(--line);background:var
 </td></tr><tr><td>Незанятая ниша <span class="muted">· вес 15</span></td><td><b>2</b><div class="bar"><i style="width:40.0%"></i></div></td>
 <td>Глобальный рынок онлайн-репетиторства высококонкурентен, найти свободную нишу без глубокой специализации крайне сложно.<br><span class="badge m-суждение">суждение модели</span>
 <span class="muted small">уверенность: средняя · 2026-05-22</span> <a class="small" href="https://www.meticulousresearch.com/product/online-language-tutoring-market-5691" target="_blank" rel="noopener">источник</a>
-</td></tr><tr><td>Риски (обратная шкала) <span class="muted">· вес 10</span></td><td><b>1.0</b><div class="bar"><i style="width:20.0%"></i></div></td>
+</td></tr><tr><td>Мало рисков <span class="muted">· вес 10</span></td><td><b>1.0</b><div class="bar"><i style="width:20.0%"></i></div></td>
 <td><span class="muted">из рисков критика</span>
-</td></tr><tr><td>Уверенность данных <span class="muted">· вес 10</span></td><td><b>3.2</b><div class="bar"><i style="width:64.0%"></i></div></td>
+</td></tr><tr><td>Подтверждённость данных <span class="muted">· вес 10</span></td><td><b>3.2</b><div class="bar"><i style="width:64.0%"></i></div></td>
 <td><span class="muted">доля утверждений с подтверждённым источником</span></td></tr>
 </table></div>
 <div>Главные риски</div><div><ul class="small">
@@ -221,10 +244,10 @@ button{font:inherit;padding:5px 12px;border:1px solid var(--line);background:var
 </div></div>
 
 <div class="card" id="fanvue">
-<div class="head"><h3>3. Fanvue</h3><span><span class="num">3.01</span> <span class="muted">из 5</span></span></div>
-<div class="small muted">Место 3 из 12: тянут вверх: короткий цикл продажи (5), скорость mvp (4); тянет вниз: канал первых клиентов (2)</div>
+<div class="head"><h3>3. Платформа для авторов контента, позволяющая монетизировать аудиторию через платные подписки.</h3><span><span class="pill s-hi">3.01</span> <span class="muted">из 5</span></span></div>
+<div class="ex">пример компании: <b>Fanvue</b></div>
+<div class="small muted">Место 3 из 12: сильные стороны: короткий цикл продажи (5 из 5), скорость MVP (4 из 5); слабое место: канал первых клиентов (2 из 5)</div>
 <div class="grid">
-<div>Модель</div><div>Платформа для авторов контента, позволяющая монетизировать аудиторию через платные подписки.</div>
 <div>На чём зарабатывает</div><div>Платформа для монетизации контента авторами через систему платных подписок с удержанием комиссии с транзакций.<br><span class="small">Авторы контента платят комиссию с каждой транзакции, совершенной их подписчиками на платформе.</span></div>
 <div>Формат выручки</div><div>комиссия с операций</div>
 <div>Кто клиент</div><div>Авторы контента</div>
@@ -233,11 +256,11 @@ button{font:inherit;padding:5px 12px;border:1px solid var(--line);background:var
 <div>Откуда узнали</div><div><a href="https://venturecapitaltracker.com/fanvue-22m-series-a-2026-creator-subscriptions" target="_blank" rel="noopener">https://venturecapitaltracker.com/fanvue-22m-series-a-2026-creator-...</a> · Jan 19, 2026</div>
 <div>Аналог $300 млн+</div><div>Patreon — 4 миллиарда долларов (оценка на 2021 год)<br><span class="badge m-суждение">суждение модели</span>
 <span class="muted small">уверенность: низкая</span></div>
-<div>Критерии отбора</div><div><table class="small"><tr><td>1. Онлайн без лицензии</td><td><span class="yes">да</span></td><td>Модель представляет собой чисто программную платформу для подписок, не требующую лицензий или физической инфраструктуры.<br><span class="badge m-суждение">суждение модели</span>
-<span class="muted small">уверенность: низкая</span></td></tr><tr><td>2. Повторные деньги</td><td><span class="yes">да</span></td><td>Модель основана на регулярных платежах за подписку от фанатов к авторам контента.<br><span class="badge m-первоисточник">первоисточник</span>
-<span class="muted small">уверенность: высокая</span> <a class="small" href="https://www.caplight.com/company/fanvue" target="_blank" rel="noopener">источник</a></td></tr><tr><td>3. Без чужих денег</td><td><span class="yes">да</span></td><td>Платформа выступает посредником, используя платежные шлюзы, и не берет на себя функции банка или кредитора.<br><span class="badge m-суждение">суждение модели</span>
-<span class="muted small">уверенность: низкая</span></td></tr><tr><td>4. Не трейдинг/госуслуги</td><td><span class="yes">да</span></td><td>Платформа предназначена для монетизации контента, а не для финансового трейдинга или государственных услуг.<br><span class="badge m-суждение">суждение модели</span>
-<span class="muted small">уверенность: низкая</span></td></tr><tr><td>5. Аналог $300 млн+</td><td><span class="yes">да</span></td><td>Patreon является прямым аналогом с оценкой, значительно превышающей 300 млн долларов.<br><span class="badge m-суждение">суждение модели</span>
+<div>Критерии отбора</div><div><table class="small"><tr><td>1. Онлайн без лицензии</td><td><span class="yes ico">✓</span></td><td>Модель представляет собой чисто программную платформу для подписок, не требующую лицензий или физической инфраструктуры.<br><span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span></td></tr><tr><td>2. Повторные деньги</td><td><span class="yes ico">✓</span></td><td>Модель основана на регулярных платежах за подписку от фанатов к авторам контента.<br><span class="badge m-первоисточник">первоисточник</span>
+<span class="muted small">уверенность: высокая</span> <a class="small" href="https://www.caplight.com/company/fanvue" target="_blank" rel="noopener">источник</a></td></tr><tr><td>3. Без чужих денег</td><td><span class="yes ico">✓</span></td><td>Платформа выступает посредником, используя платежные шлюзы, и не берет на себя функции банка или кредитора.<br><span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span></td></tr><tr><td>4. Не трейдинг/госуслуги</td><td><span class="yes ico">✓</span></td><td>Платформа предназначена для монетизации контента, а не для финансового трейдинга или государственных услуг.<br><span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span></td></tr><tr><td>5. Аналог $300 млн+</td><td><span class="yes ico">✓</span></td><td>Patreon является прямым аналогом с оценкой, значительно превышающей 300 млн долларов.<br><span class="badge m-суждение">суждение модели</span>
 <span class="muted small">уверенность: высокая</span> <a class="small" href="https://venturecapitaltracker.com/startup/fanvue" target="_blank" rel="noopener">источник</a></td></tr></table></div>
 <div>Оценка шансов</div><div><table class="small">
 <tr><td>Скорость MVP <span class="muted">· вес 25</span></td><td><b>4</b><div class="bar"><i style="width:80.0%"></i></div></td>
@@ -252,9 +275,9 @@ button{font:inherit;padding:5px 12px;border:1px solid var(--line);background:var
 </td></tr><tr><td>Незанятая ниша <span class="muted">· вес 15</span></td><td><b>2</b><div class="bar"><i style="width:40.0%"></i></div></td>
 <td>Рынок уже сформирован и доминируется крупными игроками, занимающими 38.2% доли в Северной Америке, что затрудняет вход для новых участников.<br><span class="badge m-первоисточник">первоисточник</span>
 <span class="muted small">уверенность: высокая · 2024-05-22</span> <a class="small" href="https://dataintelo.com/report/creator-subscription-platform-market" target="_blank" rel="noopener">источник</a>
-</td></tr><tr><td>Риски (обратная шкала) <span class="muted">· вес 10</span></td><td><b>1.33</b><div class="bar"><i style="width:27.0%"></i></div></td>
+</td></tr><tr><td>Мало рисков <span class="muted">· вес 10</span></td><td><b>1.33</b><div class="bar"><i style="width:27.0%"></i></div></td>
 <td><span class="muted">из рисков критика</span>
-</td></tr><tr><td>Уверенность данных <span class="muted">· вес 10</span></td><td><b>1.8</b><div class="bar"><i style="width:36.0%"></i></div></td>
+</td></tr><tr><td>Подтверждённость данных <span class="muted">· вес 10</span></td><td><b>1.8</b><div class="bar"><i style="width:36.0%"></i></div></td>
 <td><span class="muted">доля утверждений с подтверждённым источником</span></td></tr>
 </table></div>
 <div>Главные риски</div><div><ul class="small">
@@ -281,10 +304,10 @@ button{font:inherit;padding:5px 12px;border:1px solid var(--line);background:var
 </div></div>
 
 <div class="card" id="whop">
-<div class="head"><h3>4. Whop</h3><span><span class="num">2.98</span> <span class="muted">из 5</span></span></div>
-<div class="small muted">Место 4 из 12: тянут вверх: короткий цикл продажи (5), скорость mvp (4); тянет вниз: риски (обратная шкала) (1.0)</div>
+<div class="head"><h3>4. Платформа для продажи цифровых продуктов и доступа к закрытым сообществам.</h3><span><span class="pill s-mid">2.98</span> <span class="muted">из 5</span></span></div>
+<div class="ex">пример компании: <b>Whop</b></div>
+<div class="small muted">Место 4 из 12: сильные стороны: короткий цикл продажи (5 из 5), скорость MVP (4 из 5); слабое место: мало рисков (1 из 5)</div>
 <div class="grid">
-<div>Модель</div><div>Платформа для продажи цифровых продуктов и доступа к закрытым сообществам.</div>
 <div>На чём зарабатывает</div><div>Создание маркетплейса для продажи цифровых продуктов и доступа к закрытым сообществам по модели Whop.<br><span class="small">Комиссия с каждой транзакции, совершаемой создателями контента на платформе.</span></div>
 <div>Формат выручки</div><div>комиссия с операций</div>
 <div>Кто клиент</div><div>Создатели цифровых продуктов</div>
@@ -293,11 +316,11 @@ button{font:inherit;padding:5px 12px;border:1px solid var(--line);background:var
 <div>Откуда узнали</div><div><a href="https://www.netinfluencer.com/creator-economy-funding-2026-3-1-billion-80-rounds/" target="_blank" rel="noopener">https://www.netinfluencer.com/creator-economy-funding-2026-3-1-bill...</a> · Dec 2, 2026</div>
 <div>Аналог $300 млн+</div><div>Whop — 5.1 миллиарда долларов<br><span class="badge m-первоисточник">первоисточник</span>
 <span class="muted small">уверенность: высокая · 2026-10-21</span> <a class="small" href="https://newsroom.whop.com/series-d/" target="_blank" rel="noopener">источник</a></div>
-<div>Критерии отбора</div><div><table class="small"><tr><td>1. Онлайн без лицензии</td><td><span class="yes">да</span></td><td>Платформа для продажи цифровых продуктов является полностью цифровым сервисом без необходимости лицензирования.<br><span class="badge m-суждение">суждение модели</span>
-<span class="muted small">уверенность: низкая</span></td></tr><tr><td>2. Повторные деньги</td><td><span class="yes">да</span></td><td>Модель предполагает получение комиссии с регулярных продаж цифровых продуктов и подписок внутри сообществ.<br><span class="badge m-суждение">суждение модели</span>
-<span class="muted small">уверенность: низкая</span></td></tr><tr><td>3. Без чужих денег</td><td><span class="yes">да</span></td><td>Платформа выступает посредником, используя сторонние платежные решения, не принимая на себя риски хранения или кредитования.<br><span class="badge m-суждение">суждение модели</span>
-<span class="muted small">уверенность: низкая</span></td></tr><tr><td>4. Не трейдинг/госуслуги</td><td><span class="yes">да</span></td><td>Сервис является маркетплейсом цифровых товаров, а не торговой площадкой финансовыми активами.<br><span class="badge m-суждение">суждение модели</span>
-<span class="muted small">уверенность: низкая</span></td></tr><tr><td>5. Аналог $300 млн+</td><td><span class="yes">да</span></td><td>Компания Whop имеет оценку в 5.1 миллиарда долларов, что значительно превышает порог в 300 миллионов.<br><span class="badge m-первоисточник">первоисточник</span>
+<div>Критерии отбора</div><div><table class="small"><tr><td>1. Онлайн без лицензии</td><td><span class="yes ico">✓</span></td><td>Платформа для продажи цифровых продуктов является полностью цифровым сервисом без необходимости лицензирования.<br><span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span></td></tr><tr><td>2. Повторные деньги</td><td><span class="yes ico">✓</span></td><td>Модель предполагает получение комиссии с регулярных продаж цифровых продуктов и подписок внутри сообществ.<br><span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span></td></tr><tr><td>3. Без чужих денег</td><td><span class="yes ico">✓</span></td><td>Платформа выступает посредником, используя сторонние платежные решения, не принимая на себя риски хранения или кредитования.<br><span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span></td></tr><tr><td>4. Не трейдинг/госуслуги</td><td><span class="yes ico">✓</span></td><td>Сервис является маркетплейсом цифровых товаров, а не торговой площадкой финансовыми активами.<br><span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span></td></tr><tr><td>5. Аналог $300 млн+</td><td><span class="yes ico">✓</span></td><td>Компания Whop имеет оценку в 5.1 миллиарда долларов, что значительно превышает порог в 300 миллионов.<br><span class="badge m-первоисточник">первоисточник</span>
 <span class="muted small">уверенность: высокая · 2026-10-21</span> <a class="small" href="https://newsroom.whop.com/series-d/" target="_blank" rel="noopener">источник</a></td></tr></table></div>
 <div>Оценка шансов</div><div><table class="small">
 <tr><td>Скорость MVP <span class="muted">· вес 25</span></td><td><b>4</b><div class="bar"><i style="width:80.0%"></i></div></td>
@@ -312,9 +335,9 @@ button{font:inherit;padding:5px 12px;border:1px solid var(--line);background:var
 </td></tr><tr><td>Незанятая ниша <span class="muted">· вес 15</span></td><td><b>2</b><div class="bar"><i style="width:40.0%"></i></div></td>
 <td>Рынок creator economy огромен, но доминирование текущих платформ делает вход в общую нишу крайне затруднительным.<br><span class="badge m-первоисточник">первоисточник</span>
 <span class="muted small">уверенность: высокая · 2026-05-12</span> <a class="small" href="https://affninja.com/creator-economy-statistics/" target="_blank" rel="noopener">источник</a>
-</td></tr><tr><td>Риски (обратная шкала) <span class="muted">· вес 10</span></td><td><b>1.0</b><div class="bar"><i style="width:20.0%"></i></div></td>
+</td></tr><tr><td>Мало рисков <span class="muted">· вес 10</span></td><td><b>1.0</b><div class="bar"><i style="width:20.0%"></i></div></td>
 <td><span class="muted">из рисков критика</span>
-</td></tr><tr><td>Уверенность данных <span class="muted">· вес 10</span></td><td><b>1.84</b><div class="bar"><i style="width:37.0%"></i></div></td>
+</td></tr><tr><td>Подтверждённость данных <span class="muted">· вес 10</span></td><td><b>1.84</b><div class="bar"><i style="width:37.0%"></i></div></td>
 <td><span class="muted">доля утверждений с подтверждённым источником</span></td></tr>
 </table></div>
 <div>Главные риски</div><div><ul class="small">
@@ -340,10 +363,10 @@ button{font:inherit;padding:5px 12px;border:1px solid var(--line);background:var
 </div></div>
 
 <div class="card" id="capacity">
-<div class="head"><h3>5. Capacity</h3><span><span class="num">2.85</span> <span class="muted">из 5</span></span></div>
-<div class="small muted">Место 5 из 12: тянут вверх: скорость mvp (4); тянет вниз: короткий цикл продажи (2)</div>
+<div class="head"><h3>5. Платформа автоматизации поддержки на базе AI-агентов</h3><span><span class="pill s-mid">2.85</span> <span class="muted">из 5</span></span></div>
+<div class="ex">пример компании: <b>Capacity</b></div>
+<div class="small muted">Место 5 из 12: сильные стороны: скорость MVP (4 из 5); слабое место: короткий цикл продажи (2 из 5)</div>
 <div class="grid">
-<div>Модель</div><div>Платформа автоматизации поддержки на базе AI-агентов</div>
 <div>На чём зарабатывает</div><div>Платформа автоматизации клиентской поддержки на базе автономных AI-агентов для бизнеса в США.<br><span class="small">Ежемесячная или годовая подписка (SaaS).</span></div>
 <div>Формат выручки</div><div>подписка</div>
 <div>Кто клиент</div><div>Бизнес-клиенты</div>
@@ -352,11 +375,11 @@ button{font:inherit;padding:5px 12px;border:1px solid var(--line);background:var
 <div>Откуда узнали</div><div><a href="https://www.prnewswire.com/news-releases/capacity-crosses-100m-arr-emerging-as-a-leading-agentic-ai-platform-302803718.html" target="_blank" rel="noopener">https://www.prnewswire.com/news-releases/capacity-crosses-100m-arr-...</a></div>
 <div>Аналог $300 млн+</div><div>Intercom — более 1 млрд долларов<br><span class="badge m-суждение">суждение модели</span>
 <span class="muted small">уверенность: низкая</span></div>
-<div>Критерии отбора</div><div><table class="small"><tr><td>1. Онлайн без лицензии</td><td><span class="yes">да</span></td><td>Платформа автоматизации поддержки является чисто программным SaaS-решением, не требующим лицензирования или физической инфраструктуры.<br><span class="badge m-суждение">суждение модели</span>
-<span class="muted small">уверенность: низкая</span></td></tr><tr><td>2. Повторные деньги</td><td><span class="yes">да</span></td><td>Модель SaaS-платформы предполагает регулярную подписку от бизнес-клиентов за доступ к функционалу.<br><span class="badge m-суждение">суждение модели</span>
-<span class="muted small">уверенность: низкая</span></td></tr><tr><td>3. Без чужих денег</td><td><span class="yes">да</span></td><td>Компания предоставляет софт, не выступая финансовым посредником и не оперируя чужими денежными средствами.<br><span class="badge m-суждение">суждение модели</span>
-<span class="muted small">уверенность: низкая</span></td></tr><tr><td>4. Не трейдинг/госуслуги</td><td><span class="yes">да</span></td><td>Сервис автоматизации поддержки не является торговой площадкой или государственным сервисом.<br><span class="badge m-суждение">суждение модели</span>
-<span class="muted small">уверенность: низкая</span></td></tr><tr><td>5. Аналог $300 млн+</td><td><span class="yes">да</span></td><td>На рынке существуют крупные игроки в сфере AI-поддержки, такие как Intercom, чья оценка значительно превышает 300 млн долларов.<br><span class="badge m-суждение">суждение модели</span>
+<div>Критерии отбора</div><div><table class="small"><tr><td>1. Онлайн без лицензии</td><td><span class="yes ico">✓</span></td><td>Платформа автоматизации поддержки является чисто программным SaaS-решением, не требующим лицензирования или физической инфраструктуры.<br><span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span></td></tr><tr><td>2. Повторные деньги</td><td><span class="yes ico">✓</span></td><td>Модель SaaS-платформы предполагает регулярную подписку от бизнес-клиентов за доступ к функционалу.<br><span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span></td></tr><tr><td>3. Без чужих денег</td><td><span class="yes ico">✓</span></td><td>Компания предоставляет софт, не выступая финансовым посредником и не оперируя чужими денежными средствами.<br><span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span></td></tr><tr><td>4. Не трейдинг/госуслуги</td><td><span class="yes ico">✓</span></td><td>Сервис автоматизации поддержки не является торговой площадкой или государственным сервисом.<br><span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span></td></tr><tr><td>5. Аналог $300 млн+</td><td><span class="yes ico">✓</span></td><td>На рынке существуют крупные игроки в сфере AI-поддержки, такие как Intercom, чья оценка значительно превышает 300 млн долларов.<br><span class="badge m-суждение">суждение модели</span>
 <span class="muted small">уверенность: низкая</span></td></tr></table></div>
 <div>Оценка шансов</div><div><table class="small">
 <tr><td>Скорость MVP <span class="muted">· вес 25</span></td><td><b>4</b><div class="bar"><i style="width:80.0%"></i></div></td>
@@ -371,9 +394,9 @@ button{font:inherit;padding:5px 12px;border:1px solid var(--line);background:var
 </td></tr><tr><td>Незанятая ниша <span class="muted">· вес 15</span></td><td><b>3</b><div class="bar"><i style="width:60.0%"></i></div></td>
 <td>Рынок активно развивается, но требует узкой специализации, чтобы конкурировать с крупными игроками, уже предлагающими комплексные платформы.<br><span class="badge m-первоисточник">первоисточник</span>
 <span class="muted small">уверенность: средняя · 2025-05-20</span> <a class="small" href="https://www.futuremarketinsights.com/reports/agentic-automation-market" target="_blank" rel="noopener">источник</a>
-</td></tr><tr><td>Риски (обратная шкала) <span class="muted">· вес 10</span></td><td><b>1.33</b><div class="bar"><i style="width:27.0%"></i></div></td>
+</td></tr><tr><td>Мало рисков <span class="muted">· вес 10</span></td><td><b>1.33</b><div class="bar"><i style="width:27.0%"></i></div></td>
 <td><span class="muted">из рисков критика</span>
-</td></tr><tr><td>Уверенность данных <span class="muted">· вес 10</span></td><td><b>2.68</b><div class="bar"><i style="width:54.0%"></i></div></td>
+</td></tr><tr><td>Подтверждённость данных <span class="muted">· вес 10</span></td><td><b>2.68</b><div class="bar"><i style="width:54.0%"></i></div></td>
 <td><span class="muted">доля утверждений с подтверждённым источником</span></td></tr>
 </table></div>
 <div>Главные риски</div><div><ul class="small">
@@ -399,10 +422,10 @@ button{font:inherit;padding:5px 12px;border:1px solid var(--line);background:var
 </div></div>
 
 <div class="card" id="sarvam-ai">
-<div class="head"><h3>6. Sarvam AI</h3><span><span class="num">2.39</span> <span class="muted">из 5</span></span></div>
-<div class="small muted">Место 6 из 12: тянет вниз: короткий цикл продажи (2)</div>
+<div class="head"><h3>6. Разработка моделей искусственного интеллекта для индийских языков</h3><span><span class="pill s-mid">2.39</span> <span class="muted">из 5</span></span></div>
+<div class="ex">пример компании: <b>Sarvam AI</b></div>
+<div class="small muted">Место 6 из 12: слабое место: короткий цикл продажи (2 из 5)</div>
 <div class="grid">
-<div>Модель</div><div>Разработка моделей искусственного интеллекта для индийских языков</div>
 <div>На чём зарабатывает</div><div>Разработка и лицензирование специализированных языковых моделей (SLM) для индийских языков, ориентированных на бизнес-задачи и локализацию.<br><span class="small">Подписка на API или лицензионные платежи за использование моделей.</span></div>
 <div>Формат выручки</div><div>подписка + комиссия</div>
 <div>Кто клиент</div><div>Бизнес и разработчики</div>
@@ -411,11 +434,11 @@ button{font:inherit;padding:5px 12px;border:1px solid var(--line);background:var
 <div>Откуда узнали</div><div><a href="https://venturecapitaltracker.com/india-unicorn-startups-2026" target="_blank" rel="noopener">https://venturecapitaltracker.com/india-unicorn-startups-2026</a> · Oct 25, 2026</div>
 <div>Аналог $300 млн+</div><div>Sarvam AI — 1.54 миллиарда долларов<br><span class="badge m-первоисточник">первоисточник</span>
 <span class="muted small">уверенность: высокая · 2026-11-21</span> <a class="small" href="https://tracxn.com/d/companies/sarvam/__pdMzZ7Rkxe_acM5ctqBwOaZ9aoqOdLTKSvAsHq-7kFw" target="_blank" rel="noopener">источник</a></div>
-<div>Критерии отбора</div><div><table class="small"><tr><td>1. Онлайн без лицензии</td><td><span class="yes">да</span></td><td>Разработка ПО и моделей ИИ является полностью цифровой услугой, не требующей лицензирования или физической инфраструктуры.<br><span class="badge m-суждение">суждение модели</span>
-<span class="muted small">уверенность: низкая</span></td></tr><tr><td>2. Повторные деньги</td><td><span class="yes">да</span></td><td>Модель предполагает подписку и лицензирование, что обеспечивает регулярные платежи от клиентов.<br><span class="badge m-суждение">суждение модели</span>
-<span class="muted small">уверенность: низкая</span></td></tr><tr><td>3. Без чужих денег</td><td><span class="yes">да</span></td><td>Компания предоставляет доступ к технологиям ИИ, не выступая финансовым посредником и не оперируя чужими средствами.<br><span class="badge m-суждение">суждение модели</span>
-<span class="muted small">уверенность: низкая</span></td></tr><tr><td>4. Не трейдинг/госуслуги</td><td><span class="yes">да</span></td><td>Разработка языковых моделей ИИ не является трейдингом или оказанием государственных услуг.<br><span class="badge m-суждение">суждение модели</span>
-<span class="muted small">уверенность: низкая</span></td></tr><tr><td>5. Аналог $300 млн+</td><td><span class="yes">да</span></td><td>Компания Sarvam AI имеет оценку в 1.54 миллиарда долларов, что значительно превышает порог в 300 миллионов долларов.<br><span class="badge m-первоисточник">первоисточник</span>
+<div>Критерии отбора</div><div><table class="small"><tr><td>1. Онлайн без лицензии</td><td><span class="yes ico">✓</span></td><td>Разработка ПО и моделей ИИ является полностью цифровой услугой, не требующей лицензирования или физической инфраструктуры.<br><span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span></td></tr><tr><td>2. Повторные деньги</td><td><span class="yes ico">✓</span></td><td>Модель предполагает подписку и лицензирование, что обеспечивает регулярные платежи от клиентов.<br><span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span></td></tr><tr><td>3. Без чужих денег</td><td><span class="yes ico">✓</span></td><td>Компания предоставляет доступ к технологиям ИИ, не выступая финансовым посредником и не оперируя чужими средствами.<br><span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span></td></tr><tr><td>4. Не трейдинг/госуслуги</td><td><span class="yes ico">✓</span></td><td>Разработка языковых моделей ИИ не является трейдингом или оказанием государственных услуг.<br><span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span></td></tr><tr><td>5. Аналог $300 млн+</td><td><span class="yes ico">✓</span></td><td>Компания Sarvam AI имеет оценку в 1.54 миллиарда долларов, что значительно превышает порог в 300 миллионов долларов.<br><span class="badge m-первоисточник">первоисточник</span>
 <span class="muted small">уверенность: высокая</span> <a class="small" href="https://tracxn.com/d/companies/sarvam/__pdMzZ7Rkxe_acM5ctqBwOaZ9aoqOdLTKSvAsHq-7kFw" target="_blank" rel="noopener">источник</a></td></tr></table></div>
 <div>Оценка шансов</div><div><table class="small">
 <tr><td>Скорость MVP <span class="muted">· вес 25</span></td><td><b>3</b><div class="bar"><i style="width:60.0%"></i></div></td>
@@ -430,9 +453,9 @@ button{font:inherit;padding:5px 12px;border:1px solid var(--line);background:var
 </td></tr><tr><td>Незанятая ниша <span class="muted">· вес 15</span></td><td><b>3</b><div class="bar"><i style="width:60.0%"></i></div></td>
 <td>Растущий спрос на локализованные AI-решения в Индии огромен, но ниша активно заполняется как стартапами, так и государственными программами.<br><span class="badge m-суждение">суждение модели</span>
 <span class="muted small">уверенность: высокая · 2025-05-20</span> <a class="small" href="https://www.kenresearch.com/industry-reports/india-ai-market" target="_blank" rel="noopener">источник</a>
-</td></tr><tr><td>Риски (обратная шкала) <span class="muted">· вес 10</span></td><td><b>1.33</b><div class="bar"><i style="width:27.0%"></i></div></td>
+</td></tr><tr><td>Мало рисков <span class="muted">· вес 10</span></td><td><b>1.33</b><div class="bar"><i style="width:27.0%"></i></div></td>
 <td><span class="muted">из рисков критика</span>
-</td></tr><tr><td>Уверенность данных <span class="muted">· вес 10</span></td><td><b>2.6</b><div class="bar"><i style="width:52.0%"></i></div></td>
+</td></tr><tr><td>Подтверждённость данных <span class="muted">· вес 10</span></td><td><b>2.6</b><div class="bar"><i style="width:52.0%"></i></div></td>
 <td><span class="muted">доля утверждений с подтверждённым источником</span></td></tr>
 </table></div>
 <div>Главные риски</div><div><ul class="small">
@@ -459,10 +482,10 @@ button{font:inherit;padding:5px 12px;border:1px solid var(--line);background:var
 </div></div>
 
 <div class="card" id="retell">
-<div class="head"><h3>7. Retell</h3><span><span class="num">2.38</span> <span class="muted">из 5</span></span></div>
-<div class="small muted">Место 7 из 12: тянет вниз: короткий цикл продажи (2)</div>
+<div class="head"><h3>7. Решение для оркестрации AI-агентов в голосовых коммуникациях</h3><span><span class="pill s-mid">2.38</span> <span class="muted">из 5</span></span></div>
+<div class="ex">пример компании: <b>Retell</b></div>
+<div class="small muted">Место 7 из 12: слабое место: короткий цикл продажи (2 из 5)</div>
 <div class="grid">
-<div>Модель</div><div>Решение для оркестрации AI-агентов в голосовых коммуникациях</div>
 <div>На чём зарабатывает</div><div>Платформа для оркестрации AI-агентов в голосовых коммуникациях, объединяющая STT, LLM и TTS в единый конвейер для бизнеса.<br><span class="small">Ежемесячная подписка за доступ к платформе и использование API.</span></div>
 <div>Формат выручки</div><div>подписка</div>
 <div>Кто клиент</div><div>Бизнес-клиенты</div>
@@ -471,11 +494,11 @@ button{font:inherit;padding:5px 12px;border:1px solid var(--line);background:var
 <div>Откуда узнали</div><div><a href="https://www.forbes.com/sites/timkeary/2026/11/12/voice-ai-startup-hits-100-million--run-rate-with-46-million-funding/" target="_blank" rel="noopener">https://www.forbes.com/sites/timkeary/2026/11/12/voice-ai-startup-h...</a></div>
 <div>Аналог $300 млн+</div><div>Five9 — Более 3 млрд долларов (публичная компания)<br><span class="badge m-суждение">суждение модели</span>
 <span class="muted small">уверенность: низкая</span></div>
-<div>Критерии отбора</div><div><table class="small"><tr><td>1. Онлайн без лицензии</td><td><span class="yes">да</span></td><td>Сервис является программным обеспечением (SaaS) и не требует лицензирования или физической инфраструктуры.<br><span class="badge m-суждение">суждение модели</span>
-<span class="muted small">уверенность: низкая</span></td></tr><tr><td>2. Повторные деньги</td><td><span class="yes">да</span></td><td>Модель предполагает подписку для бизнес-клиентов за использование платформы оркестрации AI-агентов.<br><span class="badge m-первоисточник">первоисточник</span>
-<span class="muted small">уверенность: высокая · 2026-11-10</span> <a class="small" href="https://getlatka.com/companies/retellai.com" target="_blank" rel="noopener">источник</a></td></tr><tr><td>3. Без чужих денег</td><td><span class="yes">да</span></td><td>Компания предоставляет софт, не выступая финансовым посредником или хранителем средств клиентов.<br><span class="badge m-суждение">суждение модели</span>
-<span class="muted small">уверенность: низкая</span></td></tr><tr><td>4. Не трейдинг/госуслуги</td><td><span class="yes">да</span></td><td>Сервис предназначен для автоматизации голосовых коммуникаций, а не для биржевой торговли или госуслуг.<br><span class="badge m-суждение">суждение модели</span>
-<span class="muted small">уверенность: низкая</span></td></tr><tr><td>5. Аналог $300 млн+</td><td><span class="yes">да</span></td><td>Компании в сфере conversational AI и автоматизации контакт-центров, такие как Five9 или Talkdesk, имеют оценки значительно выше 300 млн долларов.<br><span class="badge m-суждение">суждение модели</span>
+<div>Критерии отбора</div><div><table class="small"><tr><td>1. Онлайн без лицензии</td><td><span class="yes ico">✓</span></td><td>Сервис является программным обеспечением (SaaS) и не требует лицензирования или физической инфраструктуры.<br><span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span></td></tr><tr><td>2. Повторные деньги</td><td><span class="yes ico">✓</span></td><td>Модель предполагает подписку для бизнес-клиентов за использование платформы оркестрации AI-агентов.<br><span class="badge m-первоисточник">первоисточник</span>
+<span class="muted small">уверенность: высокая · 2026-11-10</span> <a class="small" href="https://getlatka.com/companies/retellai.com" target="_blank" rel="noopener">источник</a></td></tr><tr><td>3. Без чужих денег</td><td><span class="yes ico">✓</span></td><td>Компания предоставляет софт, не выступая финансовым посредником или хранителем средств клиентов.<br><span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span></td></tr><tr><td>4. Не трейдинг/госуслуги</td><td><span class="yes ico">✓</span></td><td>Сервис предназначен для автоматизации голосовых коммуникаций, а не для биржевой торговли или госуслуг.<br><span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span></td></tr><tr><td>5. Аналог $300 млн+</td><td><span class="yes ico">✓</span></td><td>Компании в сфере conversational AI и автоматизации контакт-центров, такие как Five9 или Talkdesk, имеют оценки значительно выше 300 млн долларов.<br><span class="badge m-суждение">суждение модели</span>
 <span class="muted small">уверенность: низкая</span></td></tr></table></div>
 <div>Оценка шансов</div><div><table class="small">
 <tr><td>Скорость MVP <span class="muted">· вес 25</span></td><td><b>3</b><div class="bar"><i style="width:60.0%"></i></div></td>
@@ -490,9 +513,9 @@ button{font:inherit;padding:5px 12px;border:1px solid var(--line);background:var
 </td></tr><tr><td>Незанятая ниша <span class="muted">· вес 15</span></td><td><b>3</b><div class="bar"><i style="width:60.0%"></i></div></td>
 <td>Ниша оркестрации растет, но доминирование крупных игроков и специализированных стартапов затрудняет вход для новых участников.<br><span class="badge m-первоисточник">первоисточник</span>
 <span class="muted small">уверенность: высокая · 2026-01-01</span> <a class="small" href="https://www.grandviewresearch.com/industry-analysis/artificial-intelligence-orchestration-market-report" target="_blank" rel="noopener">источник</a>
-</td></tr><tr><td>Риски (обратная шкала) <span class="muted">· вес 10</span></td><td><b>1.5</b><div class="bar"><i style="width:30.0%"></i></div></td>
+</td></tr><tr><td>Мало рисков <span class="muted">· вес 10</span></td><td><b>1.5</b><div class="bar"><i style="width:30.0%"></i></div></td>
 <td><span class="muted">из рисков критика</span>
-</td></tr><tr><td>Уверенность данных <span class="muted">· вес 10</span></td><td><b>2.26</b><div class="bar"><i style="width:45.0%"></i></div></td>
+</td></tr><tr><td>Подтверждённость данных <span class="muted">· вес 10</span></td><td><b>2.26</b><div class="bar"><i style="width:45.0%"></i></div></td>
 <td><span class="muted">доля утверждений с подтверждённым источником</span></td></tr>
 </table></div>
 <div>Главные риски</div><div><ul class="small">
@@ -518,10 +541,10 @@ button{font:inherit;padding:5px 12px;border:1px solid var(--line);background:var
 </div></div>
 
 <div class="card" id="pulley">
-<div class="head"><h3>8. Pulley</h3><span><span class="num">2.3</span> <span class="muted">из 5</span></span></div>
-<div class="small muted">Место 8 из 12: тянет вниз: скорость mvp (2)</div>
+<div class="head"><h3>8. AI-платформа для автоматизации процессов получения разрешений на строительство</h3><span><span class="pill s-mid">2.3</span> <span class="muted">из 5</span></span></div>
+<div class="ex">пример компании: <b>Pulley</b></div>
+<div class="small muted">Место 8 из 12: слабое место: скорость MVP (2 из 5)</div>
 <div class="grid">
-<div>Модель</div><div>AI-платформа для автоматизации процессов получения разрешений на строительство</div>
 <div>На чём зарабатывает</div><div>AI-платформа для автоматизации процесса получения разрешений на строительство для девелоперов в США.<br><span class="small">Подписка (SaaS).</span></div>
 <div>Формат выручки</div><div>подписка</div>
 <div>Кто клиент</div><div>Девелоперы и строительные компании</div>
@@ -530,11 +553,11 @@ button{font:inherit;padding:5px 12px;border:1px solid var(--line);background:var
 <div>Откуда узнали</div><div><a href="https://www.thesaasnews.com/news/pulley-raises-64m-series-a-series-b/" target="_blank" rel="noopener">https://www.thesaasnews.com/news/pulley-raises-64m-series-a-series-b/</a> · Nov 19, 2026</div>
 <div>Аналог $300 млн+</div><div>Procore Technologies — Более $8 млрд (публичная компания)<br><span class="badge m-суждение">суждение модели</span>
 <span class="muted small">уверенность: низкая</span></div>
-<div>Критерии отбора</div><div><table class="small"><tr><td>1. Онлайн без лицензии</td><td><span class="yes">да</span></td><td>Платформа является SaaS-решением для автоматизации документооборота и не требует лицензирования или физического присутствия.<br><span class="badge m-суждение">суждение модели</span>
-<span class="muted small">уверенность: низкая</span></td></tr><tr><td>2. Повторные деньги</td><td><span class="yes">да</span></td><td>Модель монетизации основана на подписке, что обеспечивает регулярные платежи от клиентов.<br><span class="badge m-первоисточник">первоисточник</span>
-<span class="muted small">уверенность: высокая · 2026-11-21</span> <a class="small" href="https://aifundingtracker.com/pulley-funding/" target="_blank" rel="noopener">источник</a></td></tr><tr><td>3. Без чужих денег</td><td><span class="yes">да</span></td><td>Компания предоставляет софт для автоматизации процессов, не участвуя в финансовых транзакциях или хранении средств клиентов.<br><span class="badge m-суждение">суждение модели</span>
-<span class="muted small">уверенность: низкая</span></td></tr><tr><td>4. Не трейдинг/госуслуги</td><td><span class="yes">да</span></td><td>Сервис предназначен для девелоперов и строительных компаний, не является торговой площадкой или государственным сервисом.<br><span class="badge m-первоисточник">первоисточник</span>
-<span class="muted small">уверенность: высокая · 2026-11-19</span> <a class="small" href="https://www.thesaasnews.com/news/pulley-raises-64m-series-a-series-b/" target="_blank" rel="noopener">источник</a></td></tr><tr><td>5. Аналог $300 млн+</td><td><span class="yes">да</span></td><td>На рынке существуют крупные компании в сфере PropTech и автоматизации строительства, такие как Procore, чья рыночная капитализация значительно превышает $300 млн.<br><span class="badge m-суждение">суждение модели</span>
+<div>Критерии отбора</div><div><table class="small"><tr><td>1. Онлайн без лицензии</td><td><span class="yes ico">✓</span></td><td>Платформа является SaaS-решением для автоматизации документооборота и не требует лицензирования или физического присутствия.<br><span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span></td></tr><tr><td>2. Повторные деньги</td><td><span class="yes ico">✓</span></td><td>Модель монетизации основана на подписке, что обеспечивает регулярные платежи от клиентов.<br><span class="badge m-первоисточник">первоисточник</span>
+<span class="muted small">уверенность: высокая · 2026-11-21</span> <a class="small" href="https://aifundingtracker.com/pulley-funding/" target="_blank" rel="noopener">источник</a></td></tr><tr><td>3. Без чужих денег</td><td><span class="yes ico">✓</span></td><td>Компания предоставляет софт для автоматизации процессов, не участвуя в финансовых транзакциях или хранении средств клиентов.<br><span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span></td></tr><tr><td>4. Не трейдинг/госуслуги</td><td><span class="yes ico">✓</span></td><td>Сервис предназначен для девелоперов и строительных компаний, не является торговой площадкой или государственным сервисом.<br><span class="badge m-первоисточник">первоисточник</span>
+<span class="muted small">уверенность: высокая · 2026-11-19</span> <a class="small" href="https://www.thesaasnews.com/news/pulley-raises-64m-series-a-series-b/" target="_blank" rel="noopener">источник</a></td></tr><tr><td>5. Аналог $300 млн+</td><td><span class="yes ico">✓</span></td><td>На рынке существуют крупные компании в сфере PropTech и автоматизации строительства, такие как Procore, чья рыночная капитализация значительно превышает $300 млн.<br><span class="badge m-суждение">суждение модели</span>
 <span class="muted small">уверенность: низкая</span></td></tr></table></div>
 <div>Оценка шансов</div><div><table class="small">
 <tr><td>Скорость MVP <span class="muted">· вес 25</span></td><td><b>2</b><div class="bar"><i style="width:40.0%"></i></div></td>
@@ -549,9 +572,9 @@ button{font:inherit;padding:5px 12px;border:1px solid var(--line);background:var
 </td></tr><tr><td>Незанятая ниша <span class="muted">· вес 15</span></td><td><b>3</b><div class="bar"><i style="width:60.0%"></i></div></td>
 <td>Рынок активно развивается, но доминирование крупных игроков с контрактами на миллионы долларов оставляет мало места для быстрых нишевых побед.<br><span class="badge m-первоисточник">первоисточник</span>
 <span class="muted small">уверенность: высокая · 2026-11-20</span> <a class="small" href="https://gitnux.org/ai-permitting-industry-statistics/" target="_blank" rel="noopener">источник</a>
-</td></tr><tr><td>Риски (обратная шкала) <span class="muted">· вес 10</span></td><td><b>1.0</b><div class="bar"><i style="width:20.0%"></i></div></td>
+</td></tr><tr><td>Мало рисков <span class="muted">· вес 10</span></td><td><b>1.0</b><div class="bar"><i style="width:20.0%"></i></div></td>
 <td><span class="muted">из рисков критика</span>
-</td></tr><tr><td>Уверенность данных <span class="muted">· вес 10</span></td><td><b>2.47</b><div class="bar"><i style="width:49.0%"></i></div></td>
+</td></tr><tr><td>Подтверждённость данных <span class="muted">· вес 10</span></td><td><b>2.47</b><div class="bar"><i style="width:49.0%"></i></div></td>
 <td><span class="muted">доля утверждений с подтверждённым источником</span></td></tr>
 </table></div>
 <div>Главные риски</div><div><ul class="small">
@@ -577,10 +600,10 @@ button{font:inherit;padding:5px 12px;border:1px solid var(--line);background:var
 </div></div>
 
 <div class="card" id="glean">
-<div class="head"><h3>9. Glean</h3><span><span class="num">2.2</span> <span class="muted">из 5</span></span></div>
-<div class="small muted">Место 9 из 12: тянет вниз: скорость mvp (2)</div>
+<div class="head"><h3>9. Платформа для поиска и управления корпоративными знаниями</h3><span><span class="pill s-lo">2.2</span> <span class="muted">из 5</span></span></div>
+<div class="ex">пример компании: <b>Glean</b></div>
+<div class="small muted">Место 9 из 12: слабое место: скорость MVP (2 из 5)</div>
 <div class="grid">
-<div>Модель</div><div>Платформа для поиска и управления корпоративными знаниями</div>
 <div>На чём зарабатывает</div><div>B2B SaaS-платформа для централизованного поиска и управления корпоративными знаниями на базе ИИ для рынка США.<br><span class="small">Ежемесячная или годовая подписка (SaaS subscription).</span></div>
 <div>Формат выручки</div><div>подписка</div>
 <div>Кто клиент</div><div>Корпоративные клиенты</div>
@@ -589,11 +612,11 @@ button{font:inherit;padding:5px 12px;border:1px solid var(--line);background:var
 <div>Откуда узнали</div><div><a href="https://asumetech.com/2026/01/20/startup-aims-for-100-million-arr-by-2026/" target="_blank" rel="noopener">https://asumetech.com/2026/01/20/startup-aims-for-100-million-arr-by-2026/</a></div>
 <div>Аналог $300 млн+</div><div>Glean — 7.2 billion USD<br><span class="badge m-первоисточник">первоисточник</span>
 <span class="muted small">уверенность: высокая · 2025-06-10</span> <a class="small" href="https://www.glean.com/blog/glean-series-f-announcement" target="_blank" rel="noopener">источник</a></div>
-<div>Критерии отбора</div><div><table class="small"><tr><td>1. Онлайн без лицензии</td><td><span class="yes">да</span></td><td>Платформа для управления знаниями является чисто программным решением, не требующим лицензирования или физической инфраструктуры.<br><span class="badge m-суждение">суждение модели</span>
-<span class="muted small">уверенность: низкая</span></td></tr><tr><td>2. Повторные деньги</td><td><span class="yes">да</span></td><td>Модель SaaS предполагает регулярную подписку корпоративных клиентов на использование платформы.<br><span class="badge m-суждение">суждение модели</span>
-<span class="muted small">уверенность: низкая</span></td></tr><tr><td>3. Без чужих денег</td><td><span class="yes">да</span></td><td>Бизнес-модель не предполагает финансовых операций с чужими средствами, только предоставление доступа к ПО.<br><span class="badge m-суждение">суждение модели</span>
-<span class="muted small">уверенность: низкая</span></td></tr><tr><td>4. Не трейдинг/госуслуги</td><td><span class="yes">да</span></td><td>Платформа предназначена для поиска корпоративной информации, а не для биржевой торговли или государственных услуг.<br><span class="badge m-суждение">суждение модели</span>
-<span class="muted small">уверенность: низкая</span></td></tr><tr><td>5. Аналог $300 млн+</td><td><span class="yes">да</span></td><td>Компания Glean имеет оценку в 7.2 миллиарда долларов, что значительно превышает порог в 300 миллионов долларов.<br><span class="badge m-первоисточник">первоисточник</span>
+<div>Критерии отбора</div><div><table class="small"><tr><td>1. Онлайн без лицензии</td><td><span class="yes ico">✓</span></td><td>Платформа для управления знаниями является чисто программным решением, не требующим лицензирования или физической инфраструктуры.<br><span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span></td></tr><tr><td>2. Повторные деньги</td><td><span class="yes ico">✓</span></td><td>Модель SaaS предполагает регулярную подписку корпоративных клиентов на использование платформы.<br><span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span></td></tr><tr><td>3. Без чужих денег</td><td><span class="yes ico">✓</span></td><td>Бизнес-модель не предполагает финансовых операций с чужими средствами, только предоставление доступа к ПО.<br><span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span></td></tr><tr><td>4. Не трейдинг/госуслуги</td><td><span class="yes ico">✓</span></td><td>Платформа предназначена для поиска корпоративной информации, а не для биржевой торговли или государственных услуг.<br><span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span></td></tr><tr><td>5. Аналог $300 млн+</td><td><span class="yes ico">✓</span></td><td>Компания Glean имеет оценку в 7.2 миллиарда долларов, что значительно превышает порог в 300 миллионов долларов.<br><span class="badge m-первоисточник">первоисточник</span>
 <span class="muted small">уверенность: высокая</span> <a class="small" href="https://www.glean.com/blog/glean-series-f-announcement" target="_blank" rel="noopener">источник</a></td></tr></table></div>
 <div>Оценка шансов</div><div><table class="small">
 <tr><td>Скорость MVP <span class="muted">· вес 25</span></td><td><b>2</b><div class="bar"><i style="width:40.0%"></i></div></td>
@@ -608,9 +631,9 @@ button{font:inherit;padding:5px 12px;border:1px solid var(--line);background:var
 </td></tr><tr><td>Незанятая ниша <span class="muted">· вес 15</span></td><td><b>2</b><div class="bar"><i style="width:40.0%"></i></div></td>
 <td>Рынок характеризуется высокой конкуренцией с крупными игроками вроде Glean, что затрудняет вход для нового продукта без уникального дифференциатора.<br><span class="badge m-первоисточник">первоисточник</span>
 <span class="muted small">уверенность: высокая · 2026-12-01</span> <a class="small" href="https://dataintelo.com/report/knowledge-management-platform-market" target="_blank" rel="noopener">источник</a>
-</td></tr><tr><td>Риски (обратная шкала) <span class="muted">· вес 10</span></td><td><b>1.0</b><div class="bar"><i style="width:20.0%"></i></div></td>
+</td></tr><tr><td>Мало рисков <span class="muted">· вес 10</span></td><td><b>1.0</b><div class="bar"><i style="width:20.0%"></i></div></td>
 <td><span class="muted">из рисков критика</span>
-</td></tr><tr><td>Уверенность данных <span class="muted">· вес 10</span></td><td><b>3.0</b><div class="bar"><i style="width:60.0%"></i></div></td>
+</td></tr><tr><td>Подтверждённость данных <span class="muted">· вес 10</span></td><td><b>3.0</b><div class="bar"><i style="width:60.0%"></i></div></td>
 <td><span class="muted">доля утверждений с подтверждённым источником</span></td></tr>
 </table></div>
 <div>Главные риски</div><div><ul class="small">
@@ -637,10 +660,10 @@ button{font:inherit;padding:5px 12px;border:1px solid var(--line);background:var
 </div></div>
 
 <div class="card" id="legora">
-<div class="head"><h3>10. Legora</h3><span><span class="num">1.99</span> <span class="muted">из 5</span></span></div>
-<div class="small muted">Место 10 из 12: тянет вниз: короткий цикл продажи (1)</div>
+<div class="head"><h3>10. AI-платформа для корпоративного бизнеса</h3><span><span class="pill s-lo">1.99</span> <span class="muted">из 5</span></span></div>
+<div class="ex">пример компании: <b>Legora</b></div>
+<div class="small muted">Место 10 из 12: слабое место: короткий цикл продажи (1 из 5)</div>
 <div class="grid">
-<div>Модель</div><div>AI-платформа для корпоративного бизнеса</div>
 <div>На чём зарабатывает</div><div>Создание AI-платформы для автоматизации корпоративных бизнес-процессов с фокусом на глубокую интеграцию в рабочие потоки компаний в США.<br><span class="small">Ежемесячная или годовая подписка (SaaS).</span></div>
 <div>Формат выручки</div><div>подписка</div>
 <div>Кто клиент</div><div>Корпоративные клиенты</div>
@@ -649,11 +672,11 @@ button{font:inherit;padding:5px 12px;border:1px solid var(--line);background:var
 <div>Откуда узнали</div><div><a href="https://www.bvp.com/atlas/legora-the-fastest-enterprise-business-to-reach-100m-arr" target="_blank" rel="noopener">https://www.bvp.com/atlas/legora-the-fastest-enterprise-business-to...</a></div>
 <div>Аналог $300 млн+</div><div>Legora — 8.8 billion USD<br><span class="badge m-первоисточник">первоисточник</span>
 <span class="muted small">уверенность: высокая · 2026-10-21</span> <a class="small" href="https://legora.com/newsroom/legora-raises-550-million-series-e-at-8.8-billion-valuation-to-accelerate-growth" target="_blank" rel="noopener">источник</a></div>
-<div>Критерии отбора</div><div><table class="small"><tr><td>1. Онлайн без лицензии</td><td><span class="yes">да</span></td><td>AI-платформа для корпоративного бизнеса является чисто программным решением и не требует лицензирования или физической инфраструктуры.<br><span class="badge m-суждение">суждение модели</span>
-<span class="muted small">уверенность: низкая</span></td></tr><tr><td>2. Повторные деньги</td><td><span class="yes">да</span></td><td>Модель подписки для корпоративного ПО подразумевает регулярные платежи от клиентов.<br><span class="badge m-суждение">суждение модели</span>
-<span class="muted small">уверенность: низкая</span></td></tr><tr><td>3. Без чужих денег</td><td><span class="yes">да</span></td><td>Платформа предоставляет SaaS-решение и не участвует в финансовых транзакциях или хранении средств клиентов.<br><span class="badge m-суждение">суждение модели</span>
-<span class="muted small">уверенность: низкая</span></td></tr><tr><td>4. Не трейдинг/госуслуги</td><td><span class="yes">да</span></td><td>AI-платформа для корпоративного бизнеса не является торговой площадкой или государственным сервисом.<br><span class="badge m-суждение">суждение модели</span>
-<span class="muted small">уверенность: низкая</span></td></tr><tr><td>5. Аналог $300 млн+</td><td><span class="yes">да</span></td><td>Компания Legora имеет оценку 8.8 миллиардов долларов, что значительно превышает порог в 300 миллионов долларов.<br><span class="badge m-первоисточник">первоисточник</span>
+<div>Критерии отбора</div><div><table class="small"><tr><td>1. Онлайн без лицензии</td><td><span class="yes ico">✓</span></td><td>AI-платформа для корпоративного бизнеса является чисто программным решением и не требует лицензирования или физической инфраструктуры.<br><span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span></td></tr><tr><td>2. Повторные деньги</td><td><span class="yes ico">✓</span></td><td>Модель подписки для корпоративного ПО подразумевает регулярные платежи от клиентов.<br><span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span></td></tr><tr><td>3. Без чужих денег</td><td><span class="yes ico">✓</span></td><td>Платформа предоставляет SaaS-решение и не участвует в финансовых транзакциях или хранении средств клиентов.<br><span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span></td></tr><tr><td>4. Не трейдинг/госуслуги</td><td><span class="yes ico">✓</span></td><td>AI-платформа для корпоративного бизнеса не является торговой площадкой или государственным сервисом.<br><span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span></td></tr><tr><td>5. Аналог $300 млн+</td><td><span class="yes ico">✓</span></td><td>Компания Legora имеет оценку 8.8 миллиардов долларов, что значительно превышает порог в 300 миллионов долларов.<br><span class="badge m-первоисточник">первоисточник</span>
 <span class="muted small">уверенность: высокая · 2026-10-21</span> <a class="small" href="https://legora.com/newsroom/legora-raises-550-million-series-e-at-8.8-billion-valuation-to-accelerate-growth" target="_blank" rel="noopener">источник</a></td></tr></table></div>
 <div>Оценка шансов</div><div><table class="small">
 <tr><td>Скорость MVP <span class="muted">· вес 25</span></td><td><b>3</b><div class="bar"><i style="width:60.0%"></i></div></td>
@@ -668,9 +691,9 @@ button{font:inherit;padding:5px 12px;border:1px solid var(--line);background:var
 </td></tr><tr><td>Незанятая ниша <span class="muted">· вес 15</span></td><td><b>2</b><div class="bar"><i style="width:40.0%"></i></div></td>
 <td>Рынок насыщен крупными игроками и облачными гигантами, что затрудняет вход для новых AI-native компаний без уникального вертикального решения.<br><span class="badge m-первоисточник">первоисточник</span>
 <span class="muted small">уверенность: средняя · 2026-05-28</span> <a class="small" href="https://www.intelmarketresearch.com/ai-native-application-market-46947" target="_blank" rel="noopener">источник</a>
-</td></tr><tr><td>Риски (обратная шкала) <span class="muted">· вес 10</span></td><td><b>1.0</b><div class="bar"><i style="width:20.0%"></i></div></td>
+</td></tr><tr><td>Мало рисков <span class="muted">· вес 10</span></td><td><b>1.0</b><div class="bar"><i style="width:20.0%"></i></div></td>
 <td><span class="muted">из рисков критика</span>
-</td></tr><tr><td>Уверенность данных <span class="muted">· вес 10</span></td><td><b>2.4</b><div class="bar"><i style="width:48.0%"></i></div></td>
+</td></tr><tr><td>Подтверждённость данных <span class="muted">· вес 10</span></td><td><b>2.4</b><div class="bar"><i style="width:48.0%"></i></div></td>
 <td><span class="muted">доля утверждений с подтверждённым источником</span></td></tr>
 </table></div>
 <div>Главные риски</div><div><ul class="small">
@@ -697,10 +720,10 @@ button{font:inherit;padding:5px 12px;border:1px solid var(--line);background:var
 </div></div>
 
 <div class="card" id="prime-intellect">
-<div class="head"><h3>11. Prime Intellect</h3><span><span class="num">1.93</span> <span class="muted">из 5</span></span></div>
-<div class="small muted">Место 11 из 12: тянет вниз: короткий цикл продажи (1)</div>
+<div class="head"><h3>11. Платформа с вычислительными мощностями и инструментами для создания ИИ-агентов.</h3><span><span class="pill s-lo">1.93</span> <span class="muted">из 5</span></span></div>
+<div class="ex">пример компании: <b>Prime Intellect</b></div>
+<div class="small muted">Место 11 из 12: слабое место: короткий цикл продажи (1 из 5)</div>
 <div class="grid">
-<div>Модель</div><div>Платформа с вычислительными мощностями и инструментами для создания ИИ-агентов.</div>
 <div>На чём зарабатывает</div><div>Платформа для корпораций по созданию и развертыванию ИИ-агентов с доступом к вычислительным мощностям.<br><span class="small">Корпоративная подписка (SaaS).</span></div>
 <div>Формат выручки</div><div>подписка</div>
 <div>Кто клиент</div><div>Корпорации</div>
@@ -709,11 +732,11 @@ button{font:inherit;padding:5px 12px;border:1px solid var(--line);background:var
 <div>Откуда узнали</div><div><a href="https://techcrunch.com/2026/07/08/prime-intellect-raises-130m-series-a-to-help-enterprises-build-their-own-ai-agents/" target="_blank" rel="noopener">https://techcrunch.com/2026/07/08/prime-intellect-raises-130m-serie...</a> · Jul 8, 2026</div>
 <div>Аналог $300 млн+</div><div>CoreWeave — 19 миллиардов долларов<br><span class="badge m-суждение">суждение модели</span>
 <span class="muted small">уверенность: низкая</span></div>
-<div>Критерии отбора</div><div><table class="small"><tr><td>1. Онлайн без лицензии</td><td><span class="yes">да</span></td><td>Платформа является программным обеспечением (SaaS), не требует лицензирования и физической инфраструктуры.<br><span class="badge m-суждение">суждение модели</span>
-<span class="muted small">уверенность: низкая</span></td></tr><tr><td>2. Повторные деньги</td><td><span class="yes">да</span></td><td>Модель подписки подразумевает регулярные платежи от корпоративных клиентов за доступ к вычислительным мощностям.<br><span class="badge m-суждение">суждение модели</span>
-<span class="muted small">уверенность: низкая</span></td></tr><tr><td>3. Без чужих денег</td><td><span class="yes">да</span></td><td>Платформа предоставляет доступ к ресурсам, не выступая финансовым посредником или хранителем средств.<br><span class="badge m-суждение">суждение модели</span>
-<span class="muted small">уверенность: низкая</span></td></tr><tr><td>4. Не трейдинг/госуслуги</td><td><span class="yes">да</span></td><td>Предоставление вычислительных мощностей для ИИ не является трейдингом или государственным сервисом.<br><span class="badge m-суждение">суждение модели</span>
-<span class="muted small">уверенность: низкая</span></td></tr><tr><td>5. Аналог $300 млн+</td><td><span class="yes">да</span></td><td>Компании уровня Lambda Labs или CoreWeave имеют оценку значительно выше 300 млн долларов.<br><span class="badge m-суждение">суждение модели</span>
+<div>Критерии отбора</div><div><table class="small"><tr><td>1. Онлайн без лицензии</td><td><span class="yes ico">✓</span></td><td>Платформа является программным обеспечением (SaaS), не требует лицензирования и физической инфраструктуры.<br><span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span></td></tr><tr><td>2. Повторные деньги</td><td><span class="yes ico">✓</span></td><td>Модель подписки подразумевает регулярные платежи от корпоративных клиентов за доступ к вычислительным мощностям.<br><span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span></td></tr><tr><td>3. Без чужих денег</td><td><span class="yes ico">✓</span></td><td>Платформа предоставляет доступ к ресурсам, не выступая финансовым посредником или хранителем средств.<br><span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span></td></tr><tr><td>4. Не трейдинг/госуслуги</td><td><span class="yes ico">✓</span></td><td>Предоставление вычислительных мощностей для ИИ не является трейдингом или государственным сервисом.<br><span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span></td></tr><tr><td>5. Аналог $300 млн+</td><td><span class="yes ico">✓</span></td><td>Компании уровня Lambda Labs или CoreWeave имеют оценку значительно выше 300 млн долларов.<br><span class="badge m-суждение">суждение модели</span>
 <span class="muted small">уверенность: низкая</span></td></tr></table></div>
 <div>Оценка шансов</div><div><table class="small">
 <tr><td>Скорость MVP <span class="muted">· вес 25</span></td><td><b>2</b><div class="bar"><i style="width:40.0%"></i></div></td>
@@ -728,9 +751,9 @@ button{font:inherit;padding:5px 12px;border:1px solid var(--line);background:var
 </td></tr><tr><td>Незанятая ниша <span class="muted">· вес 15</span></td><td><b>3</b><div class="bar"><i style="width:60.0%"></i></div></td>
 <td>Рынок высокопроизводительных модулей и ИИ-инструментов активно растет, однако конкуренция с крупными облачными провайдерами очень высока.<br><span class="badge m-первоисточник">первоисточник</span>
 <span class="muted small">уверенность: средняя · 2026-08-05</span> <a class="small" href="https://www.intelmarketresearch.com/high-computing-power-ai-module-market-31862" target="_blank" rel="noopener">источник</a>
-</td></tr><tr><td>Риски (обратная шкала) <span class="muted">· вес 10</span></td><td><b>1.33</b><div class="bar"><i style="width:27.0%"></i></div></td>
+</td></tr><tr><td>Мало рисков <span class="muted">· вес 10</span></td><td><b>1.33</b><div class="bar"><i style="width:27.0%"></i></div></td>
 <td><span class="muted">из рисков критика</span>
-</td></tr><tr><td>Уверенность данных <span class="muted">· вес 10</span></td><td><b>2.47</b><div class="bar"><i style="width:49.0%"></i></div></td>
+</td></tr><tr><td>Подтверждённость данных <span class="muted">· вес 10</span></td><td><b>2.47</b><div class="bar"><i style="width:49.0%"></i></div></td>
 <td><span class="muted">доля утверждений с подтверждённым источником</span></td></tr>
 </table></div>
 <div>Главные риски</div><div><ul class="small">
@@ -756,10 +779,10 @@ button{font:inherit;padding:5px 12px;border:1px solid var(--line);background:var
 </div></div>
 
 <div class="card" id="veeva">
-<div class="head"><h3>12. Veeva</h3><span><span class="num">1.78</span> <span class="muted">из 5</span></span></div>
-<div class="small muted">Место 12 из 12: тянет вниз: короткий цикл продажи (1)</div>
+<div class="head"><h3>12. Облачное программное обеспечение для фармацевтической и биотехнологической индустрии</h3><span><span class="pill s-lo">1.78</span> <span class="muted">из 5</span></span></div>
+<div class="ex">пример компании: <b>Veeva</b></div>
+<div class="small muted">Место 12 из 12: слабое место: короткий цикл продажи (1 из 5)</div>
 <div class="grid">
-<div>Модель</div><div>Облачное программное обеспечение для фармацевтической и биотехнологической индустрии</div>
 <div>На чём зарабатывает</div><div>Разработка специализированного SaaS-решения для автоматизации процессов в фармацевтической и биотехнологической индустрии по модели подписки.<br><span class="small">Ежемесячная или ежегодная подписка (SaaS subscription).</span></div>
 <div>Формат выручки</div><div>подписка</div>
 <div>Кто клиент</div><div>Фармацевтические и биотехнологические компании</div>
@@ -768,11 +791,11 @@ button{font:inherit;padding:5px 12px;border:1px solid var(--line);background:var
 <div>Откуда узнали</div><div><a href="https://qubit.capital/blog/rise-vertical-saas-sector-specific-opportunities" target="_blank" rel="noopener">https://qubit.capital/blog/rise-vertical-saas-sector-specific-opportunities</a> · Jan 21, 2026</div>
 <div>Аналог $300 млн+</div><div>Veeva Systems — Более 300 млн долларов (публичная компания)<br><span class="badge m-первоисточник">первоисточник</span>
 <span class="muted small">уверенность: высокая · 2013-10-16</span> <a class="small" href="https://www.cbinsights.com/company/veeva-systems/financials" target="_blank" rel="noopener">источник</a></div>
-<div>Критерии отбора</div><div><table class="small"><tr><td>1. Онлайн без лицензии</td><td><span class="yes">да</span></td><td>Облачное ПО для фармацевтики является SaaS-решением, не требующим лицензирования или физического присутствия в цепочке поставок.<br><span class="badge m-суждение">суждение модели</span>
-<span class="muted small">уверенность: низкая</span></td></tr><tr><td>2. Повторные деньги</td><td><span class="yes">да</span></td><td>Модель SaaS предполагает регулярную подписку на использование программного обеспечения.<br><span class="badge m-суждение">суждение модели</span>
-<span class="muted small">уверенность: низкая</span></td></tr><tr><td>3. Без чужих денег</td><td><span class="yes">да</span></td><td>Компания предоставляет доступ к ПО, не участвуя в финансовых транзакциях клиентов и не выступая посредником в платежах.<br><span class="badge m-суждение">суждение модели</span>
-<span class="muted small">уверенность: низкая</span></td></tr><tr><td>4. Не трейдинг/госуслуги</td><td><span class="yes">да</span></td><td>ПО предназначено для управления данными и процессами в фарминдустрии, а не для биржевой торговли.<br><span class="badge m-суждение">суждение модели</span>
-<span class="muted small">уверенность: низкая</span></td></tr><tr><td>5. Аналог $300 млн+</td><td><span class="yes">да</span></td><td>Veeva Systems является публичной компанией с рыночной капитализацией, значительно превышающей 300 млн долларов.<br><span class="badge m-первоисточник">первоисточник</span>
+<div>Критерии отбора</div><div><table class="small"><tr><td>1. Онлайн без лицензии</td><td><span class="yes ico">✓</span></td><td>Облачное ПО для фармацевтики является SaaS-решением, не требующим лицензирования или физического присутствия в цепочке поставок.<br><span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span></td></tr><tr><td>2. Повторные деньги</td><td><span class="yes ico">✓</span></td><td>Модель SaaS предполагает регулярную подписку на использование программного обеспечения.<br><span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span></td></tr><tr><td>3. Без чужих денег</td><td><span class="yes ico">✓</span></td><td>Компания предоставляет доступ к ПО, не участвуя в финансовых транзакциях клиентов и не выступая посредником в платежах.<br><span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span></td></tr><tr><td>4. Не трейдинг/госуслуги</td><td><span class="yes ico">✓</span></td><td>ПО предназначено для управления данными и процессами в фарминдустрии, а не для биржевой торговли.<br><span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span></td></tr><tr><td>5. Аналог $300 млн+</td><td><span class="yes ico">✓</span></td><td>Veeva Systems является публичной компанией с рыночной капитализацией, значительно превышающей 300 млн долларов.<br><span class="badge m-первоисточник">первоисточник</span>
 <span class="muted small">уверенность: высокая</span> <a class="small" href="https://www.cbinsights.com/company/veeva-systems/financials" target="_blank" rel="noopener">источник</a></td></tr></table></div>
 <div>Оценка шансов</div><div><table class="small">
 <tr><td>Скорость MVP <span class="muted">· вес 25</span></td><td><b>2</b><div class="bar"><i style="width:40.0%"></i></div></td>
@@ -787,9 +810,9 @@ button{font:inherit;padding:5px 12px;border:1px solid var(--line);background:var
 </td></tr><tr><td>Незанятая ниша <span class="muted">· вес 15</span></td><td><b>2</b><div class="bar"><i style="width:40.0%"></i></div></td>
 <td>Рынок высококонкурентен и консолидирован вокруг гигантов вроде Veeva, что оставляет мало места для новых игроков без уникального технологического прорыва.<br><span class="badge m-первоисточник">первоисточник</span>
 <span class="muted small">уверенность: высокая · 2026-09-18</span> <a class="small" href="https://www.precedenceresearch.com/cloud-computing-market" target="_blank" rel="noopener">источник</a>
-</td></tr><tr><td>Риски (обратная шкала) <span class="muted">· вес 10</span></td><td><b>1.0</b><div class="bar"><i style="width:20.0%"></i></div></td>
+</td></tr><tr><td>Мало рисков <span class="muted">· вес 10</span></td><td><b>1.0</b><div class="bar"><i style="width:20.0%"></i></div></td>
 <td><span class="muted">из рисков критика</span>
-</td></tr><tr><td>Уверенность данных <span class="muted">· вес 10</span></td><td><b>2.8</b><div class="bar"><i style="width:56.0%"></i></div></td>
+</td></tr><tr><td>Подтверждённость данных <span class="muted">· вес 10</span></td><td><b>2.8</b><div class="bar"><i style="width:56.0%"></i></div></td>
 <td><span class="muted">доля утверждений с подтверждённым источником</span></td></tr>
 </table></div>
 <div>Главные риски</div><div><ul class="small">
@@ -817,43 +840,44 @@ button{font:inherit;padding:5px 12px;border:1px solid var(--line);background:var
 
 
 <h2>Отсеянные — какой критерий сработал</h2>
+<p class="small muted section-note">Красным — критерий, который модель не прошла. Причина — по первому из них.</p>
 <table class="small"><tr><th>Модель</th><th title="Законно и полностью онлайн, без собственной лицензии до первого клиента. НЕ проходит: физическая доставка, склад, курьеры, производство, железо, медизделия; платёжные, банковские, страховые, брокерские, медицинские услуги, где нужна своя лицензия или регистрация у регулятора">1. Онлайн без лицензии</th><th title="Деньги повторяются: подписка или комиссия с регулярных операций одного и того же клиента. НЕ проходит: разовая продажа, проект, разовая комиссия с крупной сделки (недвижимость, найм)">2. Повторные деньги</th><th title="Не берём на себя кредит, страховку или хранение чужих денег. НЕ проходит: кредитные карты, BNPL, займы, кошельки, электронные деньги, переводы, эквайринг, payroll с проводкой денег через свои счета. Проходит: приём оплаты через Stripe/Paddle/Stripe Connect">3. Без чужих денег</th><th title="Не трейдинг и не государственный сервис. НЕ проходит: биржи, брокеры, торговые боты, крипто-торговля, госуслуги и госзаказ как основной клиент. Данные и софт для трейдеров — проходит">4. Не трейдинг/госуслуги</th><th title="На рынке есть ЛЮБАЯ компания (не обязательно эта) с такой же моделью размером порядка $300 млн+ — по последнему раунду, аналогу или оценке в прессе; важен порядок. Сама компания-пример может быть маленькой">5. Аналог $300 млн+</th><th>Причина</th></tr>
 <tr><td><b>Toast</b><br><span class="muted">Комплексная платформа управления для ресторанного бизнеса</span></td>
-<td><span class="no">нет</span><br><span class="muted">низкая</span></td><td><span class="yes">да</span></td><td><span class="no">нет</span><br><span class="muted">низкая</span></td><td><span class="yes">да</span></td><td><span class="yes">да</span></td>
+<td class="x"><span class="no ico">✗</span><br><span class="muted">уверенность: низкая</span></td><td class="ok">✓</td><td class="x"><span class="no ico">✗</span><br><span class="muted">уверенность: низкая</span></td><td class="ok">✓</td><td class="ok">✓</td>
 <td>1. Онлайн без лицензии: Платформа для ресторанов часто требует интеграции с физическим оборудованием (POS-терминалы, принтеры чеков), что нарушает требование чисто онлайн-модели. <a href="https://qubit.capital/blog/rise-vertical-saas-sector-specific-opportunities" target="_blank" rel="noopener">источник</a></td></tr><tr><td><b>Tandem Health</b><br><span class="muted">AI-операционная система для медицинских учреждений</span></td>
-<td><span class="no">нет</span><br><span class="muted">низкая</span></td><td><span class="yes">да</span></td><td><span class="yes">да</span></td><td><span class="yes">да</span></td><td><span class="yes">да</span></td>
+<td class="x"><span class="no ico">✗</span><br><span class="muted">уверенность: низкая</span></td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td>
 <td>1. Онлайн без лицензии: Медицинские системы обработки данных часто подпадают под жесткое регулирование (GDPR, HIPAA) и требования к сертификации ПО как медицинского изделия, что требует лицензирования. <a href="https://www.eu-startups.com/tag/series-b/" target="_blank" rel="noopener">источник</a></td></tr><tr><td><b>PhonePe</b><br><span class="muted">Сервис цифровых платежей и финансовых услуг</span></td>
-<td><span class="no">нет</span><br><span class="muted">низкая</span></td><td><span class="yes">да</span></td><td><span class="no">нет</span><br><span class="muted">низкая</span></td><td><span class="yes">да</span></td><td><span class="yes">да</span></td>
+<td class="x"><span class="no ico">✗</span><br><span class="muted">уверенность: низкая</span></td><td class="ok">✓</td><td class="x"><span class="no ico">✗</span><br><span class="muted">уверенность: низкая</span></td><td class="ok">✓</td><td class="ok">✓</td>
 <td>1. Онлайн без лицензии: Сервис цифровых платежей требует лицензирования деятельности в качестве платежного агента или оператора электронных денежных средств в большинстве юрисдикций. <a href="https://venturecapitaltracker.com/india-unicorn-startups-2026" target="_blank" rel="noopener">источник</a></td></tr><tr><td><b>Razorpay</b><br><span class="muted">Платежный шлюз для обработки онлайн-платежей</span></td>
-<td><span class="no">нет</span><br><span class="muted">низкая</span></td><td><span class="yes">да</span></td><td><span class="no">нет</span><br><span class="muted">низкая</span></td><td><span class="yes">да</span></td><td><span class="yes">да</span></td>
+<td class="x"><span class="no ico">✗</span><br><span class="muted">уверенность: низкая</span></td><td class="ok">✓</td><td class="x"><span class="no ico">✗</span><br><span class="muted">уверенность: низкая</span></td><td class="ok">✓</td><td class="ok">✓</td>
 <td>1. Онлайн без лицензии: Платежный шлюз требует лицензирования деятельности в качестве платежного агента или оператора по переводу денежных средств в большинстве юрисдикций. <a href="https://venturecapitaltracker.com/india-unicorn-startups-2026" target="_blank" rel="noopener">источник</a></td></tr><tr><td><b>Zepto</b><br><span class="muted">Сервис быстрой доставки продуктов питания</span></td>
-<td><span class="no">нет</span><br><span class="muted">высокая</span></td><td><span class="no">нет</span><br><span class="muted">низкая</span></td><td><span class="yes">да</span></td><td><span class="yes">да</span></td><td><span class="yes">да</span></td>
+<td class="x"><span class="no ico">✗</span><br><span class="muted">уверенность: высокая</span></td><td class="x"><span class="no ico">✗</span><br><span class="muted">уверенность: низкая</span></td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td>
 <td>1. Онлайн без лицензии: Модель предполагает физическую доставку товаров и использование сети микро-складов, что прямо исключено критерием. <a href="https://venturecapitaltracker.com/india-unicorn-startups-2026" target="_blank" rel="noopener">источник</a></td></tr><tr><td><b>DayOne</b><br><span class="muted">Строительство и эксплуатация центров обработки данных</span></td>
-<td><span class="no">нет</span><br><span class="muted">низкая</span></td><td><span class="yes">да</span></td><td><span class="yes">да</span></td><td><span class="yes">да</span></td><td><span class="yes">да</span></td>
+<td class="x"><span class="no ico">✗</span><br><span class="muted">уверенность: низкая</span></td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td>
 <td>1. Онлайн без лицензии: Строительство и эксплуатация дата-центров требуют физической инфраструктуры, капитального строительства и работы с оборудованием, что не является полностью онлайн-сервисом. <a href="https://beststartup.asia/southeast-asia-startup-funding-h1-2026/" target="_blank" rel="noopener">источник</a></td></tr><tr><td><b>Duetti</b><br><span class="muted">Финансовая платформа для музыкантов и авторов, предоставляющая авансы под будущие доходы.</span></td>
-<td><span class="no">нет</span><br><span class="muted">низкая</span></td><td><span class="no">нет</span><br><span class="muted">низкая</span></td><td><span class="no">нет</span><br><span class="muted">низкая</span></td><td><span class="yes">да</span></td><td><span class="yes">да</span></td>
+<td class="x"><span class="no ico">✗</span><br><span class="muted">уверенность: низкая</span></td><td class="x"><span class="no ico">✗</span><br><span class="muted">уверенность: низкая</span></td><td class="x"><span class="no ico">✗</span><br><span class="muted">уверенность: низкая</span></td><td class="ok">✓</td><td class="ok">✓</td>
 <td>1. Онлайн без лицензии: Модель предполагает предоставление финансовых авансов, что требует лицензирования или регистрации в качестве финансовой организации в большинстве юрисдикций. <a href="https://www.netinfluencer.com/creator-economy-funding-2026-3-1-billion-80-rounds/" target="_blank" rel="noopener">источник</a></td></tr><tr><td><b>Whatnot</b><br><span class="muted">Маркетплейс для лайв-шоппинга и коллекционных товаров.</span></td>
-<td><span class="yes">да</span></td><td><span class="no">нет</span><br><span class="muted">низкая</span></td><td><span class="yes">да</span></td><td><span class="yes">да</span></td><td><span class="yes">да</span></td>
+<td class="ok">✓</td><td class="x"><span class="no ico">✗</span><br><span class="muted">уверенность: низкая</span></td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td>
 <td>2. Повторные деньги: Модель маркетплейса основана на транзакционной комиссии с разовых продаж, а не на регулярных подписках или повторяющихся платежах от одного клиента. <a href="https://www.netinfluencer.com/creator-economy-funding-2026-3-1-billion-80-rounds/" target="_blank" rel="noopener">источник</a></td></tr><tr><td><b>OnlyFans</b><br><span class="muted">Платформа подписки для доступа к эксклюзивному контенту авторов.</span></td>
-<td><span class="yes">да</span></td><td><span class="yes">да</span></td><td><span class="no">нет</span><br><span class="muted">низкая</span></td><td><span class="yes">да</span></td><td><span class="yes">да</span></td>
+<td class="ok">✓</td><td class="ok">✓</td><td class="x"><span class="no ico">✗</span><br><span class="muted">уверенность: низкая</span></td><td class="ok">✓</td><td class="ok">✓</td>
 <td>3. Без чужих денег: Платформы такого типа часто выступают в роли платежного агента, пропуская деньги через свои счета, что несет риски хранения чужих средств. <a href="https://www.netinfluencer.com/creator-economy-funding-2026-3-1-billion-80-rounds/" target="_blank" rel="noopener">источник</a></td></tr><tr><td><b>CreatorFi</b><br><span class="muted">Финтех-платформа, предоставляющая финансирование медиа-операторам под будущие доходы.</span></td>
-<td><span class="no">нет</span><br><span class="muted">низкая</span></td><td><span class="yes">да</span></td><td><span class="no">нет</span><br><span class="muted">низкая</span></td><td><span class="yes">да</span></td><td><span class="yes">да</span></td>
+<td class="x"><span class="no ico">✗</span><br><span class="muted">уверенность: низкая</span></td><td class="ok">✓</td><td class="x"><span class="no ico">✗</span><br><span class="muted">уверенность: низкая</span></td><td class="ok">✓</td><td class="ok">✓</td>
 <td>1. Онлайн без лицензии: Модель предполагает предоставление финансирования, что в большинстве юрисдикций требует лицензии на кредитную или финансовую деятельность. <a href="https://www.alleywatch.com/2026/09/creatorfi-creator-economy-fintech-ip-backed-financing-capital-factoring-gaming-music-content-platform-billy-huang/" target="_blank" rel="noopener">источник</a></td></tr><tr><td><b>Sava Technologies</b><br><span class="muted">Разработчик носимых биосенсоров для мониторинга уровня глюкозы.</span></td>
-<td><span class="no">нет</span><br><span class="muted">низкая</span></td><td><span class="no">нет</span><br><span class="muted">низкая</span></td><td><span class="yes">да</span></td><td><span class="yes">да</span></td><td><span class="yes">да</span></td>
+<td class="x"><span class="no ico">✗</span><br><span class="muted">уверенность: низкая</span></td><td class="x"><span class="no ico">✗</span><br><span class="muted">уверенность: низкая</span></td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td>
 <td>1. Онлайн без лицензии: Разработка и продажа носимых биосенсоров требует сертификации медицинских изделий и регуляторного одобрения, что не является полностью онлайн-моделью. <a href="https://www.eu-startups.com/2026/10/londons-sava-raises-e32-08-million-and-partners-with-ascensia-to-bring-its-glucose-microsensor-to-europe/" target="_blank" rel="noopener">источник</a></td></tr><tr><td><b>Dwelly</b><br><span class="muted">AI-платформа для управления недвижимостью и агентство по аренде жилья</span></td>
-<td><span class="no">нет</span><br><span class="muted">низкая</span></td><td><span class="yes">да</span></td><td><span class="no">нет</span><br><span class="muted">низкая</span></td><td><span class="yes">да</span></td><td><span class="yes">да</span></td>
+<td class="x"><span class="no ico">✗</span><br><span class="muted">уверенность: низкая</span></td><td class="ok">✓</td><td class="x"><span class="no ico">✗</span><br><span class="muted">уверенность: низкая</span></td><td class="ok">✓</td><td class="ok">✓</td>
 <td>1. Онлайн без лицензии: Управление недвижимостью требует лицензирования деятельности агентов и соблюдения локальных жилищных норм, что не является полностью онлайн-сервисом без регуляторных барьеров. <a href="https://www.thesaasnews.com/news/dwelly-raises-170m-series-b/" target="_blank" rel="noopener">источник</a></td></tr><tr><td><b>HiBob</b><br><span class="muted">HR-платформа для управления персоналом, расчетом зарплат и наймом</span></td>
-<td><span class="no">нет</span><br><span class="muted">низкая</span></td><td><span class="yes">да</span></td><td><span class="no">нет</span><br><span class="muted">низкая</span></td><td><span class="yes">да</span></td><td><span class="yes">да</span></td>
+<td class="x"><span class="no ico">✗</span><br><span class="muted">уверенность: низкая</span></td><td class="ok">✓</td><td class="x"><span class="no ico">✗</span><br><span class="muted">уверенность: низкая</span></td><td class="ok">✓</td><td class="ok">✓</td>
 <td>1. Онлайн без лицензии: Расчет зарплат (payroll) требует глубокой интеграции с налоговыми органами и соблюдения жестких регуляторных требований в каждой стране присутствия. <a href="https://siliconangle.com/2026/09/01/hr-software-startup-hibob-raises-166m-after-annualized-revenue-tops-400m/" target="_blank" rel="noopener">источник</a></td></tr><tr><td><b>Spiro</b><br><span class="muted">Продажа и лизинг электромотоциклов для частных лиц и служб доставки</span></td>
-<td><span class="no">нет</span><br><span class="muted">низкая</span></td><td><span class="yes">да</span></td><td><span class="no">нет</span><br><span class="muted">низкая</span></td><td><span class="yes">да</span></td><td><span class="yes">да</span></td>
+<td class="x"><span class="no ico">✗</span><br><span class="muted">уверенность: низкая</span></td><td class="ok">✓</td><td class="x"><span class="no ico">✗</span><br><span class="muted">уверенность: низкая</span></td><td class="ok">✓</td><td class="ok">✓</td>
 <td>1. Онлайн без лицензии: Модель предполагает физическую поставку транспортных средств и обслуживание парка, что не является полностью онлайн-сервисом. <a href="https://startupmaphub.com/blog/30-african-startups-that-raised-funding-2026" target="_blank" rel="noopener">источник</a></td></tr><tr><td><b>Chowdeck</b><br><span class="muted">Платформа для быстрой доставки еды и продуктов из ресторанов и магазинов</span></td>
-<td><span class="no">нет</span><br><span class="muted">низкая</span></td><td><span class="yes">да</span></td><td><span class="no">нет</span><br><span class="muted">низкая</span></td><td><span class="yes">да</span></td><td><span class="yes">да</span></td>
+<td class="x"><span class="no ico">✗</span><br><span class="muted">уверенность: низкая</span></td><td class="ok">✓</td><td class="x"><span class="no ico">✗</span><br><span class="muted">уверенность: низкая</span></td><td class="ok">✓</td><td class="ok">✓</td>
 <td>1. Онлайн без лицензии: Модель доставки еды требует физической логистики, курьеров и операционной деятельности в офлайне, что не соответствует критерию полностью онлайн-сервиса. <a href="https://techcabal.com/2026/12/01/chowdeck-raises-21-million-for-expansion/" target="_blank" rel="noopener">источник</a></td></tr><tr><td><b>Valternative</b><br><span class="muted">Финансовые услуги и управление активами</span></td>
-<td><span class="no">нет</span><br><span class="muted">низкая</span></td><td><span class="yes">да</span></td><td><span class="no">нет</span><br><span class="muted">низкая</span></td><td><span class="no">нет</span><br><span class="muted">низкая</span></td><td><span class="yes">да</span></td>
+<td class="x"><span class="no ico">✗</span><br><span class="muted">уверенность: низкая</span></td><td class="ok">✓</td><td class="x"><span class="no ico">✗</span><br><span class="muted">уверенность: низкая</span></td><td class="x"><span class="no ico">✗</span><br><span class="muted">уверенность: низкая</span></td><td class="ok">✓</td>
 <td>1. Онлайн без лицензии: Финансовые услуги и управление активами требуют лицензирования регулятором, что не соответствует критерию полностью онлайн-модели без лицензии. <a href="https://siliconafrica.org/african-startup-funding-roundup-december-6-2026/" target="_blank" rel="noopener">источник</a></td></tr><tr><td><b>Trella</b><br><span class="muted">Цифровая платформа для грузоперевозок и логистики</span></td>
-<td><span class="no">нет</span><br><span class="muted">низкая</span></td><td><span class="yes">да</span></td><td><span class="no">нет</span><br><span class="muted">низкая</span></td><td><span class="yes">да</span></td><td><span class="yes">да</span></td>
+<td class="x"><span class="no ico">✗</span><br><span class="muted">уверенность: низкая</span></td><td class="ok">✓</td><td class="x"><span class="no ico">✗</span><br><span class="muted">уверенность: низкая</span></td><td class="ok">✓</td><td class="ok">✓</td>
 <td>1. Онлайн без лицензии: Логистические платформы требуют сложной операционной деятельности, взаимодействия с физическими перевозчиками и часто подпадают под транспортное регулирование. <a href="https://siliconafrica.org/african-startup-funding-roundup-december-6-2026/" target="_blank" rel="noopener">источник</a></td></tr><tr><td><b>barq</b><br><span class="muted">Логистические решения и доставка последней мили</span></td>
-<td><span class="no">нет</span><br><span class="muted">низкая</span></td><td><span class="yes">да</span></td><td><span class="yes">да</span></td><td><span class="yes">да</span></td><td><span class="yes">да</span></td>
+<td class="x"><span class="no ico">✗</span><br><span class="muted">уверенность: низкая</span></td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td>
 <td>1. Онлайн без лицензии: Логистика последней мили требует физической инфраструктуры, курьеров и управления материальными потоками, что не является полностью онлайн-сервисом. <a href="https://www.startupsraised.com/top/biggest-funding-rounds-middle-east-2026" target="_blank" rel="noopener">источник</a></td></tr>
 </table>
 

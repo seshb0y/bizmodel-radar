@@ -28,6 +28,10 @@ def main():
         return search(queries, n, stage, item_id)
 
     dropped = []
+    if "--render" in sys.argv:  # только перерисовать отчёт из готовых результатов, без сети и ИИ
+        found = common.load_yaml(common.OUT / "discover" / "all.json")
+        results = [safe_evaluate(m, cfg, lambda *a: None, lambda *a: []) for m in found["candidates"]]
+        sys.exit(print(f"Отчёт: {render(results, cfg, found['dropped'])}"))
     if "--manual" in sys.argv:  # запасной путь: ручной список, если поиск недоступен
         models = common.load_yaml(common.ROOT / "data" / "models.yaml")
     else:

@@ -42,3 +42,9 @@ def test_ungrounded_description_dropped(tmp_env):
 def test_clean_date():
     assert discover.clean_date("null") == "" and discover.clean_date("2999-01-01") == ""
     assert discover.clean_date("2025-03-01") == "2025-03-01" and discover.clean_date("март 2025") == "март 2025"
+
+
+def test_relative_date_becomes_absolute():
+    import time
+    assert discover.clean_date("5 days ago") == time.strftime("%Y-%m-%d", time.localtime(time.time() - 5 * 86400))
+    assert discover.clean_date("an hour ago") == time.strftime("%Y-%m-%d")

@@ -59,6 +59,11 @@ def grounded(c, source):
 def clean_date(value):
     """«null», «unknown» и даты из будущего — пусто."""
     v = str(value or "").strip()
+    rel = re.fullmatch(r"(\d+|an?|one)\s+(hour|day|week|month)s?\s+ago", v.lower())
+    if rel:
+        n = 1 if not rel.group(1).isdigit() else int(rel.group(1))
+        days = n * {"hour": 0, "day": 1, "week": 7, "month": 30}[rel.group(2)]
+        return time.strftime("%Y-%m-%d", time.localtime(time.time() - days * 86400))
     if v.lower() in ("null", "none", "unknown", "n/a", "-", "—"):
         return ""
     m = re.match(r"(\d{4})(?:-(\d{2}))?(?:-(\d{2}))?", v)

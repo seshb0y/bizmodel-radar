@@ -5,11 +5,13 @@ from collections import Counter
 from jinja2 import Environment, FileSystemLoader
 
 from . import common
+from .discover import clean_date
 
 
 def render(results, cfg, dropped=()):
     # autoescape=True явно: тексты от LLM и поиска — недоверенный ввод; select_autoescape() не экранирует .j2
     env = Environment(loader=FileSystemLoader(common.ROOT / "pipeline" / "templates"), autoescape=True)
+    env.filters["date"] = clean_date
     rejected = [r for r in results if r["status"] == "rejected"]
     reject_counts = Counter(k for r in rejected for k in r["filter"].get("failed_all") or [r["filter"]["failed_criterion"]])
     crit_names = {c["id"]: c.get("short", c["id"]) for c in cfg["filter_criteria"]}

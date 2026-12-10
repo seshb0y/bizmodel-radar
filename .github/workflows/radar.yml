@@ -1,0 +1,50 @@
+# Прогон радара без компьютера и без Python у пользователя:
+# кнопка «Run workflow» во вкладке Actions или автоматически по понедельникам.
+# Отчёт публикуется на GitHub Pages, ссылка постоянная.
+name: radar
+
+on:
+  workflow_dispatch:
+    inputs:
+      fresh:
+        description: "Искать новые модели (иначе только перепроверить найденные)"
+        type: boolean
+        default: true
+  schedule:
+    - cron: "0 6 * * 1"   # понедельник 09:00 МСК
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency: radar
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13", cache: pip}
+      - run: pip install -r requirements.txt
+      - name: Новый поиск
+        if: github.event_name == 'schedule' || inputs.fresh
+        run: rm -rf result/discover result/filter result/critic result/verify result/score result/log.jsonl
+      - name: Прогон
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+        run: python run.py
+      - name: Сохранить результат в репозитории
+        run: |
+          git config user.name "radar-bot"
+          git config user.email "radar-bot@users.noreply.github.com"
+          git add result
+          git commit -m "прогон радара $(date +%d.%m.%Y)" || echo "без изменений"
+          git push
+      - run: mkdir -p site && cp result/report.html site/index.html
+      - uses: actions/upload-pages-artifact@v3
+        with: {path: site}
+      - uses: actions/deploy-pages@v4

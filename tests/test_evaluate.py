@@ -97,7 +97,7 @@ def test_garbage_criterion_score_becomes_one(tmp_env):
 
 def test_card_has_rank_reason_and_failure_point(tmp_env):
     r = run(model(1), make_ask(5))
-    assert "тянут вверх" in r["why"]
+    assert "сильные стороны" in r["why"]
     html = render.render([r, run(model(3), make_ask(5, reject=True))], CFG).read_text(encoding="utf-8")
-    for text in ("точка", "тянут вверх", "Модель3", "3. Без чужих денег"):
+    for text in ("точка", "сильные стороны", "Модель3", "3. Без чужих денег"):
         assert text in html

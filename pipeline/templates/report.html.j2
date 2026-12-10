@@ -30,13 +30,25 @@ th{background:#fafaf7;font-weight:600}
 ul{margin:2px 0;padding-left:18px}a{color:var(--accent)}
 details summary{cursor:pointer;color:var(--accent)}
 button{font:inherit;padding:5px 12px;border:1px solid var(--line);background:var(--card);border-radius:6px;cursor:pointer}
+.pill{display:inline-block;min-width:52px;text-align:center;font-weight:700;border-radius:8px;padding:2px 8px;font-size:17px}
+.s-hi{background:#dff3e6;color:#156c39}.s-mid{background:#fdf1d6;color:#8a5a00}.s-lo{background:#fbe1df;color:#9b211a}
+.top3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0 6px}
+.lead{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none;color:inherit;display:block}
+.lead:hover{border-color:var(--accent)}.lead .place{font-size:12px;color:var(--muted);text-transform:none}
+.lead h4{margin:4px 0 2px;font-size:16px}.lead p{margin:6px 0 0;font-size:13px;color:var(--muted)}
+.ex{font-size:13px;color:var(--muted)}.ex b{color:var(--ink)}
+td.x{background:#fdecea}td.ok{color:var(--ok)}
+.ico{font-weight:700;font-size:15px}
+.section-note{margin:-4px 0 10px}
+@media(max-width:700px){.top3{grid-template-columns:1fr}}
 @media(max-width:700px){.grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body><main>
 {% macro badge(p) %}{% if p %}{% set method = (p.method or "суждение модели")|string %}<span class="badge m-{{ method.split(' ')[0] }}">{{ method }}</span>
-<span class="muted small">уверенность: {{ (p.confidence or "низкая")|string }}{% if p.date %} · {{ p.date }}{% endif %}</span>{% if p.source_url %} <a class="small" href="{{ p.source_url }}" target="_blank" rel="noopener">источник</a>{% endif %}{% endif %}{% endmacro %}
-{% macro yn(c) %}{% if c.passed is sameas true %}<span class="yes">да</span>{% else %}<span class="no">нет</span>{% endif %}{% endmacro %}
+<span class="muted small">уверенность: {{ (p.confidence or "низкая")|string }}{% if p.date|date %} · {{ p.date|date }}{% endif %}</span>{% if p.source_url %} <a class="small" href="{{ p.source_url }}" target="_blank" rel="noopener">источник</a>{% endif %}{% endif %}{% endmacro %}
+{% macro yn(c) %}{% if c.passed is sameas true %}<span class="yes ico">✓</span>{% else %}<span class="no ico">✗</span>{% endif %}{% endmacro %}
+{% macro pill(v) %}<span class="pill {{ 's-hi' if v >= 3 else ('s-mid' if v >= 2.3 else 's-lo') }}">{{ v }}</span>{% endmacro %}
 {% set icons = {"подтверждено": "✅", "опровергнуто": "❌", "противоречие": "⚠️", "нет источника": "❓"} %}
 
 <h1>Радар бизнес-моделей</h1>
@@ -51,14 +63,19 @@ button{font:inherit;padding:5px 12px;border:1px solid var(--line);background:var
 {% if reject_counts %}<p class="small muted">Отсеяны по критериям (у модели может сработать несколько):
 {% for key, n in reject_counts %}{{ crit_names[key] }} — {{ n }}{% if not loop.last %}; {% endif %}{% endfor %}.</p>{% endif %}
 
+{% if scored %}<div class="top3">{% for r in scored[:3] %}<a class="lead" href="#{{ r.model.id }}">
+<span class="place">{{ loop.index }} место · балл</span> {{ pill(r.total) }}
+<h4>{{ r.model.model|truncate(80) }}</h4><span class="ex">пример: <b>{{ r.model.name }}</b> · {{ r.model.market }}</span>
+<p>{{ r.why }}</p></a>{% endfor %}</div>{% endif %}
+
 <h2>Рейтинг</h2>
 <p><button id="flip">Показать от слабой к сильной</button> <span class="muted small">Место 1 — самая перспективная. Клик по названию — карточка.</span></p>
 <table id="rating">
-<thead><tr><th>Место</th><th>Модель</th><th>Балл из 5</th><th>Почему здесь</th><th>Где сломается</th></tr></thead>
+<thead><tr><th>Место</th><th>Модель и пример компании</th><th>Балл из 5</th><th>Почему здесь</th><th>Где сломается</th></tr></thead>
 <tbody>
 {% for r in scored %}
-<tr><td class="num">{{ loop.index }}</td><td><a href="#{{ r.model.id }}"><b>{{ r.model.name }}</b></a><br><span class="small muted">{{ r.model.market }}</span></td>
-<td class="num">{{ r.total }}</td><td class="small">{{ r.why }}</td><td class="small">{{ r.score.failure_point|truncate(cfg.max_text_len) }}</td></tr>
+<tr><td class="num">{{ loop.index }}</td><td><a href="#{{ r.model.id }}">{{ r.model.model|truncate(90) }}</a><br><span class="ex">пример: <b>{{ r.model.name }}</b> · {{ r.model.market }}</span></td>
+<td>{{ pill(r.total) }}</td><td class="small">{{ r.why }}</td><td class="small">{{ r.score.failure_point|truncate(cfg.max_text_len) }}</td></tr>
 {% endfor %}
 </tbody></table>
 
@@ -70,16 +87,16 @@ button{font:inherit;padding:5px 12px;border:1px solid var(--line);background:var
 <span class="badge m-нужен">нужен человек</span> источники спорят</p>
 {% for r in scored %}
 <div class="card" id="{{ r.model.id }}">
-<div class="head"><h3>{{ loop.index }}. {{ r.model.name }}</h3><span><span class="num">{{ r.total }}</span> <span class="muted">из 5</span></span></div>
+<div class="head"><h3>{{ loop.index }}. {{ r.model.model }}</h3><span>{{ pill(r.total) }} <span class="muted">из 5</span></span></div>
+<div class="ex">пример компании: <b>{{ r.model.name }}</b></div>
 <div class="small muted">Место {{ loop.index }} из {{ scored|length }}: {{ r.why }}</div>
 <div class="grid">
-<div>Модель</div><div>{{ r.model.model }}</div>
 <div>На чём зарабатывает</div><div>{{ r.score.summary|truncate(cfg.max_text_len) }}<br><span class="small">{{ r.score.payment|truncate(cfg.max_text_len) }}</span></div>
 <div>Формат выручки</div><div>{{ r.score.revenue_format }}</div>
 <div>Кто клиент</div><div>{{ r.model.customer }}</div>
 <div>Рынок</div><div>{{ r.model.market }}</div>
 <div>Где точка отказа</div><div class="fail">{{ r.score.failure_point|truncate(cfg.max_text_len) }}</div>
-<div>Откуда узнали</div><div><a href="{{ r.model.url }}" target="_blank" rel="noopener">{{ r.model.url|truncate(70) }}</a>{% if r.model.date %} · {{ r.model.date }}{% endif %}</div>
+<div>Откуда узнали</div><div><a href="{{ r.model.url }}" target="_blank" rel="noopener">{{ r.model.url|truncate(70) }}</a>{% if r.model.date|date %} · {{ r.model.date|date }}{% endif %}</div>
 <div>Аналог $300 млн+</div><div>{{ r.filter.analog.name }} — {{ r.filter.analog.valuation }}<br>{{ badge(r.filter.analog) }}</div>
 <div>Критерии отбора</div><div><table class="small">{% for c in r.filter.criteria %}<tr><td>{{ crit_names[c.id] }}</td><td>{{ yn(c) }}</td><td>{{ c.note|truncate(cfg.max_text_len) }}<br>{{ badge(c) }}</td></tr>{% endfor %}</table></div>
 <div>Оценка шансов</div><div><table class="small">
@@ -99,9 +116,10 @@ button{font:inherit;padding:5px 12px;border:1px solid var(--line);background:var
 {% endfor %}
 
 <h2>Отсеянные — какой критерий сработал</h2>
+<p class="small muted section-note">Красным — критерий, который модель не прошла. Причина — по первому из них.</p>
 <table class="small"><tr><th>Модель</th>{% for c in cfg.filter_criteria %}<th title="{{ c.text }}">{{ crit_names[c.id] }}</th>{% endfor %}<th>Причина</th></tr>
 {% for r in rejected %}<tr><td><b>{{ r.model.name }}</b><br><span class="muted">{{ r.model.model|truncate(90) }}</span></td>
-{% for c in r.filter.criteria %}<td>{{ yn(c) }}{% if c.passed is not sameas true %}<br><span class="muted">{{ c.confidence or "низкая" }}</span>{% endif %}</td>{% endfor %}
+{% for c in r.filter.criteria %}{% if c.passed is sameas true %}<td class="ok">✓</td>{% else %}<td class="x"><span class="no ico">✗</span><br><span class="muted">уверенность: {{ c.confidence or "низкая" }}</span></td>{% endif %}{% endfor %}
 <td>{{ crit_names[r.filter.failed_criterion] }}: {{ r.filter.reason|truncate(cfg.max_text_len) }}{% if r.model.url %} <a href="{{ r.model.url }}" target="_blank" rel="noopener">источник</a>{% endif %}</td></tr>{% endfor %}
 </table>
 
