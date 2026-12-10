@@ -28,15 +28,20 @@ def chrome(args):
 
 def offsets(tmp):
     """Координаты разделов: копия отчёта со скриптом, который пишет их в атрибут body."""
-    js = ("<script>addEventListener('load',()=>{const o={};document.querySelectorAll('h2,.card,#rating')"
-          ".forEach((e,i)=>{o[e.id||e.textContent.trim().slice(0,12)]=Math.round(e.getBoundingClientRect().top"
+    js = ("<script>addEventListener('load',()=>{const o={};document.querySelectorAll('section[id],.card')"
+          ".forEach((e,i)=>{o[e.id]=Math.round(e.getBoundingClientRect().top"
           "+scrollY)});o.H=document.body.scrollHeight;document.body.setAttribute('data-off',JSON.stringify(o))})"
           "</script></body>")
     page = tmp / "off.html"
-    page.write_text(REPORT.read_text(encoding="utf-8").replace("</body>", js), encoding="utf-8")
+    page.write_text(opened(REPORT.read_text(encoding="utf-8")).replace("</body>", js), encoding="utf-8")
     dom = chrome(["--window-size=1366,900", "--virtual-time-budget=3000", "--dump-dom", page.as_uri()])
     raw = re.search(r'data-off="([^"]+)"', dom).group(1).replace("&quot;", '"')
     return json.loads(raw)
+
+
+def opened(html):
+    """Первая карточка раскрыта — её и показываем."""
+    return html.replace('<details class="card"', '<details open class="card"', 1)
 
 
 def font(size, bold=False):
@@ -103,12 +108,14 @@ def main():
     tmp = Path(tempfile.mkdtemp())
     o = offsets(tmp)
     tall = tmp / "tall.png"
-    chrome([f"--window-size=1366,{o['H'] + 40}", f"--screenshot={tall}", REPORT.as_uri()])
+    page = tmp / "page.html"
+    page.write_text(opened(REPORT.read_text(encoding="utf-8")), encoding="utf-8")
+    chrome([f"--window-size=1366,{o['H'] + 40}", f"--screenshot={tall}", page.as_uri()])
     html = REPORT.read_text(encoding="utf-8")
-    num = lambda label: re.search(r"<b>(\d+)</b>" + label, html).group(1)
-    total, passed, rejected = num("проверено"), num("прошли"), num("отсеяны")
-    first = next(k for k in o if k not in ("H",) and o[k] > o["Карточки про"])  # первая карточка
-    card, rej = o[first], o["Отсеянные — "]
+    num = lambda label: re.search(r"<b>(\d+)</b><span>" + label, html).group(1)
+    total, passed, rejected = num("моделей проверено"), num("прошли"), num("отсеяны")
+    first = min((k for k in o if k not in ("H", "top", "rating", "cards", "rejected", "method")), key=o.get)
+    card, rej = o[first], o["rejected"]
 
     scenes = [
         ("title", ("Радар бизнес-моделей", ["Тестовое задание: система сама находит бизнес-модели в интернете, "
@@ -116,15 +123,15 @@ def main():
         ("page", (f"Система сама нашла в интернете {total} бизнес-моделей вне СНГ и проверила каждую по пяти "
                   f"критериям: {passed} прошли, {rejected} отсеяны.", 0, 0), 9),
         ("page", ("Сверху три самые перспективные. Балл из 5 — оценка вероятности за 3 месяца запустить тест "
-                  "и получить первую оплату.", 120, 120), 8),
-        ("page", ("Рейтинг: место, балл, почему модель на этом месте и где тест скорее всего сломается. Кнопка "
-                  "переворачивает порядок «от слабой к сильной».", o["rating"] - 60, o["rating"] + 500), 11),
+                  "и получить первую оплату.", 330, 330), 8),
+        ("page", ("Рейтинг: место, балл и почему модель на этом месте. Кнопка переворачивает порядок «от слабой "
+                  "к сильной», клик по строке открывает карточку.", o["rating"] - 30, o["rating"] + 500), 11),
         ("page", ("Карточка: модель и пример компании, на чём зарабатывает, формат выручки, кто клиент, рынок, "
-                  "точка отказа, источник со ссылкой и датой.", card - 20, card - 20), 10),
+                  "точка отказа, источник со ссылкой и датой.", card - 40, card - 40), 10),
         ("page", ("По каждому критерию — да или нет, уверенность и источник. Зелёная метка — подтверждено "
-                  "страницей, серая — вывод ИИ, его стоит перепроверить.", card + 330, card + 560), 10),
+                  "страницей, серая — вывод ИИ, его стоит перепроверить.", card + 330, card + 780), 11),
         ("page", ("Независимый критик ищет, почему модель не принесёт денег. Второй агент перепроверяет его доводы "
-                  "по своим источникам, не видя выводов критика.", card + 900, card + 1150), 11),
+                  "по своим источникам, не видя выводов критика.", card + 1180, card + 1400), 11),
         ("page", ("Отсеянные: красным — критерий, который не пройден. Доставка, платежи, кредиты, медицина не "
                   "проходят «онлайн без лицензии» и «без чужих денег».", rej - 20, rej + 700), 13),
         ("title", ("Как пользоваться", [

@@ -5,137 +5,274 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Радар бизнес-моделей</title>
 <style>
-:root{--bg:#f6f6f3;--card:#fff;--ink:#1b1b1b;--muted:#6b6b6b;--line:#e3e3de;--accent:#1f4fc4;
---src:#1e8a4a;--calc:#1f4fc4;--model:#7a7a7a;--human:#c8620f;--ok:#1e8a4a;--bad:#b3261e}
-*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink)}
-main{max-width:1100px;margin:0 auto;padding:28px 16px 60px}
-h1{font-size:26px;margin:0 0 4px}h2{font-size:19px;margin:36px 0 10px}h3{margin:0;font-size:18px}
-.muted{color:var(--muted)}.small{font-size:13px}
-table{border-collapse:collapse;width:100%;background:var(--card)}
-th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
-th{background:#fafaf7;font-weight:600}
-.stats{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
-.stat{background:var(--card);border:1px solid var(--line);padding:10px 16px;border-radius:8px;min-width:130px}
-.stat b{font-size:24px;display:block}
-.num{font-weight:700;font-size:18px;white-space:nowrap}
-.bar{height:6px;background:var(--line);border-radius:3px;margin:3px 0 2px;width:120px}.bar i{display:block;height:100%;background:var(--accent);border-radius:3px}
-.badge{display:inline-block;font-size:11px;padding:1px 6px;border-radius:10px;color:#fff;white-space:nowrap}
+:root{
+  --bg:#f4f2ee;--paper:#fffdf9;--ink:#16181d;--ink2:#3d4049;--muted:#7a7d85;--line:#e6e2da;--line2:#efebe4;
+  --accent:#1d4ed8;--accent-soft:#e8eefc;
+  --hi:#0f7a43;--hi-soft:#e3f3ea;--mid:#a26100;--mid-soft:#fbf0db;--lo:#b42318;--lo-soft:#fbe6e3;
+  --src:#0f7a43;--calc:#1d4ed8;--model:#8a8d94;--human:#c2410c;
+  --serif:"Iowan Old Style","Palatino Linotype",Georgia,serif;
+  --sans:Inter,"Segoe UI",system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px;display:grid;grid-template-columns:190px 1fr;gap:48px}
+nav{position:sticky;top:0;align-self:start;padding:44px 0;font-size:13px}
+nav .brand{font:600 13px var(--sans);letter-spacing:.02em;color:var(--ink);margin-bottom:22px;display:flex;gap:8px;align-items:center}
+nav .brand i{width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+nav a{display:block;color:var(--muted);padding:5px 0 5px 12px;border-left:2px solid var(--line)}
+nav a:hover{color:var(--ink);text-decoration:none;border-color:var(--ink)}
+nav .meta{margin-top:26px;color:var(--muted);line-height:1.5}
+main{padding:44px 0 90px;min-width:0}
+section{margin-top:64px}
+.eyebrow{font:600 11.5px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1{font:500 44px/1.1 var(--serif);letter-spacing:-.01em;margin:10px 0 14px}
+h2{font:500 28px/1.2 var(--serif);margin:6px 0 6px}
+.lede{font-size:17px;color:var(--ink2);max-width:760px;margin:0}
+.sub{color:var(--muted);font-size:14px;margin:0 0 20px;max-width:760px}
+.small{font-size:13px}.muted{color:var(--muted)}
+
+/* воронка */
+.funnel{display:grid;grid-template-columns:repeat(4,1fr);margin-top:30px;background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.funnel div{padding:18px 20px;border-right:1px solid var(--line2);position:relative}
+.funnel div:last-child{border-right:0}
+.funnel b{display:block;font:500 34px/1 var(--serif);margin-bottom:6px}
+.funnel span{font-size:13px;color:var(--muted)}
+.funnel .ok b{color:var(--hi)}.funnel .no b{color:var(--lo)}
+.funnel .bar{position:absolute;left:0;bottom:0;height:3px;background:var(--accent)}
+.why-out{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:12.5px;padding:4px 10px;border-radius:999px;background:var(--paper);border:1px solid var(--line);color:var(--ink2)}
+.chip b{color:var(--lo);font-weight:600}
+
+/* лидеры */
+.podium{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+.lead{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:10px;color:inherit;transition:border-color .15s,transform .15s}
+.lead:hover{border-color:var(--ink);text-decoration:none;transform:translateY(-2px)}
+.lead .top{display:flex;justify-content:space-between;align-items:center}
+.lead .place{font:500 30px/1 var(--serif);color:var(--muted)}
+.lead h3{font:600 16px/1.35 var(--sans);margin:0}
+.lead p{margin:0;font-size:13px;color:var(--muted)}
+
+/* общие элементы */
+.mono{width:34px;height:34px;border-radius:9px;display:inline-grid;place-items:center;font:600 14px var(--sans);color:#fff;flex:none}
+.score{display:inline-flex;align-items:baseline;gap:3px;font:600 15px var(--sans);padding:3px 9px;border-radius:8px}
+.score small{font-weight:500;font-size:11px;opacity:.7}
+.s-hi{background:var(--hi-soft);color:var(--hi)}.s-mid{background:var(--mid-soft);color:var(--mid)}.s-lo{background:var(--lo-soft);color:var(--lo)}
+.meter{height:6px;border-radius:3px;background:var(--line2);overflow:hidden}.meter i{display:block;height:100%;border-radius:3px;background:var(--ink)}
+.dots{display:inline-flex;gap:4px}.dots i{width:9px;height:9px;border-radius:50%;background:var(--hi)}.dots i.x{background:var(--lo)}
+.badge{display:inline-block;font-size:11px;line-height:1.6;padding:0 7px;border-radius:999px;color:#fff;white-space:nowrap;vertical-align:1px}
 .m-первоисточник{background:var(--src)}.m-расчёт{background:var(--calc)}.m-суждение{background:var(--model)}.m-нужен{background:var(--human)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:12px 0}
-.card .head{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
-.grid{display:grid;grid-template-columns:180px 1fr;gap:6px 14px;margin-top:12px}
-.grid>div:nth-child(odd){color:var(--muted)}
-.fail{border-left:3px solid var(--bad);padding-left:8px}
-.yes{color:var(--ok);font-weight:600}.no{color:var(--bad);font-weight:600}
-ul{margin:2px 0;padding-left:18px}a{color:var(--accent)}
-details summary{cursor:pointer;color:var(--accent)}
-button{font:inherit;padding:5px 12px;border:1px solid var(--line);background:var(--card);border-radius:6px;cursor:pointer}
-.pill{display:inline-block;min-width:52px;text-align:center;font-weight:700;border-radius:8px;padding:2px 8px;font-size:17px}
-.s-hi{background:#dff3e6;color:#156c39}.s-mid{background:#fdf1d6;color:#8a5a00}.s-lo{background:#fbe1df;color:#9b211a}
-.top3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0 6px}
-.lead{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none;color:inherit;display:block}
-.lead:hover{border-color:var(--accent)}.lead .place{font-size:12px;color:var(--muted);text-transform:none}
-.lead h4{margin:4px 0 2px;font-size:16px}.lead p{margin:6px 0 0;font-size:13px;color:var(--muted)}
-.ex{font-size:13px;color:var(--muted)}.ex b{color:var(--ink)}
-td.x{background:#fdecea}td.ok{color:var(--ok)}
-.ico{font-weight:700;font-size:15px}
-.section-note{margin:-4px 0 10px}
-@media(max-width:700px){.top3{grid-template-columns:1fr}}
-@media(max-width:700px){.grid{grid-template-columns:1fr}}
+.ev{font-size:12px;color:var(--muted)}
+
+/* рейтинг */
+.board{background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.row{display:grid;grid-template-columns:44px 1fr 260px 92px;gap:16px;align-items:center;padding:14px 20px;border-top:1px solid var(--line2);color:inherit}
+.row:first-child{border-top:0}
+a.row:hover{background:#faf7f1;text-decoration:none}
+.row .n{font:500 22px var(--serif);color:var(--muted)}
+.row .who{display:flex;gap:12px;align-items:center;min-width:0}
+.row .who div{min-width:0}
+.row .t{font-weight:600;font-size:14.5px;line-height:1.35}
+.row .s{font-size:12.5px;color:var(--muted)}
+.row .m{display:flex;flex-direction:column;gap:6px}
+.head{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);background:#faf7f1;padding:10px 20px}
+.toolbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+button{font:500 13px var(--sans);padding:7px 12px;border:1px solid var(--line);background:var(--paper);border-radius:8px;cursor:pointer;color:var(--ink)}
+button:hover{border-color:var(--ink)}
+
+/* карточки */
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;margin-top:14px;overflow:hidden}
+.card>summary{list-style:none;cursor:pointer;padding:20px 22px;display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:start}
+.card>summary::-webkit-details-marker{display:none}
+.card>summary:hover{background:#faf7f1}
+.card h3{font:600 17px/1.35 var(--sans);margin:0 0 4px}
+.card .tag{font-size:12.5px;color:var(--muted)}
+.card .right{text-align:right;display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+.card .open{font-size:12px;color:var(--accent)}
+.card[open] .open::after{content:" ▲"}.card:not([open]) .open::after{content:" ▼"}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line2)}
+.facts div{padding:12px 22px;border-right:1px solid var(--line2);font-size:13.5px}
+.facts div:last-child{border-right:0}
+.facts span{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:2px}
+.fail{margin:0;padding:14px 22px;border-top:1px solid var(--line2);background:var(--lo-soft);font-size:14px;color:#5c1610}
+.fail b{color:var(--lo)}
+.body{padding:6px 22px 22px;border-top:1px solid var(--line2)}
+.body h4{font:600 11.5px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:22px 0 10px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.crit{display:grid;grid-template-columns:22px 210px 1fr;gap:10px;padding:9px 0;border-top:1px solid var(--line2);font-size:13.5px}
+.crit:first-of-type{border-top:0}
+.ok{color:var(--hi);font-weight:700}.no{color:var(--lo);font-weight:700}
+.sc{display:grid;grid-template-columns:232px 44px 1fr;gap:10px;align-items:start;padding:9px 0;border-top:1px solid var(--line2);font-size:13.5px}
+.sc .meter{display:block;margin:2px 0 8px;max-width:260px}
+.risk{padding:9px 0;border-top:1px solid var(--line2);font-size:13.5px}
+.risk .v{margin-top:3px;font-size:12.5px;color:var(--ink2)}
+ul.plan{margin:0;padding-left:18px;font-size:13.5px}
+details.more summary{cursor:pointer;color:var(--accent);font-size:13px;margin-top:8px}
+
+/* отсев */
+.matrix{width:100%;border-collapse:separate;border-spacing:0;background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:13px}
+.matrix th{font:600 11px var(--sans);text-transform:uppercase;letter-spacing:.05em;color:var(--muted);text-align:left;padding:10px 12px;background:#faf7f1;vertical-align:bottom}
+.matrix td{padding:11px 12px;border-top:1px solid var(--line2);vertical-align:top}
+.matrix td.c{text-align:center;width:64px}.matrix td.why{min-width:360px}
+.matrix td.c i{display:inline-block;width:22px;height:22px;border-radius:6px;line-height:22px;font-style:normal;font-weight:700}
+.matrix td.c i.y{background:var(--hi-soft);color:var(--hi)}.matrix td.c i.n{background:var(--lo);color:#fff}
+.matrix .nm{font-weight:600}
+
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--muted);margin:6px 0 4px}
+footer{margin-top:70px;padding-top:20px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+@media(max-width:900px){.wrap{grid-template-columns:1fr;gap:0}nav{display:none}.podium,.two,.facts,.funnel{grid-template-columns:1fr 1fr}.row{grid-template-columns:34px 1fr 80px}.row .m{display:none}}
+@media print{nav{display:none}.wrap{display:block}.card .body{display:block}}
 </style>
 </head>
-<body><main>
+<body>
 {% macro badge(p) %}{% if p %}{% set method = (p.method or "суждение модели")|string %}<span class="badge m-{{ method.split(' ')[0] }}">{{ method }}</span>
-<span class="muted small">уверенность: {{ (p.confidence or "низкая")|string }}{% if p.date|date %} · {{ p.date|date }}{% endif %}</span>{% if p.source_url %} <a class="small" href="{{ p.source_url }}" target="_blank" rel="noopener">источник</a>{% endif %}{% endif %}{% endmacro %}
-{% macro yn(c) %}{% if c.passed is sameas true %}<span class="yes ico">✓</span>{% else %}<span class="no ico">✗</span>{% endif %}{% endmacro %}
-{% macro pill(v) %}<span class="pill {{ 's-hi' if v >= 3 else ('s-mid' if v >= 2.3 else 's-lo') }}">{{ v }}</span>{% endmacro %}
+<span class="ev">уверенность: {{ (p.confidence or "низкая")|string }}{% if p.date|date %} · {{ p.date|date }}{% endif %}{% if p.source_url %} · <a href="{{ p.source_url }}" target="_blank" rel="noopener">источник</a>{% endif %}</span>{% endif %}{% endmacro %}
+{% macro score(v) %}<span class="score {{ 's-hi' if v >= 3 else ('s-mid' if v >= 2.3 else 's-lo') }}">{{ v }}<small>/5</small></span>{% endmacro %}
+{% macro mono(name) %}{% set hues = [221, 160, 12, 262, 190, 32, 340, 140, 280, 200] %}<span class="mono" style="background:hsl({{ hues[(name|length) % 10] }},55%,42%)">{{ (name or "?")[:1]|upper }}</span>{% endmacro %}
+{% macro dots(f) %}<span class="dots" title="5 критериев отбора">{% for c in f.criteria %}<i class="{{ '' if c.passed is sameas true else 'x' }}"></i>{% endfor %}</span>{% endmacro %}
 {% set icons = {"подтверждено": "✅", "опровергнуто": "❌", "противоречие": "⚠️", "нет источника": "❓"} %}
+{% set found_total = total_count + (dropped|sum(attribute=1) if dropped else 0) %}
 
-<h1>Радар бизнес-моделей</h1>
-<p class="muted">Рейтинг — по оценке вероятности за 3 месяца запустить тест, проверить спрос и получить первую оплату.
-Прогон {{ generated }}. Кандидатов система нашла сама в открытом интернете.</p>
-<div class="stats">
-  <div class="stat"><b>{{ total_count }}</b>проверено моделей</div>
-  <div class="stat"><b>{{ scored|length }}</b>прошли все 5 критериев</div>
-  <div class="stat"><b>{{ rejected|length }}</b>отсеяны</div>
-  {% if unverified %}<div class="stat"><b>{{ unverified|length }}</b>не проверены (сбой)</div>{% endif %}
-</div>
-{% if reject_counts %}<p class="small muted">Отсеяны по критериям (у модели может сработать несколько):
-{% for key, n in reject_counts %}{{ crit_names[key] }} — {{ n }}{% if not loop.last %}; {% endif %}{% endfor %}.</p>{% endif %}
+<div class="wrap">
+<nav>
+  <div class="brand"><i></i>Радар бизнес-моделей</div>
+  <a href="#top">Итог</a>
+  <a href="#rating">Рейтинг</a>
+  <a href="#cards">Карточки</a>
+  <a href="#rejected">Отсеянные</a>
+  <a href="#method">Как читать</a>
+  <div class="meta">Прогон {{ generated }}<br>{{ total_count }} моделей · рынки вне СНГ</div>
+</nav>
 
-{% if scored %}<div class="top3">{% for r in scored[:3] %}<a class="lead" href="#{{ r.model.id }}">
-<span class="place">{{ loop.index }} место · балл</span> {{ pill(r.total) }}
-<h4>{{ r.model.model|truncate(80) }}</h4><span class="ex">пример: <b>{{ r.model.name }}</b> · {{ r.model.market }}</span>
-<p>{{ r.why }}</p></a>{% endfor %}</div>{% endif %}
+<main>
+<header id="top">
+  <div class="eyebrow">Радар бизнес-моделей · прогон {{ generated }}</div>
+  <h1>{{ scored|length }} из {{ total_count }} моделей прошли отбор</h1>
+  <p class="lede">{% if scored %}Лучшие шансы на первую оплату за 3 месяца — у модели «{{ scored[0].model.model|truncate(90) }}» (пример: {{ scored[0].model.name }}). {% endif %}Система сама нашла кандидатов в открытом интернете, проверила каждого по пяти критериям и оценила, насколько реально за 3 месяца запустить тест, проверить спрос и получить первую оплату.</p>
 
-<h2>Рейтинг</h2>
-<p><button id="flip">Показать от слабой к сильной</button> <span class="muted small">Место 1 — самая перспективная. Клик по названию — карточка.</span></p>
-<table id="rating">
-<thead><tr><th>Место</th><th>Модель и пример компании</th><th>Балл из 5</th><th>Почему здесь</th><th>Где сломается</th></tr></thead>
-<tbody>
-{% for r in scored %}
-<tr><td class="num">{{ loop.index }}</td><td><a href="#{{ r.model.id }}">{{ r.model.model|truncate(90) }}</a><br><span class="ex">пример: <b>{{ r.model.name }}</b> · {{ r.model.market }}</span></td>
-<td>{{ pill(r.total) }}</td><td class="small">{{ r.why }}</td><td class="small">{{ r.score.failure_point|truncate(cfg.max_text_len) }}</td></tr>
-{% endfor %}
-</tbody></table>
+  <div class="funnel">
+    {% if dropped %}<div><b>{{ found_total }}</b><span>упоминаний компаний в поиске</span><i class="bar" style="width:100%"></i></div>{% endif %}
+    <div><b>{{ total_count }}</b><span>моделей проверено по критериям</span><i class="bar" style="width:{{ (100 * total_count / found_total)|round }}%"></i></div>
+    <div class="ok"><b>{{ scored|length }}</b><span>прошли все 5 критериев</span><i class="bar" style="width:{{ (100 * scored|length / found_total)|round }}%;background:var(--hi)"></i></div>
+    <div class="no"><b>{{ rejected|length }}</b><span>отсеяны{% if unverified %}, ещё {{ unverified|length }} не проверены (сбой){% endif %}</span><i class="bar" style="width:{{ (100 * rejected|length / found_total)|round }}%;background:var(--lo)"></i></div>
+  </div>
+  {% if reject_counts %}<div class="why-out">{% for key, n in reject_counts %}<span class="chip">{{ crit_names[key] }} — <b>{{ n }}</b></span>{% endfor %}<span class="chip muted">у модели может сработать несколько</span></div>{% endif %}
 
-<h2>Карточки прошедших</h2>
-<p class="muted small">Откуда каждое утверждение:
-<span class="badge m-первоисточник">первоисточник</span> найдено на странице по ссылке ·
-<span class="badge m-расчёт">расчёт</span> ·
-<span class="badge m-суждение">суждение модели</span> вывод ИИ без страницы, перепроверять ·
-<span class="badge m-нужен">нужен человек</span> источники спорят</p>
-{% for r in scored %}
-<div class="card" id="{{ r.model.id }}">
-<div class="head"><h3>{{ loop.index }}. {{ r.model.model }}</h3><span>{{ pill(r.total) }} <span class="muted">из 5</span></span></div>
-<div class="ex">пример компании: <b>{{ r.model.name }}</b></div>
-<div class="small muted">Место {{ loop.index }} из {{ scored|length }}: {{ r.why }}</div>
-<div class="grid">
-<div>На чём зарабатывает</div><div>{{ r.score.summary|truncate(cfg.max_text_len) }}<br><span class="small">{{ r.score.payment|truncate(cfg.max_text_len) }}</span></div>
-<div>Формат выручки</div><div>{{ r.score.revenue_format }}</div>
-<div>Кто клиент</div><div>{{ r.model.customer }}</div>
-<div>Рынок</div><div>{{ r.model.market }}</div>
-<div>Где точка отказа</div><div class="fail">{{ r.score.failure_point|truncate(cfg.max_text_len) }}</div>
-<div>Откуда узнали</div><div><a href="{{ r.model.url }}" target="_blank" rel="noopener">{{ r.model.url|truncate(70) }}</a>{% if r.model.date|date %} · {{ r.model.date|date }}{% endif %}</div>
-<div>Аналог $300 млн+</div><div>{{ r.filter.analog.name }} — {{ r.filter.analog.valuation }}<br>{{ badge(r.filter.analog) }}</div>
-<div>Критерии отбора</div><div><table class="small">{% for c in r.filter.criteria %}<tr><td>{{ crit_names[c.id] }}</td><td>{{ yn(c) }}</td><td>{{ c.note|truncate(cfg.max_text_len) }}<br>{{ badge(c) }}</td></tr>{% endfor %}</table></div>
-<div>Оценка шансов</div><div><table class="small">
-{% for key, weight in cfg.weights.items() %}<tr><td>{{ cfg.labels[key] }} <span class="muted">· вес {{ weight }}</span></td><td><b>{{ r.scores[key] }}</b><div class="bar"><i style="width:{{ (r.scores[key] / 5 * 100)|round }}%"></i></div></td>
-<td>{% if key in r.score.scores %}{{ r.score.scores[key].rationale|truncate(cfg.max_text_len) }}<br>{{ badge(r.score.scores[key]) }}
-{% elif key == "risk" %}<span class="muted">из рисков критика{% if not r.verify_ok %} (проверка не выполнена){% endif %}</span>
-{% else %}<span class="muted">доля утверждений с подтверждённым источником</span>{% endif %}</td></tr>{% endfor %}
-</table></div>
-<div>Главные риски</div><div><ul class="small">
-{% for c in r.top %}<li>{{ c.claim|truncate(cfg.max_text_len) }} <span class="muted">(сила {{ c.severity }} из 5)</span><br>
-{% if c.verdict %}{{ icons.get(c.verdict.status, "❓") }} проверка: {{ c.verdict.status }} — {{ c.verdict.evidence|truncate(cfg.max_text_len) }}{% if c.verdict.conflict_value %} / другое значение: {{ c.verdict.conflict_value }}{% endif %} {{ badge(c.verdict) }}
-{% else %}❓ не проверено{% endif %}</li>{% endfor %}</ul>
-<details class="small"><summary>все {{ r.critic.claims|length }} возражений критика</summary><ul>{% for c in r.critic.claims %}<li>{{ c.claim|truncate(cfg.max_text_len) }} {{ badge(c) }}</li>{% endfor %}</ul></details></div>
-<div>Тест за 2 недели</div><div><ul class="small">{% for s in r.score.test_plan %}<li>{{ s|truncate(cfg.max_text_len) }}</li>{% endfor %}</ul>
-<span class="small">{{ r.score.test_cost }} · до первой оплаты ~{{ r.score.test_weeks }} нед. <span class="badge m-суждение">суждение модели</span></span></div>
-</div></div>
-{% endfor %}
+  {% if scored %}<div class="podium">{% for r in scored[:3] %}<a class="lead" href="#{{ r.model.id }}" onclick="openCard('{{ r.model.id }}')">
+    <div class="top"><span class="place">{{ loop.index }}</span>{{ score(r.total) }}</div>
+    <h3>{{ r.model.model|truncate(80) }}</h3>
+    <p>пример: <b style="color:var(--ink)">{{ r.model.name }}</b> · {{ r.model.market }}</p>
+    <p>{{ r.why }}</p></a>{% endfor %}</div>{% endif %}
+</header>
 
-<h2>Отсеянные — какой критерий сработал</h2>
-<p class="small muted section-note">Красным — критерий, который модель не прошла. Причина — по первому из них.</p>
-<table class="small"><tr><th>Модель</th>{% for c in cfg.filter_criteria %}<th title="{{ c.text }}">{{ crit_names[c.id] }}</th>{% endfor %}<th>Причина</th></tr>
-{% for r in rejected %}<tr><td><b>{{ r.model.name }}</b><br><span class="muted">{{ r.model.model|truncate(90) }}</span></td>
-{% for c in r.filter.criteria %}{% if c.passed is sameas true %}<td class="ok">✓</td>{% else %}<td class="x"><span class="no ico">✗</span><br><span class="muted">уверенность: {{ c.confidence or "низкая" }}</span></td>{% endif %}{% endfor %}
-<td>{{ crit_names[r.filter.failed_criterion] }}: {{ r.filter.reason|truncate(cfg.max_text_len) }}{% if r.model.url %} <a href="{{ r.model.url }}" target="_blank" rel="noopener">источник</a>{% endif %}</td></tr>{% endfor %}
-</table>
+<section id="rating">
+  <div class="toolbar"><div><div class="eyebrow">Рейтинг</div><h2>От самой перспективной к самой слабой</h2></div>
+  <button id="flip">↕ От слабой к сильной</button></div>
+  <div class="board">
+    <div class="row head"><span>#</span><span>Модель и пример компании</span><span>Почему здесь</span><span style="text-align:right">Балл</span></div>
+    <div id="rows">
+    {% for r in scored %}<a class="row" href="#{{ r.model.id }}" onclick="openCard('{{ r.model.id }}')">
+      <span class="n">{{ loop.index }}</span>
+      <span class="who">{{ mono(r.model.name) }}<div><div class="t">{{ r.model.model|truncate(90) }}</div><div class="s">{{ r.model.name }} · {{ r.model.market }} · {{ r.score.revenue_format }}</div></div></span>
+      <span class="m"><span class="meter"><i style="width:{{ (r.total / 5 * 100)|round }}%"></i></span><span class="s">{{ r.why|truncate(110) }}</span></span>
+      <span style="text-align:right">{{ score(r.total) }}</span>
+    </a>{% endfor %}
+    </div>
+  </div>
+</section>
 
-{% if unverified %}<h2>Не проверены</h2>
-<p class="small muted">Сбой ИИ-провайдера или ошибка разбора. Модели не потеряны: повторный запуск доделает только их.</p>
-<table class="small"><tr><th>Модель</th><th>Этап сбоя</th></tr>
-{% for r in unverified %}<tr><td>{{ r.model.name }}</td><td>не проверена на этапе «{{ r.stage }}»</td></tr>{% endfor %}
-</table>{% endif %}
+<section id="cards">
+  <div class="eyebrow">Карточки</div><h2>Что это за модели и где они сломаются</h2>
+  <p class="sub">Нажмите на карточку, чтобы открыть критерии, оценку шансов, риски и план теста.</p>
+  {% for r in scored %}
+  <details class="card" id="{{ r.model.id }}">
+    <summary>
+      {{ mono(r.model.name) }}
+      <div><h3>{{ loop.index }}. {{ r.model.model }}</h3>
+      <div class="tag">пример компании: <b style="color:var(--ink)">{{ r.model.name }}</b> · место {{ loop.index }} из {{ scored|length }}: {{ r.why }}</div></div>
+      <div class="right">{{ score(r.total) }}<span class="open">подробнее</span></div>
+    </summary>
+    <div class="facts">
+      <div><span>Кто клиент</span>{{ r.model.customer }}</div>
+      <div><span>Формат выручки</span>{{ r.score.revenue_format }}</div>
+      <div><span>Рынок</span>{{ r.model.market }}</div>
+      <div><span>Аналог $300 млн+</span>{{ r.filter.analog.name or "—" }}{% if r.filter.analog.valuation %} · {{ r.filter.analog.valuation|truncate(60) }}{% endif %}</div>
+    </div>
+    <p class="fail"><b>Где точка отказа.</b> {{ r.score.failure_point|truncate(cfg.max_text_len) }}</p>
+    <div class="body">
+      <h4>На чём зарабатывает</h4>
+      <div class="small">{{ r.score.summary|truncate(cfg.max_text_len) }} {{ r.score.payment|truncate(cfg.max_text_len) }}</div>
+      <div class="ev" style="margin-top:6px">Откуда узнали: <a href="{{ r.model.url }}" target="_blank" rel="noopener">{{ r.model.url|truncate(70) }}</a>{% if r.model.date|date %} · {{ r.model.date|date }}{% endif %} · аналог: {{ badge(r.filter.analog) }}</div>
+      <div>
+        <div><h4>Критерии отбора</h4>
+          {% for c in r.filter.criteria %}<div class="crit"><span class="{{ 'ok' if c.passed is sameas true else 'no' }}">{{ '✓' if c.passed is sameas true else '✗' }}</span><span>{{ crit_names[c.id] }}</span>
+          <span>{{ c.note|truncate(cfg.max_text_len) }}<br>{{ badge(c) }}</span></div>{% endfor %}
+        </div>
+        <div><h4>Оценка шансов</h4>
+          {% for key, weight in cfg.weights.items() %}<div class="sc"><span>{{ cfg.labels[key] }}<br><span class="ev">вес {{ weight }}</span></span><b>{{ r.scores[key] }}</b>
+          <span><span class="meter"><i style="width:{{ (r.scores[key] / 5 * 100)|round }}%"></i></span>
+          {% if key in r.score.scores %}<span class="small">{{ r.score.scores[key].rationale|truncate(cfg.max_text_len) }}</span><br>{{ badge(r.score.scores[key]) }}
+          {% elif key == "risk" %}<span class="ev">из рисков критика{% if not r.verify_ok %} (проверка не выполнена){% endif %}</span>
+          {% else %}<span class="ev">доля утверждений с подтверждённым источником</span>{% endif %}</span></div>{% endfor %}
+        </div>
+      </div>
+      <div class="two">
+        <div><h4>Главные риски (критик → проверка)</h4>
+          {% for c in r.top %}<div class="risk">{{ c.claim|truncate(cfg.max_text_len) }} <span class="ev">· сила {{ c.severity }} из 5</span>
+          <div class="v">{% if c.verdict %}{{ icons.get(c.verdict.status, "❓") }} {{ c.verdict.status }}: {{ c.verdict.evidence|truncate(cfg.max_text_len) }}{% if c.verdict.conflict_value %} / другое значение: {{ c.verdict.conflict_value }}{% endif %} {{ badge(c.verdict) }}{% else %}❓ не проверено{% endif %}</div></div>{% endfor %}
+          <details class="more"><summary>все {{ r.critic.claims|length }} возражений критика</summary><ul class="plan">{% for c in r.critic.claims %}<li>{{ c.claim|truncate(cfg.max_text_len) }} {{ badge(c) }}</li>{% endfor %}</ul></details>
+        </div>
+        <div><h4>Тест за 2 недели</h4>
+          <ul class="plan">{% for s in r.score.test_plan %}<li>{{ s|truncate(cfg.max_text_len) }}</li>{% endfor %}</ul>
+          <p class="small" style="margin-top:10px">{{ r.score.test_cost }} · до первой оплаты ~{{ r.score.test_weeks }} нед. <span class="badge m-суждение">суждение модели</span></p>
+        </div>
+      </div>
+    </div>
+  </details>
+  {% endfor %}
+</section>
 
-{% if dropped %}<h2>Отброшено ещё при поиске</h2>
-<p class="small muted">{{ dropped|sum(attribute=1) }} упоминаний: {% for why, n in dropped %}{{ why }} — {{ n }}{% if not loop.last %}, {% endif %}{% endfor %}.</p>{% endif %}
+<section id="rejected">
+  <div class="eyebrow">Отсеянные</div><h2>Какой критерий сработал</h2>
+  <p class="sub">Красный квадрат — критерий, который модель не прошла. Причина указана по первому из них.</p>
+  <table class="matrix">
+    <tr><th>Модель</th>{% for c in cfg.filter_criteria %}<th title="{{ c.text }}" style="text-align:center">{{ crit_names[c.id] }}</th>{% endfor %}<th>Причина</th></tr>
+    {% for r in rejected %}<tr><td><span class="nm">{{ r.model.name }}</span><br><span class="muted">{{ r.model.model|truncate(80) }}</span></td>
+    {% for c in r.filter.criteria %}<td class="c">{% if c.passed is sameas true %}<i class="y">✓</i>{% else %}<i class="n" title="уверенность: {{ c.confidence or 'низкая' }}">✗</i>{% endif %}</td>{% endfor %}
+    <td class="why">{{ crit_names[r.filter.failed_criterion] }}: {{ r.filter.reason|truncate(cfg.max_text_len) }}{% if r.model.url %} <a href="{{ r.model.url }}" target="_blank" rel="noopener">источник</a>{% endif %}</td></tr>{% endfor %}
+  </table>
+
+  {% if unverified %}<h4 class="eyebrow" style="margin-top:28px">Не проверены</h4>
+  <p class="sub">Сбой ИИ-провайдера или ошибка разбора. Модели не потеряны: повторный запуск доделает только их.</p>
+  <table class="matrix"><tr><th>Модель</th><th>Этап сбоя</th></tr>
+  {% for r in unverified %}<tr><td>{{ r.model.name }}</td><td>не проверена на этапе «{{ r.stage }}»</td></tr>{% endfor %}
+  </table>{% endif %}
+</section>
+
+<section id="method">
+  <div class="eyebrow">Как читать</div><h2>Откуда каждое утверждение</h2>
+  <div class="legend">
+    <span><span class="badge m-первоисточник">первоисточник</span> найдено на странице по ссылке</span>
+    <span><span class="badge m-расчёт">расчёт</span> посчитано из данных</span>
+    <span><span class="badge m-суждение">суждение модели</span> вывод ИИ без страницы — перепроверять</span>
+    <span><span class="badge m-нужен">нужен человек</span> источники спорят</span>
+  </div>
+  <p class="sub">Балл из 5 — взвешенная сумма шести оценок; веса и формулировки критериев задаются в config.yaml.
+  Ссылку, которой не было в выдаче поиска, система автоматически переводит в «суждение модели» — выдумать источник ИИ не может.
+  {% if dropped %}При поиске отброшено {{ dropped|sum(attribute=1) }} упоминаний: {% for why, n in dropped %}{{ why }} — {{ n }}{% if not loop.last %}, {% endif %}{% endfor %}.{% endif %}</p>
+  <footer>Радар бизнес-моделей · отчёт сформирован автоматически {{ generated }}</footer>
+</section>
 </main>
+</div>
 <script>
+function openCard(id){const c=document.getElementById(id);if(c&&c.tagName==='DETAILS')c.open=true}
+if(location.hash)openCard(location.hash.slice(1));
 document.getElementById('flip').addEventListener('click',function(){
-  const tb=document.querySelector('#rating tbody');[...tb.rows].reverse().forEach(r=>tb.appendChild(r));
-  this.textContent=this.textContent.includes('слабой')?'Показать от сильной к слабой':'Показать от слабой к сильной';
+  const box=document.getElementById('rows');[...box.children].reverse().forEach(r=>box.appendChild(r));
+  const weak=this.textContent.includes('слабой');
+  this.textContent=weak?'↕ От сильной к слабой':'↕ От слабой к сильной';
+  document.querySelector('#rating h2').textContent=weak?'От самой слабой к самой перспективной':'От самой перспективной к самой слабой';
 });
 </script>
 </body></html>
