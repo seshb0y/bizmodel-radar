@@ -3,95 +3,121 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Рейтинг бизнес-моделей</title>
+<title>Радар бизнес-моделей</title>
 <style>
-:root{--bg:#f7f7f5;--card:#fff;--ink:#1c1c1c;--muted:#6b6b6b;--line:#e4e4e0;--accent:#2457d6;
---src:#1e8a4a;--calc:#2457d6;--model:#7a7a7a;--human:#d9731a}
-*{box-sizing:border-box}body{margin:0;font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink)}
-main{max-width:1400px;margin:0 auto;padding:24px 16px}
-h1{font-size:24px;margin:0 0 4px}h2{font-size:18px;margin:32px 0 12px}.muted{color:var(--muted)}
+:root{--bg:#f6f6f3;--card:#fff;--ink:#1b1b1b;--muted:#6b6b6b;--line:#e3e3de;--accent:#1f4fc4;
+--src:#1e8a4a;--calc:#1f4fc4;--model:#7a7a7a;--human:#c8620f;--ok:#1e8a4a;--bad:#b3261e}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink)}
+main{max-width:1100px;margin:0 auto;padding:28px 16px 60px}
+h1{font-size:26px;margin:0 0 4px}h2{font-size:19px;margin:36px 0 10px}h3{margin:0;font-size:18px}
+.muted{color:var(--muted)}.small{font-size:13px}
 table{border-collapse:collapse;width:100%;background:var(--card)}
-th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
-th{background:#fafaf8;font-weight:600}
-.stats{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0}
-.stat{background:var(--card);border:1px solid var(--line);padding:10px 16px;border-radius:8px}
-.stat b{font-size:22px;display:block}
-.big{font-size:28px;font-weight:700}
-.bar{height:8px;background:var(--line);border-radius:4px;margin:4px 0}.bar i{display:block;height:100%;background:var(--accent);border-radius:4px}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:#fafaf7;font-weight:600}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+.stat{background:var(--card);border:1px solid var(--line);padding:10px 16px;border-radius:8px;min-width:130px}
+.stat b{font-size:24px;display:block}
+.num{font-weight:700;font-size:18px;white-space:nowrap}
+.bar{height:6px;background:var(--line);border-radius:3px;margin:3px 0 2px;width:120px}.bar i{display:block;height:100%;background:var(--accent);border-radius:3px}
 .badge{display:inline-block;font-size:11px;padding:1px 6px;border-radius:10px;color:#fff;white-space:nowrap}
 .m-первоисточник{background:var(--src)}.m-расчёт{background:var(--calc)}.m-суждение{background:var(--model)}.m-нужен{background:var(--human)}
-.compare-wrap{overflow-x:auto}.compare th.row{width:170px;background:#fafaf8}
-.compare td{min-width:260px}
-ul{margin:4px 0;padding-left:18px}a{color:var(--accent)}
-details{font-size:13px}
-.hidden{display:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:12px 0}
+.card .head{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:180px 1fr;gap:6px 14px;margin-top:12px}
+.grid>div:nth-child(odd){color:var(--muted)}
+.fail{border-left:3px solid var(--bad);padding-left:8px}
+.yes{color:var(--ok);font-weight:600}.no{color:var(--bad);font-weight:600}
+ul{margin:2px 0;padding-left:18px}a{color:var(--accent)}
+details summary{cursor:pointer;color:var(--accent)}
+button{font:inherit;padding:5px 12px;border:1px solid var(--line);background:var(--card);border-radius:6px;cursor:pointer}
+@media(max-width:700px){.grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body><main>
 {% macro badge(p) %}{% if p %}{% set method = (p.method or "суждение модели")|string %}<span class="badge m-{{ method.split(' ')[0] }}">{{ method }}</span>
-<span class="muted" style="font-size:12px">· {{ (p.confidence or "низкая")|string }}{% if p.date %} · {{ p.date }}{% endif %}</span>
-{% if p.source_url %} <a href="{{ p.source_url }}" target="_blank" rel="noopener">источник</a>{% endif %}{% endif %}{% endmacro %}
+<span class="muted small">уверенность: {{ (p.confidence or "низкая")|string }}{% if p.date %} · {{ p.date }}{% endif %}</span>{% if p.source_url %} <a class="small" href="{{ p.source_url }}" target="_blank" rel="noopener">источник</a>{% endif %}{% endif %}{% endmacro %}
+{% macro yn(c) %}{% if c.passed is sameas true %}<span class="yes">да</span>{% else %}<span class="no">нет</span>{% endif %}{% endmacro %}
 {% set icons = {"подтверждено": "✅", "опровергнуто": "❌", "противоречие": "⚠️", "нет источника": "❓"} %}
 
-<h1>Рейтинг бизнес-моделей</h1>
-<p class="muted">Критерий: вероятность запустить тест, проверить спрос и получить первую оплату за 3 месяца. Сформировано {{ generated }}.</p>
+<h1>Радар бизнес-моделей</h1>
+<p class="muted">Рейтинг — по оценке вероятности за 3 месяца запустить тест, проверить спрос и получить первую оплату.
+Прогон {{ generated }}. Кандидатов система нашла сама в открытом интернете.</p>
 <div class="stats">
-  <div class="stat"><b>{{ total_count }}</b>моделей на входе</div>
-  <div class="stat"><b>{{ scored|length }}</b>прошли и оценены</div>
+  <div class="stat"><b>{{ total_count }}</b>проверено моделей</div>
+  <div class="stat"><b>{{ scored|length }}</b>прошли все 5 критериев</div>
   <div class="stat"><b>{{ rejected|length }}</b>отсеяны</div>
-  <div class="stat"><b>{{ unverified|length }}</b>не проверены</div>
+  {% if unverified %}<div class="stat"><b>{{ unverified|length }}</b>не проверены (сбой)</div>{% endif %}
 </div>
+{% if reject_counts %}<p class="small muted">Отсеяны по критериям (у модели может сработать несколько):
+{% for key, n in reject_counts %}{{ crit_names[key] }} — {{ n }}{% if not loop.last %}; {% endif %}{% endfor %}.</p>{% endif %}
 
-<h2>Рейтинг — от сильной к слабой</h2>
-<table>
-<tr><th>Сравнить</th><th>#</th><th>Модель</th><th>Балл /5</th><th>Суть</th><th>Срок до оплаты</th></tr>
+<h2>Рейтинг</h2>
+<p><button id="flip">Показать от слабой к сильной</button> <span class="muted small">Место 1 — самая перспективная. Клик по названию — карточка.</span></p>
+<table id="rating">
+<thead><tr><th>Место</th><th>Модель</th><th>Балл из 5</th><th>Почему здесь</th><th>Где сломается</th></tr></thead>
+<tbody>
 {% for r in scored %}
-<tr><td><input type="checkbox" class="pick" value="{{ r.model.id }}" {% if loop.index <= 3 %}checked{% endif %}></td>
-<td>{{ loop.index }}</td><td><b>{{ r.model.name }}</b></td><td class="big">{{ r.total }}</td>
-<td>{{ r.score.summary|truncate(cfg.max_text_len) }}</td><td>{{ r.score.test_weeks }} нед.</td></tr>
+<tr><td class="num">{{ loop.index }}</td><td><a href="#{{ r.model.id }}"><b>{{ r.model.name }}</b></a><br><span class="small muted">{{ r.model.market }}</span></td>
+<td class="num">{{ r.total }}</td><td class="small">{{ r.why }}</td><td class="small">{{ r.score.failure_point|truncate(cfg.max_text_len) }}</td></tr>
 {% endfor %}
-</table>
+</tbody></table>
 
-<h2>Карточки рядом</h2>
-<p class="muted">Отметьте модели в рейтинге — их карточки встанут колонками. Цвет метки — откуда утверждение:
-<span class="badge m-первоисточник">первоисточник</span> <span class="badge m-расчёт">расчёт</span>
-<span class="badge m-суждение">суждение модели</span> <span class="badge m-нужен">нужен человек</span></p>
-<div class="compare-wrap"><table class="compare">
-<tr><th class="row"></th>{% for r in scored %}<th data-m="{{ r.model.id }}">{{ r.model.name }} <a href="{{ r.model.url }}" target="_blank" rel="noopener">YC</a></th>{% endfor %}</tr>
-<tr><th class="row">Суть</th>{% for r in scored %}<td data-m="{{ r.model.id }}">{{ r.score.summary|truncate(cfg.max_text_len) }}<br><span class="muted">{{ r.model.market }} · {{ r.score.payment }}</span></td>{% endfor %}</tr>
-<tr><th class="row">Итоговый балл</th>{% for r in scored %}<td data-m="{{ r.model.id }}"><span class="big">{{ r.total }}</span> / 5</td>{% endfor %}</tr>
-{% for key, weight in cfg.weights.items() %}
-<tr><th class="row">{{ cfg.labels[key] }} <span class="muted">· вес {{ weight }}</span></th>
-{% for r in scored %}<td data-m="{{ r.model.id }}"><b>{{ r.scores[key] }}</b>
-<div class="bar"><i style="width:{{ (r.scores[key] / 5 * 100)|round }}%"></i></div>
-{% if key in r.score.scores %}<span style="font-size:13px">{{ r.score.scores[key].rationale|truncate(cfg.max_text_len) }}</span><br>{{ badge(r.score.scores[key]) }}
-{% elif key == "risk" %}<span class="muted" style="font-size:13px">из рисков критика{% if not r.verify_ok %} (проверка не выполнена){% endif %}</span>
-{% else %}<span class="muted" style="font-size:13px">доля утверждений из первоисточника/расчёта</span>{% endif %}</td>{% endfor %}</tr>
-{% endfor %}
-<tr><th class="row">Аналог $300 млн+</th>{% for r in scored %}<td data-m="{{ r.model.id }}">{{ r.filter.analog.name }} — {{ r.filter.analog.valuation }}<br>{{ badge(r.filter.analog) }}</td>{% endfor %}</tr>
-<tr><th class="row">3 главных риска</th>{% for r in scored %}<td data-m="{{ r.model.id }}"><ul>
-{% for c in r.top %}<li>{{ c.claim|truncate(cfg.max_text_len) }} <span class="muted">(сила {{ c.severity }})</span><br>
-{% if c.verdict %}{{ icons.get(c.verdict.status, "❓") }} {{ c.verdict.status }}: {{ c.verdict.evidence|truncate(cfg.max_text_len) }}{% if c.verdict.conflict_value %} / другое значение: {{ c.verdict.conflict_value }}{% endif %} {{ badge(c.verdict) }}
-{% else %}❓ не проверено{% endif %}</li>{% endfor %}</ul></td>{% endfor %}</tr>
-<tr><th class="row">Что проверить за 2 недели</th>{% for r in scored %}<td data-m="{{ r.model.id }}"><ul>{% for s in r.score.test_plan %}<li>{{ s|truncate(cfg.max_text_len) }}</li>{% endfor %}</ul></td>{% endfor %}</tr>
-<tr><th class="row">Стоимость и срок теста</th>{% for r in scored %}<td data-m="{{ r.model.id }}">{{ r.score.test_cost }} · {{ r.score.test_weeks }} нед. <span class="badge m-суждение">суждение модели</span></td>{% endfor %}</tr>
-<tr><th class="row">Все утверждения критика</th>{% for r in scored %}<td data-m="{{ r.model.id }}"><details><summary>{{ r.critic.claims|length }} шт.</summary><ul>
-{% for c in r.critic.claims %}<li>{{ c.claim|truncate(cfg.max_text_len) }} {{ badge(c) }}</li>{% endfor %}</ul></details></td>{% endfor %}</tr>
+<h2>Карточки прошедших</h2>
+<p class="muted small">Откуда каждое утверждение:
+<span class="badge m-первоисточник">первоисточник</span> найдено на странице по ссылке ·
+<span class="badge m-расчёт">расчёт</span> ·
+<span class="badge m-суждение">суждение модели</span> вывод ИИ без страницы, перепроверять ·
+<span class="badge m-нужен">нужен человек</span> источники спорят</p>
+{% for r in scored %}
+<div class="card" id="{{ r.model.id }}">
+<div class="head"><h3>{{ loop.index }}. {{ r.model.name }}</h3><span><span class="num">{{ r.total }}</span> <span class="muted">из 5</span></span></div>
+<div class="small muted">Место {{ loop.index }} из {{ scored|length }}: {{ r.why }}</div>
+<div class="grid">
+<div>Модель</div><div>{{ r.model.model }}</div>
+<div>На чём зарабатывает</div><div>{{ r.score.summary|truncate(cfg.max_text_len) }}<br><span class="small">{{ r.score.payment|truncate(cfg.max_text_len) }}</span></div>
+<div>Формат выручки</div><div>{{ r.score.revenue_format }}</div>
+<div>Кто клиент</div><div>{{ r.model.customer }}</div>
+<div>Рынок</div><div>{{ r.model.market }}</div>
+<div>Где точка отказа</div><div class="fail">{{ r.score.failure_point|truncate(cfg.max_text_len) }}</div>
+<div>Откуда узнали</div><div><a href="{{ r.model.url }}" target="_blank" rel="noopener">{{ r.model.url|truncate(70) }}</a>{% if r.model.date %} · {{ r.model.date }}{% endif %}</div>
+<div>Аналог $300 млн+</div><div>{{ r.filter.analog.name }} — {{ r.filter.analog.valuation }}<br>{{ badge(r.filter.analog) }}</div>
+<div>Критерии отбора</div><div><table class="small">{% for c in r.filter.criteria %}<tr><td>{{ crit_names[c.id] }}</td><td>{{ yn(c) }}</td><td>{{ c.note|truncate(cfg.max_text_len) }}<br>{{ badge(c) }}</td></tr>{% endfor %}</table></div>
+<div>Оценка шансов</div><div><table class="small">
+{% for key, weight in cfg.weights.items() %}<tr><td>{{ cfg.labels[key] }} <span class="muted">· вес {{ weight }}</span></td><td><b>{{ r.scores[key] }}</b><div class="bar"><i style="width:{{ (r.scores[key] / 5 * 100)|round }}%"></i></div></td>
+<td>{% if key in r.score.scores %}{{ r.score.scores[key].rationale|truncate(cfg.max_text_len) }}<br>{{ badge(r.score.scores[key]) }}
+{% elif key == "risk" %}<span class="muted">из рисков критика{% if not r.verify_ok %} (проверка не выполнена){% endif %}</span>
+{% else %}<span class="muted">доля утверждений с подтверждённым источником</span>{% endif %}</td></tr>{% endfor %}
 </table></div>
+<div>Главные риски</div><div><ul class="small">
+{% for c in r.top %}<li>{{ c.claim|truncate(cfg.max_text_len) }} <span class="muted">(сила {{ c.severity }} из 5)</span><br>
+{% if c.verdict %}{{ icons.get(c.verdict.status, "❓") }} проверка: {{ c.verdict.status }} — {{ c.verdict.evidence|truncate(cfg.max_text_len) }}{% if c.verdict.conflict_value %} / другое значение: {{ c.verdict.conflict_value }}{% endif %} {{ badge(c.verdict) }}
+{% else %}❓ не проверено{% endif %}</li>{% endfor %}</ul>
+<details class="small"><summary>все {{ r.critic.claims|length }} возражений критика</summary><ul>{% for c in r.critic.claims %}<li>{{ c.claim|truncate(cfg.max_text_len) }} {{ badge(c) }}</li>{% endfor %}</ul></details></div>
+<div>Тест за 2 недели</div><div><ul class="small">{% for s in r.score.test_plan %}<li>{{ s|truncate(cfg.max_text_len) }}</li>{% endfor %}</ul>
+<span class="small">{{ r.score.test_cost }} · до первой оплаты ~{{ r.score.test_weeks }} нед. <span class="badge m-суждение">суждение модели</span></span></div>
+</div></div>
+{% endfor %}
 
-<h2>Отсеяны на фильтре</h2>
-<table><tr><th>Модель</th><th>Сработавший критерий</th><th>Причина</th></tr>
-{% for r in rejected %}<tr><td>{{ r.model.name }}</td><td><code>{{ r.filter.failed_criterion }}</code></td><td>{{ r.filter.reason|truncate(cfg.max_text_len) }}</td></tr>{% endfor %}
+<h2>Отсеянные — какой критерий сработал</h2>
+<table class="small"><tr><th>Модель</th>{% for c in cfg.filter_criteria %}<th title="{{ c.text }}">{{ crit_names[c.id] }}</th>{% endfor %}<th>Причина</th></tr>
+{% for r in rejected %}<tr><td><b>{{ r.model.name }}</b><br><span class="muted">{{ r.model.model|truncate(90) }}</span></td>
+{% for c in r.filter.criteria %}<td>{{ yn(c) }}{% if c.passed is not sameas true %}<br><span class="muted">{{ c.confidence or "низкая" }}</span>{% endif %}</td>{% endfor %}
+<td>{{ crit_names[r.filter.failed_criterion] }}: {{ r.filter.reason|truncate(cfg.max_text_len) }}{% if r.model.url %} <a href="{{ r.model.url }}" target="_blank" rel="noopener">источник</a>{% endif %}</td></tr>{% endfor %}
 </table>
 
-{% if unverified %}<h2>Не проверены (сбой LLM-провайдеров или ошибка обработки)</h2>
-<table><tr><th>Модель</th><th>Этап сбоя</th></tr>
+{% if unverified %}<h2>Не проверены</h2>
+<p class="small muted">Сбой ИИ-провайдера или ошибка разбора. Модели не потеряны: повторный запуск доделает только их.</p>
+<table class="small"><tr><th>Модель</th><th>Этап сбоя</th></tr>
 {% for r in unverified %}<tr><td>{{ r.model.name }}</td><td>не проверена на этапе «{{ r.stage }}»</td></tr>{% endfor %}
 </table>{% endif %}
+
+{% if dropped %}<h2>Отброшено ещё при поиске</h2>
+<p class="small muted">{{ dropped|sum(attribute=1) }} упоминаний: {% for why, n in dropped %}{{ why }} — {{ n }}{% if not loop.last %}, {% endif %}{% endfor %}.</p>{% endif %}
 </main>
 <script>
-function sync(){const on=new Set([...document.querySelectorAll('.pick:checked')].map(c=>c.value));
-document.querySelectorAll('[data-m]').forEach(el=>el.classList.toggle('hidden',!on.has(el.dataset.m)));}
-document.querySelectorAll('.pick').forEach(c=>c.addEventListener('change',sync));sync();
+document.getElementById('flip').addEventListener('click',function(){
+  const tb=document.querySelector('#rating tbody');[...tb.rows].reverse().forEach(r=>tb.appendChild(r));
+  this.textContent=this.textContent.includes('слабой')?'Показать от сильной к слабой':'Показать от слабой к сильной';
+});
 </script>
 </body></html>

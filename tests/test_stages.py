@@ -8,7 +8,10 @@ fake_search = lambda qs, st, i: SRC
 
 
 def test_rejection_logged_with_criterion(tmp_env):
-    answer = {"passed": False, "failed_criterion": "no_balance", "reason": "выдаёт кредиты",
+    answer = {"criteria": [{"id": c["id"], "passed": c["id"] != "no_balance",
+                            "note": "выдаёт кредиты" if c["id"] == "no_balance" else "ок",
+                            "source_url": "https://real.com", "method": "первоисточник", "confidence": "высокая"}
+                           for c in CFG["filter_criteria"]],
               "analog": {"name": "X", "valuation": "$1B", "source_url": "https://real.com", "date": "", "method": "первоисточник", "confidence": "высокая"}}
     r = stages.run_filter(M, CFG, lambda *a: dict(answer), fake_search)
     assert r["passed"] is False
@@ -99,3 +102,24 @@ def test_criteria_texts_not_hardcoded_in_code():
 def test_verifier_input_sorts_by_coerced_severity():
     critic = {"claims": [{"claim": "a", "severity": "abc"}, {"claim": "b", "severity": "3"}, {"claim": "c", "severity": 1}]}
     assert [c["claim"] for c in stages.verifier_input(critic, 2)] == ["a", "b"]  # мусор = 5, проверяем в первую очередь
+
+
+def test_missing_criterion_answer_fails_model():
+    crit = CFG["filter_criteria"]
+    answers = [{"id": c["id"], "passed": True, "note": "ок"} for c in crit[:-1]]
+    r = stages.judge_criteria(answers, crit)
+    assert r["passed"] is False and r["failed_criterion"] == crit[-1]["id"]
+    assert r["criteria"][-1]["method"] == "нужен человек" and len(r["criteria"]) == len(crit)
+
+
+def test_all_failed_criteria_listed_in_order():
+    crit = CFG["filter_criteria"]
+    answers = [{"id": c["id"], "passed": i % 2 == 0, "note": str(i)} for i, c in enumerate(crit)]
+    r = stages.judge_criteria(list(reversed(answers)), crit)
+    assert r["failed_all"] == [crit[1]["id"], crit[3]["id"]] and r["reason"] == "1"
+
+
+def test_string_true_is_not_pass():
+    crit = CFG["filter_criteria"]
+    answers = [{"id": c["id"], "passed": "true", "note": ""} for c in crit]
+    assert stages.judge_criteria(answers, crit)["passed"] is False

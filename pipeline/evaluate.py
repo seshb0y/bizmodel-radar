@@ -1,6 +1,6 @@
 """Прогон одной модели через все этапы. Статусы: scored / rejected / unverified."""
 from . import common, stages
-from .scoring import confidence_score, risk_score, to_score, total
+from .scoring import confidence_score, rank_reason, risk_score, to_score, total
 
 
 def evaluate(m, cfg, ask_fn, search_fn):
@@ -24,11 +24,13 @@ def evaluate(m, cfg, ask_fn, search_fn):
     top = sorted(critic["claims"], key=lambda c: -to_score(c.get("severity"), 5))[:k]
     scores = {key: to_score(score["scores"][key]["score"], 1) for key in cfg["llm_criteria"]}
     scores["risk"] = risk_score(top, verdicts)
-    scores["data_confidence"] = confidence_score([f["analog"], *critic["claims"], *verdicts, *score["scores"].values()])
+    scores["data_confidence"] = confidence_score([f["analog"], *f["criteria"], *critic["claims"], *verdicts,
+                                                  *score["scores"].values()])
     return {
         "model": m, "status": "scored", "filter": f, "critic": critic, "score": score,
         "top": [{**c, "verdict": by_index.get(i)} for i, c in enumerate(top)],
         "verify_ok": verify is not None, "scores": scores, "total": total(scores, cfg["weights"]),
+        "why": rank_reason(scores, cfg["weights"], cfg["labels"]),
     }
 
 

@@ -1,0 +1,53 @@
+{
+  "claims": [
+    {
+      "claim": "Рынок перенасыщен устоявшимися конкурентами, такими как HubSpot и Fin, что затрудняет привлечение первых клиентов для нового игрока.",
+      "severity": 5,
+      "source_url": "https://www.g2.com/products/capacity-2026-08-21/competitors/alternatives",
+      "date": "2026-08-21",
+      "method": "первоисточник",
+      "confidence": "высокая"
+    },
+    {
+      "claim": "Платформы узко специализированы, и попытка выйти на рынок без доказанных кейсов использования для конкретных рабочих процессов обречена на провал.",
+      "severity": 4,
+      "source_url": "https://agentic.ai/best/agentic-ai-platforms",
+      "date": "",
+      "method": "первоисточник",
+      "confidence": "высокая"
+    },
+    {
+      "claim": "Высокая концентрация рынка и вертикальная интеграция крупных игроков создают барьеры для входа новых систем.",
+      "severity": 4,
+      "source_url": "https://www.oecd.org/en/publications/competition-and-agentic-ai_d1a3ee15-en.html",
+      "date": "",
+      "method": "первоисточник",
+      "confidence": "средняя"
+    },
+    {
+      "claim": "Рынок агентных платформ начал формироваться только в 2025 году, что означает отсутствие устоявшихся стандартов доверия для новых стартапов.",
+      "severity": 3,
+      "source_url": "https://www.sas.com/content/dam/sasdam/documents/2026-11/idc-marketscape-worldwide-agentic-ai-platforms-2026-vendor-assessment.pdf",
+      "date": "2026-11",
+      "method": "первоисточник",
+      "confidence": "высокая"
+    },
+    {
+      "claim": "Отсутствие репутации и верифицированных отзывов на платформах вроде Gartner Peer Insights делает невозможным быстрый цикл продаж B2B-клиентам.",
+      "severity": 5,
+      "source_url": "https://www.gartner.com/reviews/product/capacity-platform/alternatives",
+      "date": "",
+      "method": "суждение модели",
+      "confidence": "высокая"
+    },
+    {
+      "claim": "Сложность интеграции агентных систем требует длительного цикла внедрения, что несовместимо с получением первой оплаты в течение 3 месяцев.",
+      "severity": 4,
+      "source_url": "https://www.futuremarketinsights.com/reports/agentic-automation-market",
+      "date": "2026-11-17",
+      "method": "суждение модели",
+      "confidence": "средняя"
+    }
+  ],
+  "_provider": "gemini:gemini-3.1-flash-lite"
+}

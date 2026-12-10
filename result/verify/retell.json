@@ -1,0 +1,48 @@
+{
+  "results": [
+    {
+      "claim_index": 0,
+      "status": "нет источника",
+      "evidence": "Указанный источник не существует, а имеющиеся данные указывают на более высокие показатели неудач (до 88-95%), но не подтверждают конкретную цифру в 40% для закрытия проектов из-за затрат.",
+      "source_url": "",
+      "method": "суждение модели",
+      "confidence": "низкая",
+      "date": "",
+      "url_rejected": ""
+    },
+    {
+      "claim_index": 1,
+      "status": "опровергнуто",
+      "evidence": "Технические руководства указывают, что разработка голосового агента на собственном стеке занимает от 4 до 8 недель, что меньше 3 месяцев.",
+      "source_url": "https://www.assemblyai.com/blog/how-long-does-it-take-to-build-a-voice-agent",
+      "method": "первоисточник",
+      "confidence": "высокая",
+      "date": ""
+    },
+    {
+      "claim_index": 2,
+      "status": "нет источника",
+      "evidence": "Указанный источник не является общедоступным или верифицируемым в предоставленном списке, однако наличие конкурентов на рынке США является общеизвестным фактом для SaaS-решений.",
+      "source_url": "",
+      "method": "суждение модели",
+      "confidence": "низкая",
+      "date": "",
+      "url_rejected": ""
+    }
+  ],
+  "_provider": "gemini:gemini-3.1-flash-lite",
+  "input": [
+    {
+      "claim": "Более 40% проектов по оркестрации AI-агентов могут быть закрыты из-за непредвиденных затрат и сложности масштабирования.",
+      "source_url": "https://www.deloitte.com/global/en/insights/industry/technology/technology-media-and-telecom-predictions/2026/ai-agent-orchestration.html"
+    },
+    {
+      "claim": "Для удержания клиентов в сфере голосовых AI требуются глубокие интеграции, которые невозможно реализовать с нуля за 3 месяца.",
+      "source_url": "https://trillet.ai/blogs/voice-agent-client-churn-reduction"
+    },
+    {
+      "claim": "Высокая конкуренция на рынке США: существует множество альтернатив Retell AI, что затрудняет привлечение первых клиентов за короткий срок.",
+      "source_url": "https://www.g2.com/products/retell-ai/competitors/alternatives"
+    }
+  ]
+}

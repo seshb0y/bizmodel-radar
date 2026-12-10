@@ -1,0 +1,47 @@
+{
+  "results": [
+    {
+      "claim_index": 0,
+      "status": "нет источника",
+      "evidence": "Предоставленный источник OECD не был проанализирован, так как он отсутствует в списке разрешенных источников для проверки.",
+      "source_url": "",
+      "method": "суждение модели",
+      "confidence": "низкая",
+      "date": "",
+      "url_rejected": ""
+    },
+    {
+      "claim_index": 1,
+      "status": "подтверждено",
+      "evidence": "Veeva Systems обладает глубокой специализацией и конкурентными преимуществами, которые анализируются в контексте долгосрочной стратегии и рыночного позиционирования.",
+      "source_url": "https://www.platformexecutive.com/swot_analysis/veeva-systems/",
+      "method": "суждение модели",
+      "confidence": "средняя",
+      "date": ""
+    },
+    {
+      "claim_index": 2,
+      "status": "подтверждено",
+      "evidence": "На рынке существует множество альтернатив Veeva Systems, включая крупных игроков, что подтверждается данными Gartner о конкурентной среде.",
+      "source_url": "https://www.gartner.com/reviews/market/quality-management-system-software/vendor/veeva/alternatives",
+      "method": "суждение модели",
+      "confidence": "высокая",
+      "date": ""
+    }
+  ],
+  "_provider": "gemini:gemini-3.1-flash-lite",
+  "input": [
+    {
+      "claim": "Высокая концентрация рынка облачных услуг и доминирование гигантов создают значительные барьеры для входа новых игроков.",
+      "source_url": "https://www.oecd.org/en/publications/competition-in-the-provision-of-cloud-computing-services_595859c5-en.html"
+    },
+    {
+      "claim": "Фармацевтическая индустрия требует глубокой доменной экспертизы, которую Veeva нарабатывала с 2007 года, что делает конкуренцию с ними для новичка практически невозможной за 3 месяца.",
+      "source_url": "https://www.latterly.org/veeva-competitors/"
+    },
+    {
+      "claim": "Рынок перенасыщен альтернативами Veeva, включая крупных игроков вроде Salesforce и специализированные системы, что требует длительного цикла продаж, не укладывающегося в 3 месяца.",
+      "source_url": "https://www.g2.com/products/veeva-crm/competitors/alternatives"
+    }
+  ]
+}

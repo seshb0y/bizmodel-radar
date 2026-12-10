@@ -1,0 +1,63 @@
+{
+  "claims": [
+    {
+      "claim": "Высокая конкуренция со стороны глобальных игроков, таких как Gemini, затрудняет быстрый захват доли рынка и получение первой оплаты.",
+      "severity": 5,
+      "source_url": "https://sourceforge.net/software/product/Sarvam-AI/alternatives",
+      "date": "2026-12-01",
+      "method": "первоисточник",
+      "confidence": "высокая"
+    },
+    {
+      "claim": "Наличие множества альтернатив и конкурентов, включая Mistral и Aleph Alpha, вынуждает тратить значительное время на борьбу за внимание клиентов вместо продаж.",
+      "severity": 4,
+      "source_url": "https://www.cbinsights.com/company/sarvam-ai/alternatives-competitors",
+      "date": "",
+      "method": "первоисточник",
+      "confidence": "высокая"
+    },
+    {
+      "claim": "Цикл принятия решений в корпоративном секторе Индии обычно превышает 3 месяца, что делает невозможным получение первой оплаты в столь короткий срок.",
+      "severity": 5,
+      "source_url": "",
+      "date": "",
+      "method": "суждение модели",
+      "confidence": "низкая",
+      "url_rejected": ""
+    },
+    {
+      "claim": "Необходимость адаптации моделей под специфические индийские языки требует длительного этапа сбора данных и обучения, что откладывает коммерческий запуск.",
+      "severity": 4,
+      "source_url": "",
+      "date": "",
+      "method": "суждение модели",
+      "confidence": "низкая",
+      "url_rejected": ""
+    },
+    {
+      "claim": "Потенциальные клиенты уже используют специализированные решения для автоматизации, такие как UiPath или Automation Anywhere, что создает высокий барьер входа для новых AI-моделей.",
+      "severity": 4,
+      "source_url": "https://www.g2.com/products/sarvam-akshar/competitors/alternatives",
+      "date": "2026-11-01",
+      "method": "первоисточник",
+      "confidence": "высокая"
+    },
+    {
+      "claim": "Отсутствие у нового игрока верифицированных отзывов и репутации на платформах вроде G2 или Techjockey критически снижает доверие B2B-клиентов при первом контакте.",
+      "severity": 3,
+      "source_url": "https://www.techjockey.com/alternatives/sarvam-ai",
+      "date": "2026-11-13",
+      "method": "первоисточник",
+      "confidence": "средняя"
+    },
+    {
+      "claim": "Фокус рынка на готовых решениях для предсказания оттока клиентов (Churn Prediction) отвлекает бюджеты компаний от инвестиций в разработку новых языковых моделей.",
+      "severity": 3,
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9552693/",
+      "date": "",
+      "method": "первоисточник",
+      "confidence": "средняя"
+    }
+  ],
+  "_provider": "gemini:gemini-3.1-flash-lite"
+}

@@ -7,8 +7,8 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "out"
-LOG_PATH = ROOT / "logs" / "run.jsonl"
+OUT = ROOT / "result"
+LOG_PATH = ROOT / "result" / "log.jsonl"
 
 
 def load_yaml(path):

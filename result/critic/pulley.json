@@ -1,0 +1,55 @@
+{
+  "claims": [
+    {
+      "claim": "Рынок перенасыщен конкуренцией со стороны устоявшихся govtech-игроков с широким портфелем решений, что затрудняет вход для новых AI-стартапов.",
+      "severity": 5,
+      "source_url": "https://researchintelo.com/report/ai-enabled-municipal-permitting-platform-software-market",
+      "date": "2026-09-03",
+      "method": "первоисточник",
+      "confidence": "высокая"
+    },
+    {
+      "claim": "Внедрение AI в секторе недвижимости сопряжено с высокими рисками ответственности, этики и защиты прав потребителей, что удлиняет цикл принятия решений о покупке.",
+      "severity": 4,
+      "source_url": "https://www.nar.realtor/news/real-estate-news/technology/for-real-estate-pros-ai-opportunity-comes-with-risk",
+      "date": "2026-11-09",
+      "method": "первоисточник",
+      "confidence": "высокая"
+    },
+    {
+      "claim": "Необходимость проведения глубокого рыночного и отраслевого анализа рисков перед внедрением AI-инструментов делает процесс продаж B2B-клиентам крайне долгим.",
+      "severity": 4,
+      "source_url": "https://www.jll.com/en-us/insights/how-can-real-estate-navigate-ai-risks",
+      "date": "2024-03-27",
+      "method": "первоисточник",
+      "confidence": "высокая"
+    },
+    {
+      "claim": "Для стартапа с нуля критически не хватает времени на выстраивание доверия и прохождение комплаенс-процедур, требуемых крупными девелоперами.",
+      "severity": 5,
+      "source_url": "",
+      "date": "",
+      "method": "суждение модели",
+      "confidence": "низкая",
+      "url_rejected": ""
+    },
+    {
+      "claim": "Сложность интеграции с разрозненными муниципальными системами разрешений требует значительных временных затрат на разработку, несовместимых с трехмесячным циклом до первой оплаты.",
+      "severity": 5,
+      "source_url": "",
+      "date": "",
+      "method": "суждение модели",
+      "confidence": "низкая",
+      "url_rejected": ""
+    },
+    {
+      "claim": "Высокие требования к качеству данных и управлению ими в PropTech-секторе создают барьер для быстрого запуска MVP, способного приносить реальную пользу.",
+      "severity": 3,
+      "source_url": "https://www.eggknite.com/blog/ai-driven-segmentation-real-estate-churn-prediction",
+      "date": "2026-09-15",
+      "method": "первоисточник",
+      "confidence": "средняя"
+    }
+  ],
+  "_provider": "gemini:gemini-3.1-flash-lite"
+}

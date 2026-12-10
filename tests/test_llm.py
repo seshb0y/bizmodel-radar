@@ -61,7 +61,7 @@ _P = {"source_url": "", "date": "", "method": "суждение модели", "
 
 def _score_answer(**over):
     crit = {"score": 3, "rationale": "r", **_P}
-    d = {"summary": "s", "payment": "p", "test_plan": ["a"], "test_cost": "$1", "test_weeks": 4,
+    d = {"summary": "s", "payment": "p", "revenue_format": "подписка", "failure_point": "f", "test_plan": ["a"], "test_cost": "$1", "test_weeks": 4,
          "scores": {k: dict(crit) for k in ("mvp_speed", "niche")}}
     d.update(over)
     return d
@@ -82,7 +82,7 @@ def test_validate_rejects_nested_and_typed_garbage():
     bad_enum = _score_answer()
     bad_enum["scores"]["niche"]["method"] = "левый"
     assert llm.validate(bad_enum, schema)
-    assert llm.validate({"passed": "false", "failed_criterion": "", "reason": "", "analog": {}}, stages.FILTER_SCHEMA)
+    assert llm.validate({"criteria": "нет", "analog": {}}, stages.FILTER_SCHEMA)
     assert llm.validate({"claims": ["строка"]}, stages.CRITIC_SCHEMA)
 
 

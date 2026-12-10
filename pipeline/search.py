@@ -1,5 +1,6 @@
 """Веб-поиск кодом через ddgs (DuckDuckGo, без ключа). LLM сама не ищет — URL проверяемы."""
 import re
+import time
 from urllib.parse import urlparse
 
 from . import common
@@ -22,14 +23,22 @@ def _ddgs_text(query, n):
     return DDGS().text(query, max_results=n)
 
 
-def search(queries, n, stage, item_id, text_fn=_ddgs_text):
+def _with_retry(text_fn, q, n, stage, item_id, retries, sleep):
+    """DuckDuckGo нередко отвечает «No results» на рабочий запрос — второй заход обычно проходит."""
+    for attempt in range(retries + 1):
+        try:
+            return text_fn(q, n) or []
+        except Exception as e:  # noqa: BLE001 — поиск не должен ронять конвейер
+            common.log("search_error", stage=stage, item=item_id, query=q, attempt=attempt, error=_scrub(str(e))[:200])
+            if attempt < retries:
+                sleep(3)
+    return []
+
+
+def search(queries, n, stage, item_id, text_fn=_ddgs_text, retries=1, sleep=None):
     seen, out = set(), []
     for q in queries:
-        try:
-            rows = text_fn(q, n) or []
-        except Exception as e:  # noqa: BLE001 — поиск не должен ронять конвейер
-            common.log("search_error", stage=stage, item=item_id, query=q, error=_scrub(str(e))[:200])
-            rows = []
+        rows = _with_retry(text_fn, q, n, stage, item_id, retries, sleep or time.sleep)
         for r in rows:
             url = r.get("href", "")
             if _WHITESPACE.search(url) or urlparse(url).scheme.lower() not in ("http", "https") or url in seen                     or any(b in url.lower() for b in BLOCKED):

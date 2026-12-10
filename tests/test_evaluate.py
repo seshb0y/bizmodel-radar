@@ -14,7 +14,8 @@ def make_ask(good_score, fail_stage=None, reject=False):
         if stage == fail_stage:
             return None
         if stage == "filter":
-            return {"passed": not reject, "failed_criterion": "no_balance" if reject else "", "reason": "r",
+            return {"criteria": [{"id": c["id"], "passed": not (reject and c["id"] == "no_balance"), "note": "r", **P}
+                                 for c in CFG["filter_criteria"]],
                     "analog": {"name": "A", "valuation": "$1B", **P}}
         if stage == "critic":
             return {"claims": [{"claim": f"риск {k}", "severity": 3, **P} for k in range(4)]}
@@ -22,7 +23,7 @@ def make_ask(good_score, fail_stage=None, reject=False):
             return {"queries": ["risk query"]}
         if stage == "verify":
             return {"results": [{"claim_index": 0, "status": "опровергнуто", "evidence": "e", "conflict_value": "", **P}]}
-        return {"summary": "суть", "payment": "подписка", "test_plan": ["шаг"], "test_cost": "$500", "test_weeks": 6,
+        return {"summary": "суть", "payment": "подписка", "revenue_format": "подписка", "failure_point": "точка", "test_plan": ["шаг"], "test_cost": "$500", "test_weeks": 6,
                 "scores": {k: {"score": good_score, "rationale": "r", **P} for k in CFG["llm_criteria"]}}
     return ask
 
@@ -50,7 +51,7 @@ def test_report_renders_all_sections(tmp_env):
                run(model(3), make_ask(5, reject=True)), run(model(4), make_ask(5, fail_stage="score"))]
     html = render.render(results, CFG).read_text(encoding="utf-8")
     assert html.index("Модель1") < html.index("Модель2")
-    for text in ("Модель3", "no_balance", "Модель4", "не проверена", "Скорость MVP", "https://real.com"):
+    for text in ("Модель3", "3. Без чужих денег", "Модель4", "не проверена", "Скорость MVP", "https://real.com"):
         assert text in html
 
 
@@ -92,3 +93,11 @@ def test_long_text_truncated_in_report(tmp_env):
 def test_garbage_criterion_score_becomes_one(tmp_env):
     r = run(model(1), make_ask("мусор"))
     assert all(r["scores"][k] == 1 for k in CFG["llm_criteria"])
+
+
+def test_card_has_rank_reason_and_failure_point(tmp_env):
+    r = run(model(1), make_ask(5))
+    assert "тянут вверх" in r["why"]
+    html = render.render([r, run(model(3), make_ask(5, reject=True))], CFG).read_text(encoding="utf-8")
+    for text in ("точка", "тянут вверх", "Модель3", "3. Без чужих денег"):
+        assert text in html

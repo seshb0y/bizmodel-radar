@@ -1,0 +1,54 @@
+{
+  "claims": [
+    {
+      "claim": "Корпоративный цикл закупок для новых B2B-платформ обычно превышает 3-6 месяцев, что делает невозможным получение первой оплаты в течение квартала.",
+      "severity": 5,
+      "source_url": "",
+      "date": "",
+      "method": "суждение модели",
+      "confidence": "низкая",
+      "url_rejected": ""
+    },
+    {
+      "claim": "Рынок перенасыщен конкурентами, такими как AWS, NVIDIA и специализированные платформы, что затрудняет быстрый захват доли рынка новым игроком.",
+      "severity": 4,
+      "source_url": "https://www.g2.com/products/prime-intellect/competitors/alternatives",
+      "date": "2026-12-01",
+      "method": "первоисточник",
+      "confidence": "высокая"
+    },
+    {
+      "claim": "Корпорации требуют сложной интеграции и соответствия стандартам безопасности, что невозможно реализовать при запуске с нуля за 3 месяца.",
+      "severity": 5,
+      "source_url": "https://www.epam.com/insights/ai/blogs/enterprise-ai-costs-breakdown-data-compute-talent",
+      "date": "2026-07-30",
+      "method": "расчёт",
+      "confidence": "средняя"
+    },
+    {
+      "claim": "Концентрация рынка и доминирование крупных платформ-гейткиперов создают барьеры для входа новых игроков, препятствуя быстрому заключению контрактов.",
+      "severity": 4,
+      "source_url": "https://www.oecd.org/en/publications/competition-and-agentic-ai_d1a3ee15-en/full-report/component-8.html",
+      "date": "",
+      "method": "первоисточник",
+      "confidence": "средняя"
+    },
+    {
+      "claim": "Переход на динамическое ценообразование в сфере AI-вычислений требует от корпораций длительного пересмотра стратегий закупок, что затягивает процесс продаж.",
+      "severity": 3,
+      "source_url": "https://www.bcg.com/publications/2026/understanding-the-new-economics-of-ai-compute-markets",
+      "date": "2026-07-17",
+      "method": "первоисточник",
+      "confidence": "средняя"
+    },
+    {
+      "claim": "Высокие риски, связанные с безопасностью и централизацией власти в ИИ, заставляют корпорации проводить длительный аудит перед покупкой любого нового решения.",
+      "severity": 4,
+      "source_url": "https://mitsloan.mit.edu/ideas-made-to-matter/these-are-most-urgent-ai-risks-according-to-272-experts",
+      "date": "2026-07-20",
+      "method": "первоисточник",
+      "confidence": "средняя"
+    }
+  ],
+  "_provider": "gemini:gemini-3.1-flash-lite"
+}

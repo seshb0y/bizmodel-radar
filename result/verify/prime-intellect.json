@@ -1,0 +1,48 @@
+{
+  "results": [
+    {
+      "claim_index": 0,
+      "status": "противоречие",
+      "evidence": "Средний цикл B2B-продаж варьируется от 2-6 недель до 18 месяцев в зависимости от отрасли, при этом для enterprise-сегмента он часто составляет 6-18 месяцев.",
+      "conflict_value": "Для SMB SaaS цикл составляет 2-4 месяца, что позволяет получить оплату в течение квартала.",
+      "source_url": "https://www.b2bleadgenerationtools.com/guides/b2b-sales-cycle-length-by-industry",
+      "date": "2026",
+      "method": "нужен человек",
+      "confidence": "низкая"
+    },
+    {
+      "claim_index": 1,
+      "status": "подтверждено",
+      "evidence": "Процесс обеспечения безопасности, такой как получение SOC 2 Type I, для корпоративного ПО обычно занимает от 3 до 6 месяцев, что делает невозможным завершение этого этапа за 3 месяца с нуля.",
+      "source_url": "https://www.complianceautomator.com/compliance/soc2-guide-for-enterprise-software",
+      "method": "первоисточник",
+      "confidence": "высокая",
+      "date": ""
+    },
+    {
+      "claim_index": 2,
+      "status": "нет источника",
+      "evidence": "Предоставленный источник не содержит данных о перенасыщенности рынка или невозможности захвата доли рынка новыми игроками.",
+      "source_url": "",
+      "method": "суждение модели",
+      "confidence": "низкая",
+      "date": "",
+      "url_rejected": ""
+    }
+  ],
+  "_provider": "gemini:gemini-3.1-flash-lite",
+  "input": [
+    {
+      "claim": "Корпоративный цикл закупок для новых B2B-платформ обычно превышает 3-6 месяцев, что делает невозможным получение первой оплаты в течение квартала.",
+      "source_url": ""
+    },
+    {
+      "claim": "Корпорации требуют сложной интеграции и соответствия стандартам безопасности, что невозможно реализовать при запуске с нуля за 3 месяца.",
+      "source_url": "https://www.epam.com/insights/ai/blogs/enterprise-ai-costs-breakdown-data-compute-talent"
+    },
+    {
+      "claim": "Рынок перенасыщен конкурентами, такими как AWS, NVIDIA и специализированные платформы, что затрудняет быстрый захват доли рынка новым игроком.",
+      "source_url": "https://www.g2.com/products/prime-intellect/competitors/alternatives"
+    }
+  ]
+}

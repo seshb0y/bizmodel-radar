@@ -14,11 +14,13 @@ def enforce_url(passport, allowed_urls):
     """URL не из выдачи поиска → утверждение считается суждением модели с низкой уверенностью."""
     if passport.get("status") == "противоречие":  # решение №2: противоречие решает человек
         passport = {**passport, "method": "нужен человек", "confidence": "низкая"}
+    from .discover import clean_date
+    passport = {**passport, "date": clean_date(passport.get("date"))}
     url = passport.get("source_url", "")
     if url and url in allowed_urls:
         return passport
     method = "нужен человек" if passport.get("method") == "нужен человек" else "суждение модели"
-    return {**passport, "source_url": "", "url_rejected": url, "method": method, "confidence": "низкая"}
+    return {**passport, "source_url": "", "url_rejected": url, "method": method, "confidence": "низкая", "date": ""}
 
 
 def risk_score(top_claims, verdicts):
@@ -42,3 +44,16 @@ def confidence_score(passports):
 
 def total(scores, weights):
     return round(sum(weights[k] * scores[k] for k in weights) / sum(weights.values()), 2)
+
+
+def rank_reason(scores, weights, labels):
+    """«Почему это место» — из вклада критериев, без LLM: два самых сильных и самый слабый."""
+    by_pull = sorted(weights, key=lambda k: -(scores[k] - 3) * weights[k])
+    strong = [k for k in by_pull[:2] if scores[k] >= 4]
+    weak = by_pull[-1] if scores[by_pull[-1]] <= 2.5 else None
+    parts = []
+    if strong:
+        parts.append("тянут вверх: " + ", ".join(f"{labels[k].lower()} ({scores[k]})" for k in strong))
+    if weak:
+        parts.append(f"тянет вниз: {labels[weak].lower()} ({scores[weak]})")
+    return "; ".join(parts) or "все критерии средние"

@@ -1,0 +1,54 @@
+{
+  "claims": [
+    {
+      "claim": "Рынок перенасыщен бесплатными и платными альтернативами, что затрудняет привлечение платящих пользователей для нового игрока.",
+      "severity": 5,
+      "source_url": "https://sourceforge.net/software/product/Gizmo-AI/alternatives",
+      "date": "2026",
+      "method": "первоисточник",
+      "confidence": "высокая"
+    },
+    {
+      "claim": "Высокая конкуренция со стороны устоявшихся платформ, которые могут использовать рыночную власть для вытеснения новых AI-решений.",
+      "severity": 4,
+      "source_url": "https://www.lawgratis.com/blog-detail/competition-scrutiny-in-ai-powered-e-learning-marketplaces",
+      "date": "2026-10-15",
+      "method": "первоисточник",
+      "confidence": "высокая"
+    },
+    {
+      "claim": "Отсутствие доверия к новому бренду на глобальном рынке, где успех платформы критически зависит от механизмов формирования доверия.",
+      "severity": 4,
+      "source_url": "https://www.sciencedirect.com/science/article/pii/S0148296325004710",
+      "date": "2025-11-01",
+      "method": "первоисточник",
+      "confidence": "средняя"
+    },
+    {
+      "claim": "Сложность удержания пользователей в первые 3 месяца из-за высокой вероятности оттока, требующей глубокой аналитики данных, которой нет у стартапа с нуля.",
+      "severity": 5,
+      "source_url": "https://www.frontiersin.org/journals/artificial-intelligence/articles/10.3389/frai.2026.1748799/full",
+      "date": "2026-02-10",
+      "method": "первоисточник",
+      "confidence": "высокая"
+    },
+    {
+      "claim": "Необходимость значительных маркетинговых затрат для преодоления барьера входа, что делает невозможным получение первой прибыли в короткий срок.",
+      "severity": 4,
+      "source_url": "",
+      "date": "",
+      "method": "суждение модели",
+      "confidence": "низкая",
+      "url_rejected": ""
+    },
+    {
+      "claim": "Риск того, что крупные игроки станут «гейткиперами» рынка, ограничивая видимость и доступность новых AI-платформ для студентов.",
+      "severity": 3,
+      "source_url": "https://www.sciencedirect.com/science/article/pii/S0167718725000013",
+      "date": "2025-12-01",
+      "method": "первоисточник",
+      "confidence": "средняя"
+    }
+  ],
+  "_provider": "gemini:gemini-3.1-flash-lite"
+}

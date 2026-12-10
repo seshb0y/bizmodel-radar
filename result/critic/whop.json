@@ -1,0 +1,55 @@
+{
+  "claims": [
+    {
+      "claim": "Высокая конкуренция со стороны устоявшихся платформ-гигантов создает барьер для входа новых игроков, затрудняя привлечение первых пользователей.",
+      "severity": 5,
+      "source_url": "https://www.sciencedirect.com/science/article/pii/S0148296325004710",
+      "date": "2025-11-01",
+      "method": "суждение модели",
+      "confidence": "высокая"
+    },
+    {
+      "claim": "Отсутствие доверия со стороны создателей контента к новой платформе препятствует совершению первых транзакций.",
+      "severity": 4,
+      "source_url": "https://www.oecd.org/en/publications/competition-and-consumer-policy-in-digital-markets_042c0c49-en.html",
+      "date": "",
+      "method": "суждение модели",
+      "confidence": "высокая"
+    },
+    {
+      "claim": "Сложность соблюдения регуляторных требований и антимонопольного законодательства на глобальном рынке замедляет запуск и масштабирование.",
+      "severity": 4,
+      "source_url": "https://www.sciencedirect.com/science/article/pii/S1471772724000253",
+      "date": "2024-09-01",
+      "method": "суждение модели",
+      "confidence": "средняя"
+    },
+    {
+      "claim": "Необходимость значительных затрат на маркетинг для привлечения критической массы создателей делает модель убыточной в первые 3 месяца.",
+      "severity": 5,
+      "source_url": "",
+      "date": "",
+      "method": "суждение модели",
+      "confidence": "низкая",
+      "url_rejected": ""
+    },
+    {
+      "claim": "Проблемы с обеспечением защиты данных и прав потребителей могут отпугнуть первых создателей контента на этапе запуска.",
+      "severity": 3,
+      "source_url": "https://www.oecd.org/en/publications/competition-and-consumer-policy-in-digital-markets_042c0c49-en.html",
+      "date": "",
+      "method": "суждение модели",
+      "confidence": "средняя"
+    },
+    {
+      "claim": "Отсутствие уникального ценностного предложения (USP) не позволяет переманить аудиторию с уже существующих платформ типа Whop.",
+      "severity": 5,
+      "source_url": "",
+      "date": "",
+      "method": "суждение модели",
+      "confidence": "низкая",
+      "url_rejected": ""
+    }
+  ],
+  "_provider": "gemini:gemini-3.1-flash-lite"
+}

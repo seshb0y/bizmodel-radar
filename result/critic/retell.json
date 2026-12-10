@@ -1,0 +1,54 @@
+{
+  "claims": [
+    {
+      "claim": "Высокая конкуренция на рынке США: существует множество альтернатив Retell AI, что затрудняет привлечение первых клиентов за короткий срок.",
+      "severity": 4,
+      "source_url": "https://www.g2.com/products/retell-ai/competitors/alternatives",
+      "date": "2026-06-12",
+      "method": "первоисточник",
+      "confidence": "высокая"
+    },
+    {
+      "claim": "Более 40% проектов по оркестрации AI-агентов могут быть закрыты из-за непредвиденных затрат и сложности масштабирования.",
+      "severity": 5,
+      "source_url": "https://www.deloitte.com/global/en/insights/industry/technology/technology-media-and-telecom-predictions/2026/ai-agent-orchestration.html",
+      "date": "2026-01-01",
+      "method": "первоисточник",
+      "confidence": "высокая"
+    },
+    {
+      "claim": "Для удержания клиентов в сфере голосовых AI требуются глубокие интеграции, которые невозможно реализовать с нуля за 3 месяца.",
+      "severity": 5,
+      "source_url": "https://trillet.ai/blogs/voice-agent-client-churn-reduction",
+      "date": "2026-01-28",
+      "method": "суждение модели",
+      "confidence": "средняя"
+    },
+    {
+      "claim": "Насыщенность рынка альтернативными решениями (ElevenLabs, Synthflow, Murf.ai) требует значительных маркетинговых бюджетов для выхода на рынок США.",
+      "severity": 4,
+      "source_url": "https://www.g2.com/products/retell-ai/competitors/alternatives",
+      "date": "2026-06-12",
+      "method": "суждение модели",
+      "confidence": "высокая"
+    },
+    {
+      "claim": "Отсутствие доверия и кейсов у нового игрока делает невозможным продажу подписки корпоративным клиентам в США за 90 дней.",
+      "severity": 4,
+      "source_url": "",
+      "date": "",
+      "method": "суждение модели",
+      "confidence": "низкая",
+      "url_rejected": ""
+    },
+    {
+      "claim": "Сложность настройки рабочих процессов под конкретные нужды бизнеса требует времени, превышающего цикл запуска в 3 месяца.",
+      "severity": 3,
+      "source_url": "https://www.cloudtalk.io/blog/retell-ai-alternative/",
+      "date": "2026-06-18",
+      "method": "суждение модели",
+      "confidence": "средняя"
+    }
+  ],
+  "_provider": "gemini:gemini-3.1-flash-lite"
+}

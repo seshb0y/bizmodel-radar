@@ -1,0 +1,47 @@
+{
+  "results": [
+    {
+      "claim_index": 0,
+      "status": "нет источника",
+      "evidence": "Указанный источник https://researchintelo.com/report/ai-enabled-municipal-permitting-platform-software-market отсутствует в предоставленном списке литературы.",
+      "source_url": "",
+      "method": "суждение модели",
+      "confidence": "низкая",
+      "date": "",
+      "url_rejected": ""
+    },
+    {
+      "claim_index": 1,
+      "status": "подтверждено",
+      "evidence": "Стартапы, выходящие на рынок государственных закупок, сталкиваются с необходимостью преодоления бюрократических барьеров, соблюдения строгих регуляторных требований и длительного процесса формирования доверия.",
+      "source_url": "https://fastercapital.com/content/Government-Procurement-Services-Unlocking-Opportunities--How-Startups-Can-Navigate-Government-Procurement.html",
+      "method": "суждение модели",
+      "confidence": "высокая",
+      "date": ""
+    },
+    {
+      "claim_index": 2,
+      "status": "подтверждено",
+      "evidence": "Интеграция в муниципальные системы требует системного подхода и преодоления значительных операционных сложностей, что делает невозможным быструю реализацию проектов без учета длительных циклов внедрения.",
+      "source_url": "https://link.springer.com/article/10.1007/s44243-025-00056-3",
+      "method": "суждение модели",
+      "confidence": "средняя",
+      "date": ""
+    }
+  ],
+  "_provider": "gemini:gemini-3.1-flash-lite",
+  "input": [
+    {
+      "claim": "Рынок перенасыщен конкуренцией со стороны устоявшихся govtech-игроков с широким портфелем решений, что затрудняет вход для новых AI-стартапов.",
+      "source_url": "https://researchintelo.com/report/ai-enabled-municipal-permitting-platform-software-market"
+    },
+    {
+      "claim": "Для стартапа с нуля критически не хватает времени на выстраивание доверия и прохождение комплаенс-процедур, требуемых крупными девелоперами.",
+      "source_url": ""
+    },
+    {
+      "claim": "Сложность интеграции с разрозненными муниципальными системами разрешений требует значительных временных затрат на разработку, несовместимых с трехмесячным циклом до первой оплаты.",
+      "source_url": ""
+    }
+  ]
+}

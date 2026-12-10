@@ -1,0 +1,46 @@
+{
+  "results": [
+    {
+      "claim_index": 0,
+      "status": "подтверждено",
+      "evidence": "Рынок AI-решений характеризуется высокой насыщенностью, что создает значительные трудности для стартапов в привлечении платящих пользователей.",
+      "source_url": "https://roipad.com/flow/the-ultimate-2026-playbook-how-startups-can-attract-paying-users-in-an-ai-saturated-market/",
+      "date": "2025-12-30",
+      "method": "первоисточник",
+      "confidence": "высокая"
+    },
+    {
+      "claim_index": 1,
+      "status": "подтверждено",
+      "evidence": "Первые 90 дней после запуска являются критическим периодом для SaaS-продуктов, где выявляются проблемы с удержанием пользователей и жизнеспособностью бизнес-модели.",
+      "source_url": "https://dev.to/tashfia_a8008e6a542/why-most-saas-mvps-fail-in-the-first-90-days-and-how-to-fix-it-epm",
+      "date": "2025-12-17",
+      "method": "первоисточник",
+      "confidence": "высокая"
+    },
+    {
+      "claim_index": 2,
+      "status": "подтверждено",
+      "evidence": "Регуляторы выражают обеспокоенность по поводу рисков для конкуренции в секторе AI, включая возможность появления новых типов доминирующих игроков и проблем с закрытым программным обеспечением.",
+      "source_url": "https://www.sciencedirect.com/science/article/pii/S0167718725000013",
+      "date": "2025-12-01",
+      "method": "первоисточник",
+      "confidence": "высокая"
+    }
+  ],
+  "_provider": "gemini:gemini-3.1-flash-lite",
+  "input": [
+    {
+      "claim": "Рынок перенасыщен бесплатными и платными альтернативами, что затрудняет привлечение платящих пользователей для нового игрока.",
+      "source_url": "https://sourceforge.net/software/product/Gizmo-AI/alternatives"
+    },
+    {
+      "claim": "Сложность удержания пользователей в первые 3 месяца из-за высокой вероятности оттока, требующей глубокой аналитики данных, которой нет у стартапа с нуля.",
+      "source_url": "https://www.frontiersin.org/journals/artificial-intelligence/articles/10.3389/frai.2026.1748799/full"
+    },
+    {
+      "claim": "Высокая конкуренция со стороны устоявшихся платформ, которые могут использовать рыночную власть для вытеснения новых AI-решений.",
+      "source_url": "https://www.lawgratis.com/blog-detail/competition-scrutiny-in-ai-powered-e-learning-marketplaces"
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "claims": [
+    {
+      "claim": "Высокие затраты на привлечение клиентов (CAC) при низком LTV могут сделать бизнес нерентабельным на старте, что затрудняет получение первой прибыли.",
+      "severity": 5,
+      "source_url": "https://chicagobusinessvaluations.net/online-tutoring-business-valuation-guide/",
+      "date": "2026-07-15",
+      "method": "первоисточник",
+      "confidence": "высокая"
+    },
+    {
+      "claim": "Средний уровень оттока пользователей в 7-10% в месяц требует постоянных вложений в маркетинг, что съедает маржу на этапе запуска.",
+      "severity": 4,
+      "source_url": "https://retentioncheck.com/churn-benchmarks/tutoring-platforms",
+      "date": "2026-05-06",
+      "method": "первоисточник",
+      "confidence": "высокая"
+    },
+    {
+      "claim": "Глобальный рынок перенасыщен, и стоимость привлечения одного клиента (CAC) в 2026 году продолжает расти, делая вход для новичка крайне дорогим.",
+      "severity": 5,
+      "source_url": "https://focus-digital.co/customer-acquisition-cost-trends/",
+      "date": "2026-06-12",
+      "method": "первоисточник",
+      "confidence": "средняя"
+    },
+    {
+      "claim": "Отсутствие доверия к новой платформе без отзывов и репутации делает конверсию посетителей в платящих клиентов практически нулевой в первые 90 дней.",
+      "severity": 4,
+      "source_url": "",
+      "date": "",
+      "method": "суждение модели",
+      "confidence": "низкая",
+      "url_rejected": ""
+    },
+    {
+      "claim": "Сложность построения цепочки создания стоимости, включая проверку квалификации репетиторов и обеспечение качества уроков, требует значительных операционных затрат до получения первой комиссии.",
+      "severity": 3,
+      "source_url": "https://www.360iresearch.com/library/intelligence/online-private-tutoring",
+      "date": "",
+      "method": "первоисточник",
+      "confidence": "средняя"
+    },
+    {
+      "claim": "Необходимость борьбы с прямыми конкурентами-гигантами, у которых уже есть отлаженные алгоритмы матчинга и базы лояльных пользователей.",
+      "severity": 5,
+      "source_url": "",
+      "date": "",
+      "method": "суждение модели",
+      "confidence": "низкая",
+      "url_rejected": ""
+    },
+    {
+      "claim": "Высокий риск сезонных спадов активности пользователей, что может совпасть с первыми месяцами запуска и обнулить маркетинговые усилия.",
+      "severity": 3,
+      "source_url": "https://retentioncheck.com/churn-benchmarks/tutoring-platforms",
+      "date": "2026-05-06",
+      "method": "первоисточник",
+      "confidence": "средняя"
+    }
+  ],
+  "_provider": "gemini:gemini-3.1-flash-lite"
+}

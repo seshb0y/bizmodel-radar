@@ -1,0 +1,63 @@
+{
+  "claims": [
+    {
+      "claim": "Рынок корпоративного поиска характеризуется эффектом естественной монополии, что делает крайне сложным вход для нового игрока без огромных ресурсов.",
+      "severity": 5,
+      "source_url": "https://www.cambridge.org/core/books/natural-monopolies-in-digital-platform-markets/horizontal-search/DC449FC38A3D6B259A4DFDCF42CAD26D",
+      "date": "2020-06-30",
+      "method": "первоисточник",
+      "confidence": "высокая"
+    },
+    {
+      "claim": "Высокая интенсивность конкуренции в сегменте горизонтального SaaS требует значительных затрат на привлечение клиентов, что несовместимо с быстрым выходом на первую оплату.",
+      "severity": 4,
+      "source_url": "https://retentioncheck.com/churn-benchmarks/horizontal-saas",
+      "date": "2026-03-31",
+      "method": "первоисточник",
+      "confidence": "высокая"
+    },
+    {
+      "claim": "Корпоративные клиенты в США требуют глубокой интеграции с существующими экосистемами, что невозможно реализовать за 3 месяца с нуля.",
+      "severity": 5,
+      "source_url": "",
+      "date": "",
+      "method": "суждение модели",
+      "confidence": "низкая",
+      "url_rejected": ""
+    },
+    {
+      "claim": "Цикл продаж в B2B SaaS для корпоративного сегмента в США обычно превышает 3 месяца, что делает получение первой оплаты в этот срок нереалистичным.",
+      "severity": 5,
+      "source_url": "",
+      "date": "",
+      "method": "суждение модели",
+      "confidence": "низкая",
+      "url_rejected": ""
+    },
+    {
+      "claim": "Необходимость формирования доверия и соответствия регуляторным нормам в платформенной экономике требует времени, превышающего квартальный цикл запуска.",
+      "severity": 4,
+      "source_url": "https://www.sciencedirect.com/science/article/pii/S0148296325004710",
+      "date": "2025-11-01",
+      "method": "первоисточник",
+      "confidence": "средняя"
+    },
+    {
+      "claim": "Высокие показатели оттока в горизонтальном SaaS (2-4% в месяц) создают давление на удержание, которое невозможно компенсировать на этапе запуска без готовой базы.",
+      "severity": 3,
+      "source_url": "https://retentioncheck.com/churn-benchmarks/horizontal-saas",
+      "date": "2026-03-31",
+      "method": "первоисточник",
+      "confidence": "высокая"
+    },
+    {
+      "claim": "Отсутствие у нового игрока отлаженных процессов CAC и NRR, характерных для зрелых B2B SaaS компаний 2026 года, приведет к неэффективному расходованию бюджета.",
+      "severity": 4,
+      "source_url": "https://www.data-mania.com/blog/b2b-saas-benchmarks-2026-annual-report/",
+      "date": "2026-07-28",
+      "method": "первоисточник",
+      "confidence": "средняя"
+    }
+  ],
+  "_provider": "gemini:gemini-3.1-flash-lite"
+}

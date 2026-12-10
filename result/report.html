@@ -1,0 +1,871 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Радар бизнес-моделей</title>
+<style>
+:root{--bg:#f6f6f3;--card:#fff;--ink:#1b1b1b;--muted:#6b6b6b;--line:#e3e3de;--accent:#1f4fc4;
+--src:#1e8a4a;--calc:#1f4fc4;--model:#7a7a7a;--human:#c8620f;--ok:#1e8a4a;--bad:#b3261e}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink)}
+main{max-width:1100px;margin:0 auto;padding:28px 16px 60px}
+h1{font-size:26px;margin:0 0 4px}h2{font-size:19px;margin:36px 0 10px}h3{margin:0;font-size:18px}
+.muted{color:var(--muted)}.small{font-size:13px}
+table{border-collapse:collapse;width:100%;background:var(--card)}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:#fafaf7;font-weight:600}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+.stat{background:var(--card);border:1px solid var(--line);padding:10px 16px;border-radius:8px;min-width:130px}
+.stat b{font-size:24px;display:block}
+.num{font-weight:700;font-size:18px;white-space:nowrap}
+.bar{height:6px;background:var(--line);border-radius:3px;margin:3px 0 2px;width:120px}.bar i{display:block;height:100%;background:var(--accent);border-radius:3px}
+.badge{display:inline-block;font-size:11px;padding:1px 6px;border-radius:10px;color:#fff;white-space:nowrap}
+.m-первоисточник{background:var(--src)}.m-расчёт{background:var(--calc)}.m-суждение{background:var(--model)}.m-нужен{background:var(--human)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:12px 0}
+.card .head{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:180px 1fr;gap:6px 14px;margin-top:12px}
+.grid>div:nth-child(odd){color:var(--muted)}
+.fail{border-left:3px solid var(--bad);padding-left:8px}
+.yes{color:var(--ok);font-weight:600}.no{color:var(--bad);font-weight:600}
+ul{margin:2px 0;padding-left:18px}a{color:var(--accent)}
+details summary{cursor:pointer;color:var(--accent)}
+button{font:inherit;padding:5px 12px;border:1px solid var(--line);background:var(--card);border-radius:6px;cursor:pointer}
+@media(max-width:700px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body><main>
+
+
+
+
+<h1>Радар бизнес-моделей</h1>
+<p class="muted">Рейтинг — по оценке вероятности за 3 месяца запустить тест, проверить спрос и получить первую оплату.
+Прогон 10.12.2026 03:42. Кандидатов система нашла сама в открытом интернете.</p>
+<div class="stats">
+  <div class="stat"><b>30</b>проверено моделей</div>
+  <div class="stat"><b>12</b>прошли все 5 критериев</div>
+  <div class="stat"><b>18</b>отсеяны</div>
+  
+</div>
+<p class="small muted">Отсеяны по критериям (у модели может сработать несколько):
+1. Онлайн без лицензии — 16; 2. Повторные деньги — 4; 3. Без чужих денег — 12; 4. Не трейдинг/госуслуги — 1.</p>
+
+<h2>Рейтинг</h2>
+<p><button id="flip">Показать от слабой к сильной</button> <span class="muted small">Место 1 — самая перспективная. Клик по названию — карточка.</span></p>
+<table id="rating">
+<thead><tr><th>Место</th><th>Модель</th><th>Балл из 5</th><th>Почему здесь</th><th>Где сломается</th></tr></thead>
+<tbody>
+
+<tr><td class="num">1</td><td><a href="#gizmo"><b>Gizmo</b></a><br><span class="small muted">Глобальный</span></td>
+<td class="num">3.34</td><td class="small">тянут вверх: короткий цикл продажи (5), скорость mvp (4); тянет вниз: риски (обратная шкала) (1.33)</td><td class="small">Получение доверия пользователей, так как рынок EdTech перенасыщен AI-решениями, и студенты крайне скептичны к новым инструментам без доказанной эффективности.</td></tr>
+
+<tr><td class="num">2</td><td><a href="#preply"><b>Preply</b></a><br><span class="small muted">Глобальный</span></td>
+<td class="num">3.12</td><td class="small">тянут вверх: короткий цикл продажи (5), скорость mvp (4); тянет вниз: риски (обратная шкала) (1.0)</td><td class="small">Тест скорее всего сломается на этапе привлечения первых платящих клиентов из-за экстремально высокой конкуренции с устоявшимися гигантами вроде Preply и Italki.</td></tr>
+
+<tr><td class="num">3</td><td><a href="#fanvue"><b>Fanvue</b></a><br><span class="small muted">Глобальный</span></td>
+<td class="num">3.01</td><td class="small">тянут вверх: короткий цикл продажи (5), скорость mvp (4); тянет вниз: канал первых клиентов (2)</td><td class="small">Привлечение первых авторов, так как рынок высококонкурентен и требует значительных маркетинговых затрат для переманивания создателей контента с устоявшихся площадок.</td></tr>
+
+<tr><td class="num">4</td><td><a href="#whop"><b>Whop</b></a><br><span class="small muted">Глобальный</span></td>
+<td class="num">2.98</td><td class="small">тянут вверх: короткий цикл продажи (5), скорость mvp (4); тянет вниз: риски (обратная шкала) (1.0)</td><td class="small">Привлечение первых создателей контента, так как рынок перенасыщен крупными игроками (Gumroad, Whop) и требует высокого доверия к новой платформе.</td></tr>
+
+<tr><td class="num">5</td><td><a href="#capacity"><b>Capacity</b></a><br><span class="small muted">США</span></td>
+<td class="num">2.85</td><td class="small">тянут вверх: скорость mvp (4); тянет вниз: короткий цикл продажи (2)</td><td class="small">Получение доверия клиентов, так как рынок перенасыщен AI-решениями и бизнес опасается передавать поддержку критически важных процессов сторонним агентам.</td></tr>
+
+<tr><td class="num">6</td><td><a href="#sarvam-ai"><b>Sarvam AI</b></a><br><span class="small muted">Индия</span></td>
+<td class="num">2.39</td><td class="small">тянет вниз: короткий цикл продажи (2)</td><td class="small">Получение доверия крупных корпоративных клиентов, так как рынок уже насыщен игроками вроде Sarvam AI и государственными инициативами типа BharatGen.</td></tr>
+
+<tr><td class="num">7</td><td><a href="#retell"><b>Retell</b></a><br><span class="small muted">США</span></td>
+<td class="num">2.38</td><td class="small">тянет вниз: короткий цикл продажи (2)</td><td class="small">Получение доверия клиентов, так как рынок перенасыщен игроками, предлагающими критически важные решения для клиентского сервиса.</td></tr>
+
+<tr><td class="num">8</td><td><a href="#pulley"><b>Pulley</b></a><br><span class="small muted">США</span></td>
+<td class="num">2.3</td><td class="small">тянет вниз: скорость mvp (2)</td><td class="small">Получение доверия и интеграция в консервативные процессы девелоперов, так как ошибки в разрешительной документации несут высокие юридические и финансовые риски.</td></tr>
+
+<tr><td class="num">9</td><td><a href="#glean"><b>Glean</b></a><br><span class="small muted">США</span></td>
+<td class="num">2.2</td><td class="small">тянет вниз: скорость mvp (2)</td><td class="small">Получение доверия корпоративных клиентов, так как работа с внутренними данными компании требует высокого уровня безопасности и интеграций, которые сложно реализовать в MVP.</td></tr>
+
+<tr><td class="num">10</td><td><a href="#legora"><b>Legora</b></a><br><span class="small muted">США</span></td>
+<td class="num">1.99</td><td class="small">тянет вниз: короткий цикл продажи (1)</td><td class="small">Получение доверия корпоративных клиентов, так как enterprise-сегмент требует строгих проверок безопасности, комплаенса и доказанной эффективности, что сложно обеспечить на этапе MVP.</td></tr>
+
+<tr><td class="num">11</td><td><a href="#prime-intellect"><b>Prime Intellect</b></a><br><span class="small muted">Глобальный</span></td>
+<td class="num">1.93</td><td class="small">тянет вниз: короткий цикл продажи (1)</td><td class="small">Получение доверия корпоративных клиентов, так как продажа инфраструктурных решений для ИИ требует длительного цикла согласования безопасности и комплаенса.</td></tr>
+
+<tr><td class="num">12</td><td><a href="#veeva"><b>Veeva</b></a><br><span class="small muted">США</span></td>
+<td class="num">1.78</td><td class="small">тянет вниз: короткий цикл продажи (1)</td><td class="small">Получение доверия, так как фармацевтический сектор требует строгого соответствия регуляторным нормам (FDA/HIPAA) и длительного цикла проверки безопасности, что невозможно реализовать за 3 месяца.</td></tr>
+
+</tbody></table>
+
+<h2>Карточки прошедших</h2>
+<p class="muted small">Откуда каждое утверждение:
+<span class="badge m-первоисточник">первоисточник</span> найдено на странице по ссылке ·
+<span class="badge m-расчёт">расчёт</span> ·
+<span class="badge m-суждение">суждение модели</span> вывод ИИ без страницы, перепроверять ·
+<span class="badge m-нужен">нужен человек</span> источники спорят</p>
+
+<div class="card" id="gizmo">
+<div class="head"><h3>1. Gizmo</h3><span><span class="num">3.34</span> <span class="muted">из 5</span></span></div>
+<div class="small muted">Место 1 из 12: тянут вверх: короткий цикл продажи (5), скорость mvp (4); тянет вниз: риски (обратная шкала) (1.33)</div>
+<div class="grid">
+<div>Модель</div><div>AI-платформа для обучения и подготовки к экзаменам для студентов</div>
+<div>На чём зарабатывает</div><div>AI-платформа для персонализированной подготовки студентов к экзаменам с использованием адаптивного контента.<br><span class="small">Ежемесячная или годовая подписка через платежный шлюз (Stripe/Paddle).</span></div>
+<div>Формат выручки</div><div>подписка</div>
+<div>Кто клиент</div><div>Студенты</div>
+<div>Рынок</div><div>Глобальный</div>
+<div>Где точка отказа</div><div class="fail">Получение доверия пользователей, так как рынок EdTech перенасыщен AI-решениями, и студенты крайне скептичны к новым инструментам без доказанной эффективности.</div>
+<div>Откуда узнали</div><div><a href="https://angelinvestorsnetwork.com/startups/series-a-ai-native-ed-tech-startup-funding-2026" target="_blank" rel="noopener">https://angelinvestorsnetwork.com/startups/series-a-ai-native-ed-te...</a> · May 9, 2026</div>
+<div>Аналог $300 млн+</div><div>Quizlet — Оценка компании превышает $1 млрд (статус единорога с 2020 года).<br><span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span></div>
+<div>Критерии отбора</div><div><table class="small"><tr><td>1. Онлайн без лицензии</td><td><span class="yes">да</span></td><td>Модель представляет собой чистое программное обеспечение (SaaS), не требующее лицензирования или физической инфраструктуры.<br><span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span></td></tr><tr><td>2. Повторные деньги</td><td><span class="yes">да</span></td><td>Модель основана на подписочной системе оплаты, что обеспечивает регулярный доход от пользователей.<br><span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span></td></tr><tr><td>3. Без чужих денег</td><td><span class="yes">да</span></td><td>Платформа является образовательным софтом и не предполагает хранения средств клиентов или кредитования.<br><span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span></td></tr><tr><td>4. Не трейдинг/госуслуги</td><td><span class="yes">да</span></td><td>Сервис является образовательным инструментом и не связан с финансовыми рынками или государственными закупками.<br><span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span></td></tr><tr><td>5. Аналог $300 млн+</td><td><span class="yes">да</span></td><td>На рынке существуют крупные игроки в сфере EdTech с подписочной моделью, такие как Quizlet, чья оценка значительно превышает $300 млн.<br><span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span></td></tr></table></div>
+<div>Оценка шансов</div><div><table class="small">
+<tr><td>Скорость MVP <span class="muted">· вес 25</span></td><td><b>4</b><div class="bar"><i style="width:80.0%"></i></div></td>
+<td>Использование готовых LLM API и no-code инструментов позволяет собрать функциональный прототип за 4 недели.<br><span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: высокая · 2026-05-25</span> <a class="small" href="https://www.vasundhara.io/blogs/how-to-build-ai-edtech-startup" target="_blank" rel="noopener">источник</a>
+</td></tr><tr><td>Канал первых клиентов <span class="muted">· вес 20</span></td><td><b>3</b><div class="bar"><i style="width:60.0%"></i></div></td>
+<td>Каналы привлечения (соцсети, студенческие сообщества) понятны, но требуют высокой интенсивности ручного маркетинга для первых продаж.<br><span class="badge m-первоисточник">первоисточник</span>
+<span class="muted small">уверенность: средняя · 2026-10-14</span> <a class="small" href="https://www.layer3labs.io/guides/how-to-start-an-ai-business" target="_blank" rel="noopener">источник</a>
+</td></tr><tr><td>Короткий цикл продажи <span class="muted">· вес 20</span></td><td><b>5</b><div class="bar"><i style="width:100.0%"></i></div></td>
+<td>B2C модель подписки подразумевает короткий цикл принятия решения студентом без необходимости долгих согласований.<br><span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span>
+</td></tr><tr><td>Незанятая ниша <span class="muted">· вес 15</span></td><td><b>2</b><div class="bar"><i style="width:40.0%"></i></div></td>
+<td>Рынок AI в образовании растет быстро, но крайне конкурентен, что затрудняет поиск свободной ниши без узкой специализации.<br><span class="badge m-первоисточник">первоисточник</span>
+<span class="muted small">уверенность: средняя · 2026-02-24</span> <a class="small" href="https://www.insightaceanalytic.com/report/ai-in-personalized-learning-and-education-technology-market/2692" target="_blank" rel="noopener">источник</a>
+</td></tr><tr><td>Риски (обратная шкала) <span class="muted">· вес 10</span></td><td><b>1.33</b><div class="bar"><i style="width:27.0%"></i></div></td>
+<td><span class="muted">из рисков критика</span>
+</td></tr><tr><td>Уверенность данных <span class="muted">· вес 10</span></td><td><b>3.11</b><div class="bar"><i style="width:62.0%"></i></div></td>
+<td><span class="muted">доля утверждений с подтверждённым источником</span></td></tr>
+</table></div>
+<div>Главные риски</div><div><ul class="small">
+<li>Рынок перенасыщен бесплатными и платными альтернативами, что затрудняет привлечение платящих пользователей для нового игрока. <span class="muted">(сила 5 из 5)</span><br>
+✅ проверка: подтверждено — Рынок AI-решений характеризуется высокой насыщенностью, что создает значительные трудности для стартапов в привлечении платящих пользователей. <span class="badge m-первоисточник">первоисточник</span>
+<span class="muted small">уверенность: высокая · 2025-12-30</span> <a class="small" href="https://roipad.com/flow/the-ultimate-2026-playbook-how-startups-can-attract-paying-users-in-an-ai-saturated-market/" target="_blank" rel="noopener">источник</a>
+</li><li>Сложность удержания пользователей в первые 3 месяца из-за высокой вероятности оттока, требующей глубокой аналитики данных, которой нет у стартапа с нуля. <span class="muted">(сила 5 из 5)</span><br>
+✅ проверка: подтверждено — Первые 90 дней после запуска являются критическим периодом для SaaS-продуктов, где выявляются проблемы с удержанием пользователей и жизнеспособностью бизнес-модели. <span class="badge m-первоисточник">первоисточник</span>
+<span class="muted small">уверенность: высокая · 2025-12-17</span> <a class="small" href="https://dev.to/tashfia_a8008e6a542/why-most-saas-mvps-fail-in-the-first-90-days-and-how-to-fix-it-epm" target="_blank" rel="noopener">источник</a>
+</li><li>Высокая конкуренция со стороны устоявшихся платформ, которые могут использовать рыночную власть для вытеснения новых AI-решений. <span class="muted">(сила 4 из 5)</span><br>
+✅ проверка: подтверждено — Регуляторы выражают обеспокоенность по поводу рисков для конкуренции в секторе AI, включая возможность появления новых типов доминирующих игроков и проблем с закрытым программным обеспечением. <span class="badge m-первоисточник">первоисточник</span>
+<span class="muted small">уверенность: высокая · 2025-12-01</span> <a class="small" href="https://www.sciencedirect.com/science/article/pii/S0167718725000013" target="_blank" rel="noopener">источник</a>
+</li></ul>
+<details class="small"><summary>все 6 возражений критика</summary><ul><li>Рынок перенасыщен бесплатными и платными альтернативами, что затрудняет привлечение платящих пользователей для нового игрока. <span class="badge m-первоисточник">первоисточник</span>
+<span class="muted small">уверенность: высокая · 2026</span> <a class="small" href="https://sourceforge.net/software/product/Gizmo-AI/alternatives" target="_blank" rel="noopener">источник</a></li><li>Высокая конкуренция со стороны устоявшихся платформ, которые могут использовать рыночную власть для вытеснения новых AI-решений. <span class="badge m-первоисточник">первоисточник</span>
+<span class="muted small">уверенность: высокая · 2026-10-15</span> <a class="small" href="https://www.lawgratis.com/blog-detail/competition-scrutiny-in-ai-powered-e-learning-marketplaces" target="_blank" rel="noopener">источник</a></li><li>Отсутствие доверия к новому бренду на глобальном рынке, где успех платформы критически зависит от механизмов формирования доверия. <span class="badge m-первоисточник">первоисточник</span>
+<span class="muted small">уверенность: средняя · 2025-11-01</span> <a class="small" href="https://www.sciencedirect.com/science/article/pii/S0148296325004710" target="_blank" rel="noopener">источник</a></li><li>Сложность удержания пользователей в первые 3 месяца из-за высокой вероятности оттока, требующей глубокой аналитики данных, которой нет у стартапа с нуля. <span class="badge m-первоисточник">первоисточник</span>
+<span class="muted small">уверенность: высокая · 2026-02-10</span> <a class="small" href="https://www.frontiersin.org/journals/artificial-intelligence/articles/10.3389/frai.2026.1748799/full" target="_blank" rel="noopener">источник</a></li><li>Необходимость значительных маркетинговых затрат для преодоления барьера входа, что делает невозможным получение первой прибыли в короткий срок. <span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span></li><li>Риск того, что крупные игроки станут «гейткиперами» рынка, ограничивая видимость и доступность новых AI-платформ для студентов. <span class="badge m-первоисточник">первоисточник</span>
+<span class="muted small">уверенность: средняя · 2025-12-01</span> <a class="small" href="https://www.sciencedirect.com/science/article/pii/S0167718725000013" target="_blank" rel="noopener">источник</a></li></ul></details></div>
+<div>Тест за 2 недели</div><div><ul class="small"><li>Создать лендинг с описанием ценности и сбором email-адресов для waitlist.</li><li>Запустить ручной аутрич в профильных студенческих группах и сообществах для поиска первых 50 пользователей.</li><li>Провести 10 глубинных интервью для подтверждения готовности платить за конкретный функционал.</li></ul>
+<span class="small">1000$ - 3000$ · до первой оплаты ~8 нед. <span class="badge m-суждение">суждение модели</span></span></div>
+</div></div>
+
+<div class="card" id="preply">
+<div class="head"><h3>2. Preply</h3><span><span class="num">3.12</span> <span class="muted">из 5</span></span></div>
+<div class="small muted">Место 2 из 12: тянут вверх: короткий цикл продажи (5), скорость mvp (4); тянет вниз: риски (обратная шкала) (1.0)</div>
+<div class="grid">
+<div>Модель</div><div>Онлайн-платформа для поиска репетиторов и изучения иностранных языков для частных лиц</div>
+<div>На чём зарабатывает</div><div>Создание маркетплейса для соединения частных репетиторов иностранных языков с учениками на глобальном рынке.<br><span class="small">Комиссия с каждой транзакции за проведенный урок.</span></div>
+<div>Формат выручки</div><div>комиссия с операций</div>
+<div>Кто клиент</div><div>Частные лица</div>
+<div>Рынок</div><div>Глобальный</div>
+<div>Где точка отказа</div><div class="fail">Тест скорее всего сломается на этапе привлечения первых платящих клиентов из-за экстремально высокой конкуренции с устоявшимися гигантами вроде Preply и Italki.</div>
+<div>Откуда узнали</div><div><a href="https://www.startupsraised.com/top/biggest-edtech-funding-rounds-2026" target="_blank" rel="noopener">https://www.startupsraised.com/top/biggest-edtech-funding-rounds-2026</a> · 5 days ago</div>
+<div>Аналог $300 млн+</div><div>Preply — 1.2 миллиарда долларов<br><span class="badge m-первоисточник">первоисточник</span>
+<span class="muted small">уверенность: высокая · 2026-11-21</span> <a class="small" href="https://tracxn.com/d/companies/preply/__NM3YeXRszSNk2UeGjGPFYxh0PCylpf6iBMYNRoUxW48" target="_blank" rel="noopener">источник</a></div>
+<div>Критерии отбора</div><div><table class="small"><tr><td>1. Онлайн без лицензии</td><td><span class="yes">да</span></td><td>Модель представляет собой маркетплейс услуг, не требующий лицензирования или физической инфраструктуры.<br><span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span></td></tr><tr><td>2. Повторные деньги</td><td><span class="yes">да</span></td><td>Изучение языков предполагает долгосрочное обучение и регулярную покупку пакетов уроков одним клиентом.<br><span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span></td></tr><tr><td>3. Без чужих денег</td><td><span class="yes">да</span></td><td>Платформа выступает посредником, принимая оплату через платежные шлюзы, не выступая финансовой организацией.<br><span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span></td></tr><tr><td>4. Не трейдинг/госуслуги</td><td><span class="yes">да</span></td><td>Модель является образовательным маркетплейсом, не связанным с трейдингом или государственными услугами.<br><span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span></td></tr><tr><td>5. Аналог $300 млн+</td><td><span class="yes">да</span></td><td>Preply имеет оценку в 1.2 миллиарда долларов, что значительно превышает порог в 300 миллионов.<br><span class="badge m-первоисточник">первоисточник</span>
+<span class="muted small">уверенность: высокая · 2026-11-21</span> <a class="small" href="https://tracxn.com/d/companies/preply/__NM3YeXRszSNk2UeGjGPFYxh0PCylpf6iBMYNRoUxW48" target="_blank" rel="noopener">источник</a></td></tr></table></div>
+<div>Оценка шансов</div><div><table class="small">
+<tr><td>Скорость MVP <span class="muted">· вес 25</span></td><td><b>4</b><div class="bar"><i style="width:80.0%"></i></div></td>
+<td>Использование no-code инструментов позволяет собрать функциональный маркетплейс менее чем за 4 недели.<br><span class="badge m-первоисточник">первоисточник</span>
+<span class="muted small">уверенность: высокая · 2025-10-25</span> <a class="small" href="https://elearningindustry.com/build-an-online-tutoring-marketplace-a-guide-to-create-scalable-business-models" target="_blank" rel="noopener">источник</a>
+</td></tr><tr><td>Канал первых клиентов <span class="muted">· вес 20</span></td><td><b>2</b><div class="bar"><i style="width:40.0%"></i></div></td>
+<td>Рынок перенасыщен, и стоимость привлечения (CAC) для новых игроков крайне высока, что затрудняет поиск первых 20 платящих пользователей.<br><span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span>
+</td></tr><tr><td>Короткий цикл продажи <span class="muted">· вес 20</span></td><td><b>5</b><div class="bar"><i style="width:100.0%"></i></div></td>
+<td>B2C модель с коротким циклом принятия решения пользователем идеально подходит для быстрой проверки спроса.<br><span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span>
+</td></tr><tr><td>Незанятая ниша <span class="muted">· вес 15</span></td><td><b>2</b><div class="bar"><i style="width:40.0%"></i></div></td>
+<td>Глобальный рынок онлайн-репетиторства высококонкурентен, найти свободную нишу без глубокой специализации крайне сложно.<br><span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: средняя · 2026-05-22</span> <a class="small" href="https://www.meticulousresearch.com/product/online-language-tutoring-market-5691" target="_blank" rel="noopener">источник</a>
+</td></tr><tr><td>Риски (обратная шкала) <span class="muted">· вес 10</span></td><td><b>1.0</b><div class="bar"><i style="width:20.0%"></i></div></td>
+<td><span class="muted">из рисков критика</span>
+</td></tr><tr><td>Уверенность данных <span class="muted">· вес 10</span></td><td><b>3.2</b><div class="bar"><i style="width:64.0%"></i></div></td>
+<td><span class="muted">доля утверждений с подтверждённым источником</span></td></tr>
+</table></div>
+<div>Главные риски</div><div><ul class="small">
+<li>Высокие затраты на привлечение клиентов (CAC) при низком LTV могут сделать бизнес нерентабельным на старте, что затрудняет получение первой прибыли. <span class="muted">(сила 5 из 5)</span><br>
+✅ проверка: подтверждено — Высокие затраты на привлечение клиентов при низком LTV негативно влияют на прибыльность стартапов и их способность достичь окупаемости. <span class="badge m-первоисточник">первоисточник</span>
+<span class="muted small">уверенность: высокая · 2025-11-02</span> <a class="small" href="https://www.ksofttechnologies.com/blogs/why-high-customer-acquisition-cost-cac-and-low-lifetime-value-ltv-are-killing-startups-and-how-to-fix-it" target="_blank" rel="noopener">источник</a>
+</li><li>Глобальный рынок перенасыщен, и стоимость привлечения одного клиента (CAC) в 2026 году продолжает расти, делая вход для новичка крайне дорогим. <span class="muted">(сила 5 из 5)</span><br>
+✅ проверка: подтверждено — Данные за 2026 год подтверждают рост стоимости привлечения клиентов, что создает дополнительные барьеры для входа на рынок. <span class="badge m-первоисточник">первоисточник</span>
+<span class="muted small">уверенность: высокая · 2026-10-06</span> <a class="small" href="https://growth-onomics.com/multi-channel-cac-benchmarks-2026/" target="_blank" rel="noopener">источник</a>
+</li><li>Необходимость борьбы с прямыми конкурентами-гигантами, у которых уже есть отлаженные алгоритмы матчинга и базы лояльных пользователей. <span class="muted">(сила 5 из 5)</span><br>
+✅ проверка: подтверждено — Новые компании сталкиваются с серьезными трудностями при конкуренции с крупными игроками, обладающими значительными ресурсами и устоявшимися рыночными позициями. <span class="badge m-первоисточник">первоисточник</span>
+<span class="muted small">уверенность: высокая · 2026-09-12</span> <a class="small" href="https://www.scienceofmoney.org/how-startups-use-soft-power-to-compete-against-corporate-giants-1168/" target="_blank" rel="noopener">источник</a>
+</li></ul>
+<details class="small"><summary>все 7 возражений критика</summary><ul><li>Высокие затраты на привлечение клиентов (CAC) при низком LTV могут сделать бизнес нерентабельным на старте, что затрудняет получение первой прибыли. <span class="badge m-первоисточник">первоисточник</span>
+<span class="muted small">уверенность: высокая · 2026-07-15</span> <a class="small" href="https://chicagobusinessvaluations.net/online-tutoring-business-valuation-guide/" target="_blank" rel="noopener">источник</a></li><li>Средний уровень оттока пользователей в 7-10% в месяц требует постоянных вложений в маркетинг, что съедает маржу на этапе запуска. <span class="badge m-первоисточник">первоисточник</span>
+<span class="muted small">уверенность: высокая · 2026-05-06</span> <a class="small" href="https://retentioncheck.com/churn-benchmarks/tutoring-platforms" target="_blank" rel="noopener">источник</a></li><li>Глобальный рынок перенасыщен, и стоимость привлечения одного клиента (CAC) в 2026 году продолжает расти, делая вход для новичка крайне дорогим. <span class="badge m-первоисточник">первоисточник</span>
+<span class="muted small">уверенность: средняя · 2026-06-12</span> <a class="small" href="https://focus-digital.co/customer-acquisition-cost-trends/" target="_blank" rel="noopener">источник</a></li><li>Отсутствие доверия к новой платформе без отзывов и репутации делает конверсию посетителей в платящих клиентов практически нулевой в первые 90 дней. <span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span></li><li>Сложность построения цепочки создания стоимости, включая проверку квалификации репетиторов и обеспечение качества уроков, требует значительных операционных затрат до получения первой комиссии. <span class="badge m-первоисточник">первоисточник</span>
+<span class="muted small">уверенность: средняя</span> <a class="small" href="https://www.360iresearch.com/library/intelligence/online-private-tutoring" target="_blank" rel="noopener">источник</a></li><li>Необходимость борьбы с прямыми конкурентами-гигантами, у которых уже есть отлаженные алгоритмы матчинга и базы лояльных пользователей. <span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span></li><li>Высокий риск сезонных спадов активности пользователей, что может совпасть с первыми месяцами запуска и обнулить маркетинговые усилия. <span class="badge m-первоисточник">первоисточник</span>
+<span class="muted small">уверенность: средняя · 2026-05-06</span> <a class="small" href="https://retentioncheck.com/churn-benchmarks/tutoring-platforms" target="_blank" rel="noopener">источник</a></li></ul></details></div>
+<div>Тест за 2 недели</div><div><ul class="small"><li>Создание лендинга с описанием ценностного предложения для узкой языковой ниши (например, редкие языки) и настройка no-code платформы.</li><li>Запуск таргетированной рекламы в социальных сетях или поиск первых репетиторов в профильных сообществах для наполнения базы.</li><li>Прямые продажи и ручная обработка первых заявок для получения первых транзакций через платформу.</li></ul>
+<span class="small">2000$ - 5000$ · до первой оплаты ~8 нед. <span class="badge m-суждение">суждение модели</span></span></div>
+</div></div>
+
+<div class="card" id="fanvue">
+<div class="head"><h3>3. Fanvue</h3><span><span class="num">3.01</span> <span class="muted">из 5</span></span></div>
+<div class="small muted">Место 3 из 12: тянут вверх: короткий цикл продажи (5), скорость mvp (4); тянет вниз: канал первых клиентов (2)</div>
+<div class="grid">
+<div>Модель</div><div>Платформа для авторов контента, позволяющая монетизировать аудиторию через платные подписки.</div>
+<div>На чём зарабатывает</div><div>Платформа для монетизации контента авторами через систему платных подписок с удержанием комиссии с транзакций.<br><span class="small">Авторы контента платят комиссию с каждой транзакции, совершенной их подписчиками на платформе.</span></div>
+<div>Формат выручки</div><div>комиссия с операций</div>
+<div>Кто клиент</div><div>Авторы контента</div>
+<div>Рынок</div><div>Глобальный</div>
+<div>Где точка отказа</div><div class="fail">Привлечение первых авторов, так как рынок высококонкурентен и требует значительных маркетинговых затрат для переманивания создателей контента с устоявшихся площадок.</div>
+<div>Откуда узнали</div><div><a href="https://venturecapitaltracker.com/fanvue-22m-series-a-2026-creator-subscriptions" target="_blank" rel="noopener">https://venturecapitaltracker.com/fanvue-22m-series-a-2026-creator-...</a> · Jan 19, 2026</div>
+<div>Аналог $300 млн+</div><div>Patreon — 4 миллиарда долларов (оценка на 2021 год)<br><span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span></div>
+<div>Критерии отбора</div><div><table class="small"><tr><td>1. Онлайн без лицензии</td><td><span class="yes">да</span></td><td>Модель представляет собой чисто программную платформу для подписок, не требующую лицензий или физической инфраструктуры.<br><span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span></td></tr><tr><td>2. Повторные деньги</td><td><span class="yes">да</span></td><td>Модель основана на регулярных платежах за подписку от фанатов к авторам контента.<br><span class="badge m-первоисточник">первоисточник</span>
+<span class="muted small">уверенность: высокая</span> <a class="small" href="https://www.caplight.com/company/fanvue" target="_blank" rel="noopener">источник</a></td></tr><tr><td>3. Без чужих денег</td><td><span class="yes">да</span></td><td>Платформа выступает посредником, используя платежные шлюзы, и не берет на себя функции банка или кредитора.<br><span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span></td></tr><tr><td>4. Не трейдинг/госуслуги</td><td><span class="yes">да</span></td><td>Платформа предназначена для монетизации контента, а не для финансового трейдинга или государственных услуг.<br><span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span></td></tr><tr><td>5. Аналог $300 млн+</td><td><span class="yes">да</span></td><td>Patreon является прямым аналогом с оценкой, значительно превышающей 300 млн долларов.<br><span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: высокая</span> <a class="small" href="https://venturecapitaltracker.com/startup/fanvue" target="_blank" rel="noopener">источник</a></td></tr></table></div>
+<div>Оценка шансов</div><div><table class="small">
+<tr><td>Скорость MVP <span class="muted">· вес 25</span></td><td><b>4</b><div class="bar"><i style="width:80.0%"></i></div></td>
+<td>Технически создание платформы с базовым функционалом подписок возможно за 4 недели с использованием готовых платежных API и no-code решений.<br><span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span>
+</td></tr><tr><td>Канал первых клиентов <span class="muted">· вес 20</span></td><td><b>2</b><div class="bar"><i style="width:40.0%"></i></div></td>
+<td>Поиск первых 20 авторов требует агрессивного аутрича в социальных сетях, где стоимость привлечения (CAC) крайне высока из-за доминирования крупных игроков.<br><span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span>
+</td></tr><tr><td>Короткий цикл продажи <span class="muted">· вес 20</span></td><td><b>5</b><div class="bar"><i style="width:100.0%"></i></div></td>
+<td>Модель B2C/Creator-economy предполагает self-serve регистрацию, что исключает необходимость долгих переговоров и позволяет быстро получить первую оплату.<br><span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span>
+</td></tr><tr><td>Незанятая ниша <span class="muted">· вес 15</span></td><td><b>2</b><div class="bar"><i style="width:40.0%"></i></div></td>
+<td>Рынок уже сформирован и доминируется крупными игроками, занимающими 38.2% доли в Северной Америке, что затрудняет вход для новых участников.<br><span class="badge m-первоисточник">первоисточник</span>
+<span class="muted small">уверенность: высокая · 2024-05-22</span> <a class="small" href="https://dataintelo.com/report/creator-subscription-platform-market" target="_blank" rel="noopener">источник</a>
+</td></tr><tr><td>Риски (обратная шкала) <span class="muted">· вес 10</span></td><td><b>1.33</b><div class="bar"><i style="width:27.0%"></i></div></td>
+<td><span class="muted">из рисков критика</span>
+</td></tr><tr><td>Уверенность данных <span class="muted">· вес 10</span></td><td><b>1.8</b><div class="bar"><i style="width:36.0%"></i></div></td>
+<td><span class="muted">доля утверждений с подтверждённым источником</span></td></tr>
+</table></div>
+<div>Главные риски</div><div><ul class="small">
+<li>Отсутствие узнаваемого бренда на глобальном рынке потребует огромных затрат на привлечение авторов, что сделает модель убыточной в первые 3 месяца. <span class="muted">(сила 5 из 5)</span><br>
+❓ проверка: нет источника — Отсутствие данных о влиянии затрат на привлечение авторов на прибыльность модели в первые 3 месяца. <span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span>
+</li><li>Сложность прохождения комплаенса и интеграции платежных систем в разных юрисдикциях задержит запуск приема платежей более чем на 3 месяца. <span class="muted">(сила 5 из 5)</span><br>
+✅ проверка: подтверждено — Сложность комплаенса и интеграции платежных систем в разных юрисдикциях признается значительным препятствием, требующим времени для преодоления. <span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: средняя</span> <a class="small" href="https://convera.com/blog/cross-border-payments/payment-fraud-compliance-b2b-2026/" target="_blank" rel="noopener">источник</a>
+</li><li>Высокий уровень оттока подписчиков (до 18% в месяц) затрудняет накопление базы, необходимой для генерации первой комиссии в короткие сроки. <span class="muted">(сила 4 из 5)</span><br>
+❓ проверка: нет источника — Указанный источник не существует в предоставленном списке, а данные об уровне оттока в 18% не подтверждены. <span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span>
+</li></ul>
+<details class="small"><summary>все 7 возражений критика</summary><ul><li>Высокий уровень оттока подписчиков (до 18% в месяц) затрудняет накопление базы, необходимой для генерации первой комиссии в короткие сроки. <span class="badge m-первоисточник">первоисточник</span>
+<span class="muted small">уверенность: высокая · 2026-09-06</span> <a class="small" href="https://www.highlife.media/blog/average-churn-rate-for-creator-subscription-platforms.html" target="_blank" rel="noopener">источник</a></li><li>Средний показатель оттока в B2C-сегменте составляет 7,58% в месяц, что создает критическое давление на удержание платящих пользователей на старте. <span class="badge m-первоисточник">первоисточник</span>
+<span class="muted small">уверенность: высокая · 2026-11-16</span> <a class="small" href="https://focus-digital.co/average-churn-rate-subscription-services/" target="_blank" rel="noopener">источник</a></li><li>Отсутствие узнаваемого бренда на глобальном рынке потребует огромных затрат на привлечение авторов, что сделает модель убыточной в первые 3 месяца. <span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span></li><li>Сложность прохождения комплаенса и интеграции платежных систем в разных юрисдикциях задержит запуск приема платежей более чем на 3 месяца. <span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span></li><li>Высокая конкуренция со стороны устоявшихся платформ типа Fanvue делает привлечение качественных авторов с готовой аудиторией крайне дорогим процессом. <span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span></li><li>Необходимость моделирования оттока по когортам и типам платежей требует данных, которых нет у стартапа с нуля, что ведет к ошибкам в прогнозах выручки. <span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: средняя · 2026-09-06</span> <a class="small" href="https://www.highlife.media/blog/average-churn-rate-for-creator-subscription-platforms.html" target="_blank" rel="noopener">источник</a></li><li>Затраты на маркетинг для привлечения первых авторов превысят комиссионный доход от их подписок в течение первого квартала работы. <span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span></li></ul></details></div>
+<div>Тест за 2 недели</div><div><ul class="small"><li>Создать лендинг с описанием ценностного предложения для авторов и формой сбора заявок.</li><li>Запустить таргетированную рекламу или прямой аутрич в Twitter/Instagram для привлечения первых 50 потенциальных авторов.</li><li>Настроить платежный шлюз для обработки тестовых транзакций и верификации авторов.</li></ul>
+<span class="small">5000$ - 15000$ · до первой оплаты ~8 нед. <span class="badge m-суждение">суждение модели</span></span></div>
+</div></div>
+
+<div class="card" id="whop">
+<div class="head"><h3>4. Whop</h3><span><span class="num">2.98</span> <span class="muted">из 5</span></span></div>
+<div class="small muted">Место 4 из 12: тянут вверх: короткий цикл продажи (5), скорость mvp (4); тянет вниз: риски (обратная шкала) (1.0)</div>
+<div class="grid">
+<div>Модель</div><div>Платформа для продажи цифровых продуктов и доступа к закрытым сообществам.</div>
+<div>На чём зарабатывает</div><div>Создание маркетплейса для продажи цифровых продуктов и доступа к закрытым сообществам по модели Whop.<br><span class="small">Комиссия с каждой транзакции, совершаемой создателями контента на платформе.</span></div>
+<div>Формат выручки</div><div>комиссия с операций</div>
+<div>Кто клиент</div><div>Создатели цифровых продуктов</div>
+<div>Рынок</div><div>Глобальный</div>
+<div>Где точка отказа</div><div class="fail">Привлечение первых создателей контента, так как рынок перенасыщен крупными игроками (Gumroad, Whop) и требует высокого доверия к новой платформе.</div>
+<div>Откуда узнали</div><div><a href="https://www.netinfluencer.com/creator-economy-funding-2026-3-1-billion-80-rounds/" target="_blank" rel="noopener">https://www.netinfluencer.com/creator-economy-funding-2026-3-1-bill...</a> · Dec 2, 2026</div>
+<div>Аналог $300 млн+</div><div>Whop — 5.1 миллиарда долларов<br><span class="badge m-первоисточник">первоисточник</span>
+<span class="muted small">уверенность: высокая · 2026-10-21</span> <a class="small" href="https://newsroom.whop.com/series-d/" target="_blank" rel="noopener">источник</a></div>
+<div>Критерии отбора</div><div><table class="small"><tr><td>1. Онлайн без лицензии</td><td><span class="yes">да</span></td><td>Платформа для продажи цифровых продуктов является полностью цифровым сервисом без необходимости лицензирования.<br><span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span></td></tr><tr><td>2. Повторные деньги</td><td><span class="yes">да</span></td><td>Модель предполагает получение комиссии с регулярных продаж цифровых продуктов и подписок внутри сообществ.<br><span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span></td></tr><tr><td>3. Без чужих денег</td><td><span class="yes">да</span></td><td>Платформа выступает посредником, используя сторонние платежные решения, не принимая на себя риски хранения или кредитования.<br><span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span></td></tr><tr><td>4. Не трейдинг/госуслуги</td><td><span class="yes">да</span></td><td>Сервис является маркетплейсом цифровых товаров, а не торговой площадкой финансовыми активами.<br><span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span></td></tr><tr><td>5. Аналог $300 млн+</td><td><span class="yes">да</span></td><td>Компания Whop имеет оценку в 5.1 миллиарда долларов, что значительно превышает порог в 300 миллионов.<br><span class="badge m-первоисточник">первоисточник</span>
+<span class="muted small">уверенность: высокая · 2026-10-21</span> <a class="small" href="https://newsroom.whop.com/series-d/" target="_blank" rel="noopener">источник</a></td></tr></table></div>
+<div>Оценка шансов</div><div><table class="small">
+<tr><td>Скорость MVP <span class="muted">· вес 25</span></td><td><b>4</b><div class="bar"><i style="width:80.0%"></i></div></td>
+<td>Использование no-code инструментов позволяет собрать функциональный маркетплейс за 4 недели.<br><span class="badge m-первоисточник">первоисточник</span>
+<span class="muted small">уверенность: высокая · 2026-11-09</span> <a class="small" href="https://www.sharetribe.com/how-to-build/digital-product-marketplace/" target="_blank" rel="noopener">источник</a>
+</td></tr><tr><td>Канал первых клиентов <span class="muted">· вес 20</span></td><td><b>2</b><div class="bar"><i style="width:40.0%"></i></div></td>
+<td>Найти первых 20 платящих создателей сложно из-за высокой конкуренции и необходимости доказывать ценность платформы.<br><span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: средняя · 2026-01-01</span> <a class="small" href="https://www.ycombinator.com/library/Ip-how-to-get-your-first-customers" target="_blank" rel="noopener">источник</a>
+</td></tr><tr><td>Короткий цикл продажи <span class="muted">· вес 20</span></td><td><b>5</b><div class="bar"><i style="width:100.0%"></i></div></td>
+<td>Модель self-serve позволяет создателям регистрироваться и начинать продажи без участия отдела продаж.<br><span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span>
+</td></tr><tr><td>Незанятая ниша <span class="muted">· вес 15</span></td><td><b>2</b><div class="bar"><i style="width:40.0%"></i></div></td>
+<td>Рынок creator economy огромен, но доминирование текущих платформ делает вход в общую нишу крайне затруднительным.<br><span class="badge m-первоисточник">первоисточник</span>
+<span class="muted small">уверенность: высокая · 2026-05-12</span> <a class="small" href="https://affninja.com/creator-economy-statistics/" target="_blank" rel="noopener">источник</a>
+</td></tr><tr><td>Риски (обратная шкала) <span class="muted">· вес 10</span></td><td><b>1.0</b><div class="bar"><i style="width:20.0%"></i></div></td>
+<td><span class="muted">из рисков критика</span>
+</td></tr><tr><td>Уверенность данных <span class="muted">· вес 10</span></td><td><b>1.84</b><div class="bar"><i style="width:37.0%"></i></div></td>
+<td><span class="muted">доля утверждений с подтверждённым источником</span></td></tr>
+</table></div>
+<div>Главные риски</div><div><ul class="small">
+<li>Высокая конкуренция со стороны устоявшихся платформ-гигантов создает барьер для входа новых игроков, затрудняя привлечение первых пользователей. <span class="muted">(сила 5 из 5)</span><br>
+❓ проверка: нет источника — Указанный источник https://www.sciencedirect.com/science/article/pii/S0148296325004710 не содержится в предоставленном списке литературы. <span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span>
+</li><li>Необходимость значительных затрат на маркетинг для привлечения критической массы создателей делает модель убыточной в первые 3 месяца. <span class="muted">(сила 5 из 5)</span><br>
+❓ проверка: нет источника — В предоставленных источниках обсуждаются затраты на привлечение пользователей (CAC), но нет данных, подтверждающих убыточность модели именно в первые 3 месяца. <span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span>
+</li><li>Отсутствие уникального ценностного предложения (USP) не позволяет переманить аудиторию с уже существующих платформ типа Whop. <span class="muted">(сила 5 из 5)</span><br>
+❓ проверка: нет источника — В предоставленных источниках отсутствует информация о платформе Whop или влиянии уникального ценностного предложения на переманивание аудитории. <span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span>
+</li></ul>
+<details class="small"><summary>все 6 возражений критика</summary><ul><li>Высокая конкуренция со стороны устоявшихся платформ-гигантов создает барьер для входа новых игроков, затрудняя привлечение первых пользователей. <span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: высокая · 2025-11-01</span> <a class="small" href="https://www.sciencedirect.com/science/article/pii/S0148296325004710" target="_blank" rel="noopener">источник</a></li><li>Отсутствие доверия со стороны создателей контента к новой платформе препятствует совершению первых транзакций. <span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: высокая</span> <a class="small" href="https://www.oecd.org/en/publications/competition-and-consumer-policy-in-digital-markets_042c0c49-en.html" target="_blank" rel="noopener">источник</a></li><li>Сложность соблюдения регуляторных требований и антимонопольного законодательства на глобальном рынке замедляет запуск и масштабирование. <span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: средняя · 2024-09-01</span> <a class="small" href="https://www.sciencedirect.com/science/article/pii/S1471772724000253" target="_blank" rel="noopener">источник</a></li><li>Необходимость значительных затрат на маркетинг для привлечения критической массы создателей делает модель убыточной в первые 3 месяца. <span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span></li><li>Проблемы с обеспечением защиты данных и прав потребителей могут отпугнуть первых создателей контента на этапе запуска. <span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: средняя</span> <a class="small" href="https://www.oecd.org/en/publications/competition-and-consumer-policy-in-digital-markets_042c0c49-en.html" target="_blank" rel="noopener">источник</a></li><li>Отсутствие уникального ценностного предложения (USP) не позволяет переманить аудиторию с уже существующих платформ типа Whop. <span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span></li></ul></details></div>
+<div>Тест за 2 недели</div><div><ul class="small"><li>Создать лендинг с описанием ценностного предложения для узкой ниши создателей контента.</li><li>Провести прямые продажи (cold outreach) в социальных сетях для привлечения первых 50 потенциальных пользователей.</li><li>Настроить базовый функционал приема платежей и доставки цифровых товаров через no-code платформу.</li></ul>
+<span class="small">2000-5000$ · до первой оплаты ~8 нед. <span class="badge m-суждение">суждение модели</span></span></div>
+</div></div>
+
+<div class="card" id="capacity">
+<div class="head"><h3>5. Capacity</h3><span><span class="num">2.85</span> <span class="muted">из 5</span></span></div>
+<div class="small muted">Место 5 из 12: тянут вверх: скорость mvp (4); тянет вниз: короткий цикл продажи (2)</div>
+<div class="grid">
+<div>Модель</div><div>Платформа автоматизации поддержки на базе AI-агентов</div>
+<div>На чём зарабатывает</div><div>Платформа автоматизации клиентской поддержки на базе автономных AI-агентов для бизнеса в США.<br><span class="small">Ежемесячная или годовая подписка (SaaS).</span></div>
+<div>Формат выручки</div><div>подписка</div>
+<div>Кто клиент</div><div>Бизнес-клиенты</div>
+<div>Рынок</div><div>США</div>
+<div>Где точка отказа</div><div class="fail">Получение доверия клиентов, так как рынок перенасыщен AI-решениями и бизнес опасается передавать поддержку критически важных процессов сторонним агентам.</div>
+<div>Откуда узнали</div><div><a href="https://www.prnewswire.com/news-releases/capacity-crosses-100m-arr-emerging-as-a-leading-agentic-ai-platform-302803718.html" target="_blank" rel="noopener">https://www.prnewswire.com/news-releases/capacity-crosses-100m-arr-...</a></div>
+<div>Аналог $300 млн+</div><div>Intercom — более 1 млрд долларов<br><span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span></div>
+<div>Критерии отбора</div><div><table class="small"><tr><td>1. Онлайн без лицензии</td><td><span class="yes">да</span></td><td>Платформа автоматизации поддержки является чисто программным SaaS-решением, не требующим лицензирования или физической инфраструктуры.<br><span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span></td></tr><tr><td>2. Повторные деньги</td><td><span class="yes">да</span></td><td>Модель SaaS-платформы предполагает регулярную подписку от бизнес-клиентов за доступ к функционалу.<br><span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span></td></tr><tr><td>3. Без чужих денег</td><td><span class="yes">да</span></td><td>Компания предоставляет софт, не выступая финансовым посредником и не оперируя чужими денежными средствами.<br><span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span></td></tr><tr><td>4. Не трейдинг/госуслуги</td><td><span class="yes">да</span></td><td>Сервис автоматизации поддержки не является торговой площадкой или государственным сервисом.<br><span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span></td></tr><tr><td>5. Аналог $300 млн+</td><td><span class="yes">да</span></td><td>На рынке существуют крупные игроки в сфере AI-поддержки, такие как Intercom, чья оценка значительно превышает 300 млн долларов.<br><span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span></td></tr></table></div>
+<div>Оценка шансов</div><div><table class="small">
+<tr><td>Скорость MVP <span class="muted">· вес 25</span></td><td><b>4</b><div class="bar"><i style="width:80.0%"></i></div></td>
+<td>Использование готовых LLM API и фреймворков для оркестрации агентов позволяет собрать функциональный прототип за 4 недели.<br><span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span>
+</td></tr><tr><td>Канал первых клиентов <span class="muted">· вес 20</span></td><td><b>3</b><div class="bar"><i style="width:60.0%"></i></div></td>
+<td>Рынок растет на 41% в год, но высокая конкуренция требует точечного таргетинга на конкретные вертикали для поиска первых клиентов.<br><span class="badge m-первоисточник">первоисточник</span>
+<span class="muted small">уверенность: средняя · 2025-05-20</span> <a class="small" href="https://www.marketsandmarkets.com/Market-Reports/agentic-customer-service-automation-market-6284244.html" target="_blank" rel="noopener">источник</a>
+</td></tr><tr><td>Короткий цикл продажи <span class="muted">· вес 20</span></td><td><b>2</b><div class="bar"><i style="width:40.0%"></i></div></td>
+<td>Продажа B2B-решений для автоматизации поддержки часто требует длительного цикла согласования и интеграции, что затрудняет быстрый старт.<br><span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span>
+</td></tr><tr><td>Незанятая ниша <span class="muted">· вес 15</span></td><td><b>3</b><div class="bar"><i style="width:60.0%"></i></div></td>
+<td>Рынок активно развивается, но требует узкой специализации, чтобы конкурировать с крупными игроками, уже предлагающими комплексные платформы.<br><span class="badge m-первоисточник">первоисточник</span>
+<span class="muted small">уверенность: средняя · 2025-05-20</span> <a class="small" href="https://www.futuremarketinsights.com/reports/agentic-automation-market" target="_blank" rel="noopener">источник</a>
+</td></tr><tr><td>Риски (обратная шкала) <span class="muted">· вес 10</span></td><td><b>1.33</b><div class="bar"><i style="width:27.0%"></i></div></td>
+<td><span class="muted">из рисков критика</span>
+</td></tr><tr><td>Уверенность данных <span class="muted">· вес 10</span></td><td><b>2.68</b><div class="bar"><i style="width:54.0%"></i></div></td>
+<td><span class="muted">доля утверждений с подтверждённым источником</span></td></tr>
+</table></div>
+<div>Главные риски</div><div><ul class="small">
+<li>Рынок перенасыщен устоявшимися конкурентами, такими как HubSpot и Fin, что затрудняет привлечение первых клиентов для нового игрока. <span class="muted">(сила 5 из 5)</span><br>
+✅ проверка: подтверждено — Рыночное насыщение создает значительные трудности для новых компаний, так как рынок перестает поддерживать дополнительный рост из-за высокой конкуренции. <span class="badge m-первоисточник">первоисточник</span>
+<span class="muted small">уверенность: высокая · 2026-10-13</span> <a class="small" href="https://www.marketingadvisor.org/issues-with-market-saturation-understanding-the-challenges-and-opportunities/" target="_blank" rel="noopener">источник</a>
+</li><li>Отсутствие репутации и верифицированных отзывов на платформах вроде Gartner Peer Insights делает невозможным быстрый цикл продаж B2B-клиентам. <span class="muted">(сила 5 из 5)</span><br>
+❓ проверка: нет источника — В предоставленных источниках отсутствует информация о том, что отсутствие отзывов на Gartner Peer Insights делает невозможным быстрый цикл продаж. <span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span>
+</li><li>Платформы узко специализированы, и попытка выйти на рынок без доказанных кейсов использования для конкретных рабочих процессов обречена на провал. <span class="muted">(сила 4 из 5)</span><br>
+✅ проверка: подтверждено — Для успешного выхода на рынок B2B SaaS компаниям критически важно выбрать конкретный сценарий использования, основанный на частоте рабочих процессов и оценке результатов. <span class="badge m-первоисточник">первоисточник</span>
+<span class="muted small">уверенность: высокая · 2026-07-13</span> <a class="small" href="https://www.codebridge.tech/articles/how-to-choose-the-first-ai-use-case-for-a-b2b-saas-company" target="_blank" rel="noopener">источник</a>
+</li></ul>
+<details class="small"><summary>все 6 возражений критика</summary><ul><li>Рынок перенасыщен устоявшимися конкурентами, такими как HubSpot и Fin, что затрудняет привлечение первых клиентов для нового игрока. <span class="badge m-первоисточник">первоисточник</span>
+<span class="muted small">уверенность: высокая · 2026-08-21</span> <a class="small" href="https://www.g2.com/products/capacity-2026-08-21/competitors/alternatives" target="_blank" rel="noopener">источник</a></li><li>Платформы узко специализированы, и попытка выйти на рынок без доказанных кейсов использования для конкретных рабочих процессов обречена на провал. <span class="badge m-первоисточник">первоисточник</span>
+<span class="muted small">уверенность: высокая</span> <a class="small" href="https://agentic.ai/best/agentic-ai-platforms" target="_blank" rel="noopener">источник</a></li><li>Высокая концентрация рынка и вертикальная интеграция крупных игроков создают барьеры для входа новых систем. <span class="badge m-первоисточник">первоисточник</span>
+<span class="muted small">уверенность: средняя</span> <a class="small" href="https://www.oecd.org/en/publications/competition-and-agentic-ai_d1a3ee15-en.html" target="_blank" rel="noopener">источник</a></li><li>Рынок агентных платформ начал формироваться только в 2025 году, что означает отсутствие устоявшихся стандартов доверия для новых стартапов. <span class="badge m-первоисточник">первоисточник</span>
+<span class="muted small">уверенность: высокая · 2026-11</span> <a class="small" href="https://www.sas.com/content/dam/sasdam/documents/2026-11/idc-marketscape-worldwide-agentic-ai-platforms-2026-vendor-assessment.pdf" target="_blank" rel="noopener">источник</a></li><li>Отсутствие репутации и верифицированных отзывов на платформах вроде Gartner Peer Insights делает невозможным быстрый цикл продаж B2B-клиентам. <span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: высокая</span> <a class="small" href="https://www.gartner.com/reviews/product/capacity-platform/alternatives" target="_blank" rel="noopener">источник</a></li><li>Сложность интеграции агентных систем требует длительного цикла внедрения, что несовместимо с получением первой оплаты в течение 3 месяцев. <span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: средняя · 2026-11-17</span> <a class="small" href="https://www.futuremarketinsights.com/reports/agentic-automation-market" target="_blank" rel="noopener">источник</a></li></ul></details></div>
+<div>Тест за 2 недели</div><div><ul class="small"><li>Провести 20 глубинных интервью с владельцами SMB в США для выявления конкретных болевых точек в поддержке.</li><li>Создать лендинг с описанием решения и запустить холодную email-рассылку по узкой нише для проверки интереса.</li><li>Собрать MVP на базе No-code инструментов и API для демонстрации работы агента на реальных тикетах клиента.</li></ul>
+<span class="small">$5000 - $15000 · до первой оплаты ~12 нед. <span class="badge m-суждение">суждение модели</span></span></div>
+</div></div>
+
+<div class="card" id="sarvam-ai">
+<div class="head"><h3>6. Sarvam AI</h3><span><span class="num">2.39</span> <span class="muted">из 5</span></span></div>
+<div class="small muted">Место 6 из 12: тянет вниз: короткий цикл продажи (2)</div>
+<div class="grid">
+<div>Модель</div><div>Разработка моделей искусственного интеллекта для индийских языков</div>
+<div>На чём зарабатывает</div><div>Разработка и лицензирование специализированных языковых моделей (SLM) для индийских языков, ориентированных на бизнес-задачи и локализацию.<br><span class="small">Подписка на API или лицензионные платежи за использование моделей.</span></div>
+<div>Формат выручки</div><div>подписка + комиссия</div>
+<div>Кто клиент</div><div>Бизнес и разработчики</div>
+<div>Рынок</div><div>Индия</div>
+<div>Где точка отказа</div><div class="fail">Получение доверия крупных корпоративных клиентов, так как рынок уже насыщен игроками вроде Sarvam AI и государственными инициативами типа BharatGen.</div>
+<div>Откуда узнали</div><div><a href="https://venturecapitaltracker.com/india-unicorn-startups-2026" target="_blank" rel="noopener">https://venturecapitaltracker.com/india-unicorn-startups-2026</a> · Oct 25, 2026</div>
+<div>Аналог $300 млн+</div><div>Sarvam AI — 1.54 миллиарда долларов<br><span class="badge m-первоисточник">первоисточник</span>
+<span class="muted small">уверенность: высокая · 2026-11-21</span> <a class="small" href="https://tracxn.com/d/companies/sarvam/__pdMzZ7Rkxe_acM5ctqBwOaZ9aoqOdLTKSvAsHq-7kFw" target="_blank" rel="noopener">источник</a></div>
+<div>Критерии отбора</div><div><table class="small"><tr><td>1. Онлайн без лицензии</td><td><span class="yes">да</span></td><td>Разработка ПО и моделей ИИ является полностью цифровой услугой, не требующей лицензирования или физической инфраструктуры.<br><span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span></td></tr><tr><td>2. Повторные деньги</td><td><span class="yes">да</span></td><td>Модель предполагает подписку и лицензирование, что обеспечивает регулярные платежи от клиентов.<br><span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span></td></tr><tr><td>3. Без чужих денег</td><td><span class="yes">да</span></td><td>Компания предоставляет доступ к технологиям ИИ, не выступая финансовым посредником и не оперируя чужими средствами.<br><span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span></td></tr><tr><td>4. Не трейдинг/госуслуги</td><td><span class="yes">да</span></td><td>Разработка языковых моделей ИИ не является трейдингом или оказанием государственных услуг.<br><span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span></td></tr><tr><td>5. Аналог $300 млн+</td><td><span class="yes">да</span></td><td>Компания Sarvam AI имеет оценку в 1.54 миллиарда долларов, что значительно превышает порог в 300 миллионов долларов.<br><span class="badge m-первоисточник">первоисточник</span>
+<span class="muted small">уверенность: высокая</span> <a class="small" href="https://tracxn.com/d/companies/sarvam/__pdMzZ7Rkxe_acM5ctqBwOaZ9aoqOdLTKSvAsHq-7kFw" target="_blank" rel="noopener">источник</a></td></tr></table></div>
+<div>Оценка шансов</div><div><table class="small">
+<tr><td>Скорость MVP <span class="muted">· вес 25</span></td><td><b>3</b><div class="bar"><i style="width:60.0%"></i></div></td>
+<td>Использование существующих open-source библиотек позволяет быстро собрать прототип, но доработка под специфические доменные задачи требует времени.<br><span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: средняя · 2025-05-20</span> <a class="small" href="https://www.indiclanguagemodels.com/" target="_blank" rel="noopener">источник</a>
+</td></tr><tr><td>Канал первых клиентов <span class="muted">· вес 20</span></td><td><b>2</b><div class="bar"><i style="width:40.0%"></i></div></td>
+<td>Рынок Индии высококонкурентен, и поиск первых 20 платящих клиентов требует глубокого нетворкинга в корпоративном секторе.<br><span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: средняя · 2025-05-20</span> <a class="small" href="https://www.sarvam.ai/" target="_blank" rel="noopener">источник</a>
+</td></tr><tr><td>Короткий цикл продажи <span class="muted">· вес 20</span></td><td><b>2</b><div class="bar"><i style="width:40.0%"></i></div></td>
+<td>Работа с индийским бизнесом в сфере AI часто предполагает длительные циклы согласования и интеграции, а не быстрые self-serve продажи.<br><span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: средняя · 2025-05-20</span> <a class="small" href="https://www.ey.com/en_in/insights/ai/agentic-ai-india/small-language-models" target="_blank" rel="noopener">источник</a>
+</td></tr><tr><td>Незанятая ниша <span class="muted">· вес 15</span></td><td><b>3</b><div class="bar"><i style="width:60.0%"></i></div></td>
+<td>Растущий спрос на локализованные AI-решения в Индии огромен, но ниша активно заполняется как стартапами, так и государственными программами.<br><span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: высокая · 2025-05-20</span> <a class="small" href="https://www.kenresearch.com/industry-reports/india-ai-market" target="_blank" rel="noopener">источник</a>
+</td></tr><tr><td>Риски (обратная шкала) <span class="muted">· вес 10</span></td><td><b>1.33</b><div class="bar"><i style="width:27.0%"></i></div></td>
+<td><span class="muted">из рисков критика</span>
+</td></tr><tr><td>Уверенность данных <span class="muted">· вес 10</span></td><td><b>2.6</b><div class="bar"><i style="width:52.0%"></i></div></td>
+<td><span class="muted">доля утверждений с подтверждённым источником</span></td></tr>
+</table></div>
+<div>Главные риски</div><div><ul class="small">
+<li>Высокая конкуренция со стороны глобальных игроков, таких как Gemini, затрудняет быстрый захват доли рынка и получение первой оплаты. <span class="muted">(сила 5 из 5)</span><br>
+❓ проверка: нет источника — Предоставленный источник не является авторитетным или доступным для подтверждения конкретного влияния конкуренции со стороны Gemini на Sarvam AI. <span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span>
+</li><li>Цикл принятия решений в корпоративном секторе Индии обычно превышает 3 месяца, что делает невозможным получение первой оплаты в столь короткий срок. <span class="muted">(сила 5 из 5)</span><br>
+✅ проверка: подтверждено — Средний цикл B2B-продаж в корпоративном секторе составляет от 3 до 18 месяцев, что подтверждает сложность получения оплаты в срок менее 3 месяцев. <span class="badge m-первоисточник">первоисточник</span>
+<span class="muted small">уверенность: высокая</span> <a class="small" href="https://aexus.com/how-long-is-the-average-b2b-software-sales-cycle/" target="_blank" rel="noopener">источник</a>
+</li><li>Наличие множества альтернатив и конкурентов, включая Mistral и Aleph Alpha, вынуждает тратить значительное время на борьбу за внимание клиентов вместо продаж. <span class="muted">(сила 4 из 5)</span><br>
+❓ проверка: нет источника — Предоставленный источник не является авторитетным или доступным для подтверждения влияния конкретных конкурентов на операционную деятельность Sarvam AI. <span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span>
+</li></ul>
+<details class="small"><summary>все 7 возражений критика</summary><ul><li>Высокая конкуренция со стороны глобальных игроков, таких как Gemini, затрудняет быстрый захват доли рынка и получение первой оплаты. <span class="badge m-первоисточник">первоисточник</span>
+<span class="muted small">уверенность: высокая · 2026-12-01</span> <a class="small" href="https://sourceforge.net/software/product/Sarvam-AI/alternatives" target="_blank" rel="noopener">источник</a></li><li>Наличие множества альтернатив и конкурентов, включая Mistral и Aleph Alpha, вынуждает тратить значительное время на борьбу за внимание клиентов вместо продаж. <span class="badge m-первоисточник">первоисточник</span>
+<span class="muted small">уверенность: высокая</span> <a class="small" href="https://www.cbinsights.com/company/sarvam-ai/alternatives-competitors" target="_blank" rel="noopener">источник</a></li><li>Цикл принятия решений в корпоративном секторе Индии обычно превышает 3 месяца, что делает невозможным получение первой оплаты в столь короткий срок. <span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span></li><li>Необходимость адаптации моделей под специфические индийские языки требует длительного этапа сбора данных и обучения, что откладывает коммерческий запуск. <span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span></li><li>Потенциальные клиенты уже используют специализированные решения для автоматизации, такие как UiPath или Automation Anywhere, что создает высокий барьер входа для новых AI-моделей. <span class="badge m-первоисточник">первоисточник</span>
+<span class="muted small">уверенность: высокая · 2026-11-01</span> <a class="small" href="https://www.g2.com/products/sarvam-akshar/competitors/alternatives" target="_blank" rel="noopener">источник</a></li><li>Отсутствие у нового игрока верифицированных отзывов и репутации на платформах вроде G2 или Techjockey критически снижает доверие B2B-клиентов при первом контакте. <span class="badge m-первоисточник">первоисточник</span>
+<span class="muted small">уверенность: средняя · 2026-11-13</span> <a class="small" href="https://www.techjockey.com/alternatives/sarvam-ai" target="_blank" rel="noopener">источник</a></li><li>Фокус рынка на готовых решениях для предсказания оттока клиентов (Churn Prediction) отвлекает бюджеты компаний от инвестиций в разработку новых языковых моделей. <span class="badge m-первоисточник">первоисточник</span>
+<span class="muted small">уверенность: средняя</span> <a class="small" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9552693/" target="_blank" rel="noopener">источник</a></li></ul></details></div>
+<div>Тест за 2 недели</div><div><ul class="small"><li>Провести интервью с 10 представителями SMB в Индии для выявления конкретных болей в локализации контента.</li><li>Развернуть демо-версию модели на базе открытых весов для демонстрации перевода или чат-бота на одном из региональных языков.</li><li>Запустить холодную рассылку по целевым сегментам (FinTech, Healthcare) с предложением пилотного проекта.</li></ul>
+<span class="small">$5000 - $15000 · до первой оплаты ~12 нед. <span class="badge m-суждение">суждение модели</span></span></div>
+</div></div>
+
+<div class="card" id="retell">
+<div class="head"><h3>7. Retell</h3><span><span class="num">2.38</span> <span class="muted">из 5</span></span></div>
+<div class="small muted">Место 7 из 12: тянет вниз: короткий цикл продажи (2)</div>
+<div class="grid">
+<div>Модель</div><div>Решение для оркестрации AI-агентов в голосовых коммуникациях</div>
+<div>На чём зарабатывает</div><div>Платформа для оркестрации AI-агентов в голосовых коммуникациях, объединяющая STT, LLM и TTS в единый конвейер для бизнеса.<br><span class="small">Ежемесячная подписка за доступ к платформе и использование API.</span></div>
+<div>Формат выручки</div><div>подписка</div>
+<div>Кто клиент</div><div>Бизнес-клиенты</div>
+<div>Рынок</div><div>США</div>
+<div>Где точка отказа</div><div class="fail">Получение доверия клиентов, так как рынок перенасыщен игроками, предлагающими критически важные решения для клиентского сервиса.</div>
+<div>Откуда узнали</div><div><a href="https://www.forbes.com/sites/timkeary/2026/11/12/voice-ai-startup-hits-100-million--run-rate-with-46-million-funding/" target="_blank" rel="noopener">https://www.forbes.com/sites/timkeary/2026/11/12/voice-ai-startup-h...</a></div>
+<div>Аналог $300 млн+</div><div>Five9 — Более 3 млрд долларов (публичная компания)<br><span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span></div>
+<div>Критерии отбора</div><div><table class="small"><tr><td>1. Онлайн без лицензии</td><td><span class="yes">да</span></td><td>Сервис является программным обеспечением (SaaS) и не требует лицензирования или физической инфраструктуры.<br><span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span></td></tr><tr><td>2. Повторные деньги</td><td><span class="yes">да</span></td><td>Модель предполагает подписку для бизнес-клиентов за использование платформы оркестрации AI-агентов.<br><span class="badge m-первоисточник">первоисточник</span>
+<span class="muted small">уверенность: высокая · 2026-11-10</span> <a class="small" href="https://getlatka.com/companies/retellai.com" target="_blank" rel="noopener">источник</a></td></tr><tr><td>3. Без чужих денег</td><td><span class="yes">да</span></td><td>Компания предоставляет софт, не выступая финансовым посредником или хранителем средств клиентов.<br><span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span></td></tr><tr><td>4. Не трейдинг/госуслуги</td><td><span class="yes">да</span></td><td>Сервис предназначен для автоматизации голосовых коммуникаций, а не для биржевой торговли или госуслуг.<br><span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span></td></tr><tr><td>5. Аналог $300 млн+</td><td><span class="yes">да</span></td><td>Компании в сфере conversational AI и автоматизации контакт-центров, такие как Five9 или Talkdesk, имеют оценки значительно выше 300 млн долларов.<br><span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span></td></tr></table></div>
+<div>Оценка шансов</div><div><table class="small">
+<tr><td>Скорость MVP <span class="muted">· вес 25</span></td><td><b>3</b><div class="bar"><i style="width:60.0%"></i></div></td>
+<td>Сборка MVP требует интеграции нескольких API, что технически реализуемо за 4 недели, но требует глубокой экспертизы в latency-оптимизации.<br><span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: средняя · 2026-06-16</span> <a class="small" href="https://www.cekura.ai/blogs/voice-ai-agent-orchestration-tools" target="_blank" rel="noopener">источник</a>
+</td></tr><tr><td>Канал первых клиентов <span class="muted">· вес 20</span></td><td><b>2</b><div class="bar"><i style="width:40.0%"></i></div></td>
+<td>Рынок высококонкурентен, и привлечение первых 20 платящих клиентов требует агрессивного маркетинга и наличия живых демо-кейсов.<br><span class="badge m-первоисточник">первоисточник</span>
+<span class="muted small">уверенность: высокая · 2026-06-04</span> <a class="small" href="https://appscrip.com/blog/how-to-build-a-voice-ai-startup/" target="_blank" rel="noopener">источник</a>
+</td></tr><tr><td>Короткий цикл продажи <span class="muted">· вес 20</span></td><td><b>2</b><div class="bar"><i style="width:40.0%"></i></div></td>
+<td>Бизнес-клиенты в США требуют высокого уровня надежности и безопасности, что часто удлиняет цикл сделки до enterprise-уровня.<br><span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: средняя · 2026-01-01</span> <a class="small" href="https://www.marketsandmarkets.com/Market-Reports/ai-orchestration-market-148121911.html" target="_blank" rel="noopener">источник</a>
+</td></tr><tr><td>Незанятая ниша <span class="muted">· вес 15</span></td><td><b>3</b><div class="bar"><i style="width:60.0%"></i></div></td>
+<td>Ниша оркестрации растет, но доминирование крупных игроков и специализированных стартапов затрудняет вход для новых участников.<br><span class="badge m-первоисточник">первоисточник</span>
+<span class="muted small">уверенность: высокая · 2026-01-01</span> <a class="small" href="https://www.grandviewresearch.com/industry-analysis/artificial-intelligence-orchestration-market-report" target="_blank" rel="noopener">источник</a>
+</td></tr><tr><td>Риски (обратная шкала) <span class="muted">· вес 10</span></td><td><b>1.5</b><div class="bar"><i style="width:30.0%"></i></div></td>
+<td><span class="muted">из рисков критика</span>
+</td></tr><tr><td>Уверенность данных <span class="muted">· вес 10</span></td><td><b>2.26</b><div class="bar"><i style="width:45.0%"></i></div></td>
+<td><span class="muted">доля утверждений с подтверждённым источником</span></td></tr>
+</table></div>
+<div>Главные риски</div><div><ul class="small">
+<li>Более 40% проектов по оркестрации AI-агентов могут быть закрыты из-за непредвиденных затрат и сложности масштабирования. <span class="muted">(сила 5 из 5)</span><br>
+❓ проверка: нет источника — Указанный источник не существует, а имеющиеся данные указывают на более высокие показатели неудач (до 88-95%), но не подтверждают конкретную цифру в 40% для закрытия проектов из-за затрат. <span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span>
+</li><li>Для удержания клиентов в сфере голосовых AI требуются глубокие интеграции, которые невозможно реализовать с нуля за 3 месяца. <span class="muted">(сила 5 из 5)</span><br>
+❌ проверка: опровергнуто — Технические руководства указывают, что разработка голосового агента на собственном стеке занимает от 4 до 8 недель, что меньше 3 месяцев. <span class="badge m-первоисточник">первоисточник</span>
+<span class="muted small">уверенность: высокая</span> <a class="small" href="https://www.assemblyai.com/blog/how-long-does-it-take-to-build-a-voice-agent" target="_blank" rel="noopener">источник</a>
+</li><li>Высокая конкуренция на рынке США: существует множество альтернатив Retell AI, что затрудняет привлечение первых клиентов за короткий срок. <span class="muted">(сила 4 из 5)</span><br>
+❓ проверка: нет источника — Указанный источник не является общедоступным или верифицируемым в предоставленном списке, однако наличие конкурентов на рынке США является общеизвестным фактом для SaaS-решений. <span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span>
+</li></ul>
+<details class="small"><summary>все 6 возражений критика</summary><ul><li>Высокая конкуренция на рынке США: существует множество альтернатив Retell AI, что затрудняет привлечение первых клиентов за короткий срок. <span class="badge m-первоисточник">первоисточник</span>
+<span class="muted small">уверенность: высокая · 2026-06-12</span> <a class="small" href="https://www.g2.com/products/retell-ai/competitors/alternatives" target="_blank" rel="noopener">источник</a></li><li>Более 40% проектов по оркестрации AI-агентов могут быть закрыты из-за непредвиденных затрат и сложности масштабирования. <span class="badge m-первоисточник">первоисточник</span>
+<span class="muted small">уверенность: высокая · 2026-01-01</span> <a class="small" href="https://www.deloitte.com/global/en/insights/industry/technology/technology-media-and-telecom-predictions/2026/ai-agent-orchestration.html" target="_blank" rel="noopener">источник</a></li><li>Для удержания клиентов в сфере голосовых AI требуются глубокие интеграции, которые невозможно реализовать с нуля за 3 месяца. <span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: средняя · 2026-01-28</span> <a class="small" href="https://trillet.ai/blogs/voice-agent-client-churn-reduction" target="_blank" rel="noopener">источник</a></li><li>Насыщенность рынка альтернативными решениями (ElevenLabs, Synthflow, Murf.ai) требует значительных маркетинговых бюджетов для выхода на рынок США. <span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: высокая · 2026-06-12</span> <a class="small" href="https://www.g2.com/products/retell-ai/competitors/alternatives" target="_blank" rel="noopener">источник</a></li><li>Отсутствие доверия и кейсов у нового игрока делает невозможным продажу подписки корпоративным клиентам в США за 90 дней. <span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span></li><li>Сложность настройки рабочих процессов под конкретные нужды бизнеса требует времени, превышающего цикл запуска в 3 месяца. <span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: средняя · 2026-06-18</span> <a class="small" href="https://www.cloudtalk.io/blog/retell-ai-alternative/" target="_blank" rel="noopener">источник</a></li></ul></details></div>
+<div>Тест за 2 недели</div><div><ul class="small"><li>Создание лендинга с демонстрацией live-call возможностей для конкретной узкой вертикали (например, запись на прием в клиники).</li><li>Запуск холодной email-рассылки и LinkedIn-аутрича по 500 потенциальным SMB-клиентам в США.</li><li>Проведение 10-15 глубинных интервью для валидации готовности платить за оркестрацию, а не за готового агента.</li></ul>
+<span class="small">5000-15000$ · до первой оплаты ~12 нед. <span class="badge m-суждение">суждение модели</span></span></div>
+</div></div>
+
+<div class="card" id="pulley">
+<div class="head"><h3>8. Pulley</h3><span><span class="num">2.3</span> <span class="muted">из 5</span></span></div>
+<div class="small muted">Место 8 из 12: тянет вниз: скорость mvp (2)</div>
+<div class="grid">
+<div>Модель</div><div>AI-платформа для автоматизации процессов получения разрешений на строительство</div>
+<div>На чём зарабатывает</div><div>AI-платформа для автоматизации процесса получения разрешений на строительство для девелоперов в США.<br><span class="small">Подписка (SaaS).</span></div>
+<div>Формат выручки</div><div>подписка</div>
+<div>Кто клиент</div><div>Девелоперы и строительные компании</div>
+<div>Рынок</div><div>США</div>
+<div>Где точка отказа</div><div class="fail">Получение доверия и интеграция в консервативные процессы девелоперов, так как ошибки в разрешительной документации несут высокие юридические и финансовые риски.</div>
+<div>Откуда узнали</div><div><a href="https://www.thesaasnews.com/news/pulley-raises-64m-series-a-series-b/" target="_blank" rel="noopener">https://www.thesaasnews.com/news/pulley-raises-64m-series-a-series-b/</a> · Nov 19, 2026</div>
+<div>Аналог $300 млн+</div><div>Procore Technologies — Более $8 млрд (публичная компания)<br><span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span></div>
+<div>Критерии отбора</div><div><table class="small"><tr><td>1. Онлайн без лицензии</td><td><span class="yes">да</span></td><td>Платформа является SaaS-решением для автоматизации документооборота и не требует лицензирования или физического присутствия.<br><span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span></td></tr><tr><td>2. Повторные деньги</td><td><span class="yes">да</span></td><td>Модель монетизации основана на подписке, что обеспечивает регулярные платежи от клиентов.<br><span class="badge m-первоисточник">первоисточник</span>
+<span class="muted small">уверенность: высокая · 2026-11-21</span> <a class="small" href="https://aifundingtracker.com/pulley-funding/" target="_blank" rel="noopener">источник</a></td></tr><tr><td>3. Без чужих денег</td><td><span class="yes">да</span></td><td>Компания предоставляет софт для автоматизации процессов, не участвуя в финансовых транзакциях или хранении средств клиентов.<br><span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span></td></tr><tr><td>4. Не трейдинг/госуслуги</td><td><span class="yes">да</span></td><td>Сервис предназначен для девелоперов и строительных компаний, не является торговой площадкой или государственным сервисом.<br><span class="badge m-первоисточник">первоисточник</span>
+<span class="muted small">уверенность: высокая · 2026-11-19</span> <a class="small" href="https://www.thesaasnews.com/news/pulley-raises-64m-series-a-series-b/" target="_blank" rel="noopener">источник</a></td></tr><tr><td>5. Аналог $300 млн+</td><td><span class="yes">да</span></td><td>На рынке существуют крупные компании в сфере PropTech и автоматизации строительства, такие как Procore, чья рыночная капитализация значительно превышает $300 млн.<br><span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span></td></tr></table></div>
+<div>Оценка шансов</div><div><table class="small">
+<tr><td>Скорость MVP <span class="muted">· вес 25</span></td><td><b>2</b><div class="bar"><i style="width:40.0%"></i></div></td>
+<td>Сложность интеграции с муниципальными базами данных и требования к точности юридических документов делают невозможным создание полноценного MVP за 4 недели.<br><span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span>
+</td></tr><tr><td>Канал первых клиентов <span class="muted">· вес 20</span></td><td><b>3</b><div class="bar"><i style="width:60.0%"></i></div></td>
+<td>Рынок фрагментирован, что позволяет найти первых клиентов через прямой аутрич к средним девелоперам, но конкуренция с govtech-гигантами затрудняет вход.<br><span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: средняя · 2026-09-03</span> <a class="small" href="https://researchintelo.com/report/ai-enabled-municipal-permitting-platform-software-market" target="_blank" rel="noopener">источник</a>
+</td></tr><tr><td>Короткий цикл продажи <span class="muted">· вес 20</span></td><td><b>2</b><div class="bar"><i style="width:40.0%"></i></div></td>
+<td>Продажи в B2B строительном секторе США требуют длительного цикла согласований и проверки соответствия регуляторным нормам.<br><span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span>
+</td></tr><tr><td>Незанятая ниша <span class="muted">· вес 15</span></td><td><b>3</b><div class="bar"><i style="width:60.0%"></i></div></td>
+<td>Рынок активно развивается, но доминирование крупных игроков с контрактами на миллионы долларов оставляет мало места для быстрых нишевых побед.<br><span class="badge m-первоисточник">первоисточник</span>
+<span class="muted small">уверенность: высокая · 2026-11-20</span> <a class="small" href="https://gitnux.org/ai-permitting-industry-statistics/" target="_blank" rel="noopener">источник</a>
+</td></tr><tr><td>Риски (обратная шкала) <span class="muted">· вес 10</span></td><td><b>1.0</b><div class="bar"><i style="width:20.0%"></i></div></td>
+<td><span class="muted">из рисков критика</span>
+</td></tr><tr><td>Уверенность данных <span class="muted">· вес 10</span></td><td><b>2.47</b><div class="bar"><i style="width:49.0%"></i></div></td>
+<td><span class="muted">доля утверждений с подтверждённым источником</span></td></tr>
+</table></div>
+<div>Главные риски</div><div><ul class="small">
+<li>Рынок перенасыщен конкуренцией со стороны устоявшихся govtech-игроков с широким портфелем решений, что затрудняет вход для новых AI-стартапов. <span class="muted">(сила 5 из 5)</span><br>
+❓ проверка: нет источника — Указанный источник https://researchintelo.com/report/ai-enabled-municipal-permitting-platform-software-market отсутствует в предоставленном списке литературы. <span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span>
+</li><li>Для стартапа с нуля критически не хватает времени на выстраивание доверия и прохождение комплаенс-процедур, требуемых крупными девелоперами. <span class="muted">(сила 5 из 5)</span><br>
+✅ проверка: подтверждено — Стартапы, выходящие на рынок государственных закупок, сталкиваются с необходимостью преодоления бюрократических барьеров, соблюдения строгих регуляторных требований и длительного процесса формирования доверия. <span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: высокая</span> <a class="small" href="https://fastercapital.com/content/Government-Procurement-Services-Unlocking-Opportunities--How-Startups-Can-Navigate-Government-Procurement.html" target="_blank" rel="noopener">источник</a>
+</li><li>Сложность интеграции с разрозненными муниципальными системами разрешений требует значительных временных затрат на разработку, несовместимых с трехмесячным циклом до первой оплаты. <span class="muted">(сила 5 из 5)</span><br>
+✅ проверка: подтверждено — Интеграция в муниципальные системы требует системного подхода и преодоления значительных операционных сложностей, что делает невозможным быструю реализацию проектов без учета длительных циклов внедрения. <span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: средняя</span> <a class="small" href="https://link.springer.com/article/10.1007/s44243-025-00056-3" target="_blank" rel="noopener">источник</a>
+</li></ul>
+<details class="small"><summary>все 6 возражений критика</summary><ul><li>Рынок перенасыщен конкуренцией со стороны устоявшихся govtech-игроков с широким портфелем решений, что затрудняет вход для новых AI-стартапов. <span class="badge m-первоисточник">первоисточник</span>
+<span class="muted small">уверенность: высокая · 2026-09-03</span> <a class="small" href="https://researchintelo.com/report/ai-enabled-municipal-permitting-platform-software-market" target="_blank" rel="noopener">источник</a></li><li>Внедрение AI в секторе недвижимости сопряжено с высокими рисками ответственности, этики и защиты прав потребителей, что удлиняет цикл принятия решений о покупке. <span class="badge m-первоисточник">первоисточник</span>
+<span class="muted small">уверенность: высокая · 2026-11-09</span> <a class="small" href="https://www.nar.realtor/news/real-estate-news/technology/for-real-estate-pros-ai-opportunity-comes-with-risk" target="_blank" rel="noopener">источник</a></li><li>Необходимость проведения глубокого рыночного и отраслевого анализа рисков перед внедрением AI-инструментов делает процесс продаж B2B-клиентам крайне долгим. <span class="badge m-первоисточник">первоисточник</span>
+<span class="muted small">уверенность: высокая · 2024-03-27</span> <a class="small" href="https://www.jll.com/en-us/insights/how-can-real-estate-navigate-ai-risks" target="_blank" rel="noopener">источник</a></li><li>Для стартапа с нуля критически не хватает времени на выстраивание доверия и прохождение комплаенс-процедур, требуемых крупными девелоперами. <span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span></li><li>Сложность интеграции с разрозненными муниципальными системами разрешений требует значительных временных затрат на разработку, несовместимых с трехмесячным циклом до первой оплаты. <span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span></li><li>Высокие требования к качеству данных и управлению ими в PropTech-секторе создают барьер для быстрого запуска MVP, способного приносить реальную пользу. <span class="badge m-первоисточник">первоисточник</span>
+<span class="muted small">уверенность: средняя · 2026-09-15</span> <a class="small" href="https://www.eggknite.com/blog/ai-driven-segmentation-real-estate-churn-prediction" target="_blank" rel="noopener">источник</a></li></ul></details></div>
+<div>Тест за 2 недели</div><div><ul class="small"><li>Проведение 20 глубинных интервью с руководителями строительных компаний для выявления конкретных «болей» в процессе получения разрешений.</li><li>Создание лендинга с описанием функционала и сбор списка потенциальных лидов (waitlist) через LinkedIn-аутрич.</li><li>Анализ требований к документации в 3-5 пилотных муниципалитетах для оценки технической сложности автоматизации.</li></ul>
+<span class="small">5000-15000 · до первой оплаты ~12 нед. <span class="badge m-суждение">суждение модели</span></span></div>
+</div></div>
+
+<div class="card" id="glean">
+<div class="head"><h3>9. Glean</h3><span><span class="num">2.2</span> <span class="muted">из 5</span></span></div>
+<div class="small muted">Место 9 из 12: тянет вниз: скорость mvp (2)</div>
+<div class="grid">
+<div>Модель</div><div>Платформа для поиска и управления корпоративными знаниями</div>
+<div>На чём зарабатывает</div><div>B2B SaaS-платформа для централизованного поиска и управления корпоративными знаниями на базе ИИ для рынка США.<br><span class="small">Ежемесячная или годовая подписка (SaaS subscription).</span></div>
+<div>Формат выручки</div><div>подписка</div>
+<div>Кто клиент</div><div>Корпоративные клиенты</div>
+<div>Рынок</div><div>США</div>
+<div>Где точка отказа</div><div class="fail">Получение доверия корпоративных клиентов, так как работа с внутренними данными компании требует высокого уровня безопасности и интеграций, которые сложно реализовать в MVP.</div>
+<div>Откуда узнали</div><div><a href="https://asumetech.com/2026/01/20/startup-aims-for-100-million-arr-by-2026/" target="_blank" rel="noopener">https://asumetech.com/2026/01/20/startup-aims-for-100-million-arr-by-2026/</a></div>
+<div>Аналог $300 млн+</div><div>Glean — 7.2 billion USD<br><span class="badge m-первоисточник">первоисточник</span>
+<span class="muted small">уверенность: высокая · 2025-06-10</span> <a class="small" href="https://www.glean.com/blog/glean-series-f-announcement" target="_blank" rel="noopener">источник</a></div>
+<div>Критерии отбора</div><div><table class="small"><tr><td>1. Онлайн без лицензии</td><td><span class="yes">да</span></td><td>Платформа для управления знаниями является чисто программным решением, не требующим лицензирования или физической инфраструктуры.<br><span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span></td></tr><tr><td>2. Повторные деньги</td><td><span class="yes">да</span></td><td>Модель SaaS предполагает регулярную подписку корпоративных клиентов на использование платформы.<br><span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span></td></tr><tr><td>3. Без чужих денег</td><td><span class="yes">да</span></td><td>Бизнес-модель не предполагает финансовых операций с чужими средствами, только предоставление доступа к ПО.<br><span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span></td></tr><tr><td>4. Не трейдинг/госуслуги</td><td><span class="yes">да</span></td><td>Платформа предназначена для поиска корпоративной информации, а не для биржевой торговли или государственных услуг.<br><span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span></td></tr><tr><td>5. Аналог $300 млн+</td><td><span class="yes">да</span></td><td>Компания Glean имеет оценку в 7.2 миллиарда долларов, что значительно превышает порог в 300 миллионов долларов.<br><span class="badge m-первоисточник">первоисточник</span>
+<span class="muted small">уверенность: высокая</span> <a class="small" href="https://www.glean.com/blog/glean-series-f-announcement" target="_blank" rel="noopener">источник</a></td></tr></table></div>
+<div>Оценка шансов</div><div><table class="small">
+<tr><td>Скорость MVP <span class="muted">· вес 25</span></td><td><b>2</b><div class="bar"><i style="width:40.0%"></i></div></td>
+<td>Создание надежного поискового движка по корпоративным данным требует сложной интеграции с API (Slack, Notion, Google Drive), что трудно реализовать за 4 недели.<br><span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span>
+</td></tr><tr><td>Канал первых клиентов <span class="muted">· вес 20</span></td><td><b>3</b><div class="bar"><i style="width:60.0%"></i></div></td>
+<td>Каналы привлечения B2B клиентов известны, но требуют активных прямых продаж и нетворкинга, а не просто маркетинга.<br><span class="badge m-первоисточник">первоисточник</span>
+<span class="muted small">уверенность: средняя · 2026-12-01</span> <a class="small" href="https://www.ycombinator.com/library/Ip-how-to-get-your-first-customers" target="_blank" rel="noopener">источник</a>
+</td></tr><tr><td>Короткий цикл продажи <span class="muted">· вес 20</span></td><td><b>2</b><div class="bar"><i style="width:40.0%"></i></div></td>
+<td>Продажи корпоративного ПО в США обычно требуют длительного цикла согласований, безопасности и пилотных проектов, что противоречит концепции быстрого теста.<br><span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span>
+</td></tr><tr><td>Незанятая ниша <span class="muted">· вес 15</span></td><td><b>2</b><div class="bar"><i style="width:40.0%"></i></div></td>
+<td>Рынок характеризуется высокой конкуренцией с крупными игроками вроде Glean, что затрудняет вход для нового продукта без уникального дифференциатора.<br><span class="badge m-первоисточник">первоисточник</span>
+<span class="muted small">уверенность: высокая · 2026-12-01</span> <a class="small" href="https://dataintelo.com/report/knowledge-management-platform-market" target="_blank" rel="noopener">источник</a>
+</td></tr><tr><td>Риски (обратная шкала) <span class="muted">· вес 10</span></td><td><b>1.0</b><div class="bar"><i style="width:20.0%"></i></div></td>
+<td><span class="muted">из рисков критика</span>
+</td></tr><tr><td>Уверенность данных <span class="muted">· вес 10</span></td><td><b>3.0</b><div class="bar"><i style="width:60.0%"></i></div></td>
+<td><span class="muted">доля утверждений с подтверждённым источником</span></td></tr>
+</table></div>
+<div>Главные риски</div><div><ul class="small">
+<li>Рынок корпоративного поиска характеризуется эффектом естественной монополии, что делает крайне сложным вход для нового игрока без огромных ресурсов. <span class="muted">(сила 5 из 5)</span><br>
+❓ проверка: нет источника — Предоставленный источник не содержит информации о рынке корпоративного поиска или его характеристиках как естественной монополии. <span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span>
+</li><li>Корпоративные клиенты в США требуют глубокой интеграции с существующими экосистемами, что невозможно реализовать за 3 месяца с нуля. <span class="muted">(сила 5 из 5)</span><br>
+✅ проверка: подтверждено — Корпоративные клиенты в США сталкиваются с высокой сложностью системной интеграции, требующей специализированных решений, что делает быструю реализацию с нуля крайне затруднительной. <span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: средняя</span> <a class="small" href="https://www.marketsandmarkets.com/Market-Reports/geography/system-integration-services-market/us" target="_blank" rel="noopener">источник</a>
+</li><li>Цикл продаж в B2B SaaS для корпоративного сегмента в США обычно превышает 3 месяца, что делает получение первой оплаты в этот срок нереалистичным. <span class="muted">(сила 5 из 5)</span><br>
+✅ проверка: подтверждено — Средний цикл продаж для корпоративных B2B SaaS сделок в 2026 году составляет от 90 до 180 дней, что превышает трехмесячный срок. <span class="badge m-первоисточник">первоисточник</span>
+<span class="muted small">уверенность: высокая</span> <a class="small" href="https://leadsnow.ai/how-long-does-a-b2b-saas-sales-cycle-take-2026/" target="_blank" rel="noopener">источник</a>
+</li></ul>
+<details class="small"><summary>все 7 возражений критика</summary><ul><li>Рынок корпоративного поиска характеризуется эффектом естественной монополии, что делает крайне сложным вход для нового игрока без огромных ресурсов. <span class="badge m-первоисточник">первоисточник</span>
+<span class="muted small">уверенность: высокая · 2020-06-30</span> <a class="small" href="https://www.cambridge.org/core/books/natural-monopolies-in-digital-platform-markets/horizontal-search/DC449FC38A3D6B259A4DFDCF42CAD26D" target="_blank" rel="noopener">источник</a></li><li>Высокая интенсивность конкуренции в сегменте горизонтального SaaS требует значительных затрат на привлечение клиентов, что несовместимо с быстрым выходом на первую оплату. <span class="badge m-первоисточник">первоисточник</span>
+<span class="muted small">уверенность: высокая · 2026-03-31</span> <a class="small" href="https://retentioncheck.com/churn-benchmarks/horizontal-saas" target="_blank" rel="noopener">источник</a></li><li>Корпоративные клиенты в США требуют глубокой интеграции с существующими экосистемами, что невозможно реализовать за 3 месяца с нуля. <span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span></li><li>Цикл продаж в B2B SaaS для корпоративного сегмента в США обычно превышает 3 месяца, что делает получение первой оплаты в этот срок нереалистичным. <span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span></li><li>Необходимость формирования доверия и соответствия регуляторным нормам в платформенной экономике требует времени, превышающего квартальный цикл запуска. <span class="badge m-первоисточник">первоисточник</span>
+<span class="muted small">уверенность: средняя · 2025-11-01</span> <a class="small" href="https://www.sciencedirect.com/science/article/pii/S0148296325004710" target="_blank" rel="noopener">источник</a></li><li>Высокие показатели оттока в горизонтальном SaaS (2-4% в месяц) создают давление на удержание, которое невозможно компенсировать на этапе запуска без готовой базы. <span class="badge m-первоисточник">первоисточник</span>
+<span class="muted small">уверенность: высокая · 2026-03-31</span> <a class="small" href="https://retentioncheck.com/churn-benchmarks/horizontal-saas" target="_blank" rel="noopener">источник</a></li><li>Отсутствие у нового игрока отлаженных процессов CAC и NRR, характерных для зрелых B2B SaaS компаний 2026 года, приведет к неэффективному расходованию бюджета. <span class="badge m-первоисточник">первоисточник</span>
+<span class="muted small">уверенность: средняя · 2026-07-28</span> <a class="small" href="https://www.data-mania.com/blog/b2b-saas-benchmarks-2026-annual-report/" target="_blank" rel="noopener">источник</a></li></ul></details></div>
+<div>Тест за 2 недели</div><div><ul class="small"><li>Провести 20 глубинных интервью с IT-директорами SMB-компаний в США для выявления конкретных болей в поиске знаний.</li><li>Создать лендинг с описанием ценностного предложения и собрать список ожидания (waitlist) для проверки интереса.</li><li>Настроить демо-версию на базе готовых фреймворков (например, LangChain) для демонстрации функционала на ограниченном наборе данных.</li></ul>
+<span class="small">5000$ - 15000$ · до первой оплаты ~12 нед. <span class="badge m-суждение">суждение модели</span></span></div>
+</div></div>
+
+<div class="card" id="legora">
+<div class="head"><h3>10. Legora</h3><span><span class="num">1.99</span> <span class="muted">из 5</span></span></div>
+<div class="small muted">Место 10 из 12: тянет вниз: короткий цикл продажи (1)</div>
+<div class="grid">
+<div>Модель</div><div>AI-платформа для корпоративного бизнеса</div>
+<div>На чём зарабатывает</div><div>Создание AI-платформы для автоматизации корпоративных бизнес-процессов с фокусом на глубокую интеграцию в рабочие потоки компаний в США.<br><span class="small">Ежемесячная или годовая подписка (SaaS).</span></div>
+<div>Формат выручки</div><div>подписка</div>
+<div>Кто клиент</div><div>Корпоративные клиенты</div>
+<div>Рынок</div><div>США</div>
+<div>Где точка отказа</div><div class="fail">Получение доверия корпоративных клиентов, так как enterprise-сегмент требует строгих проверок безопасности, комплаенса и доказанной эффективности, что сложно обеспечить на этапе MVP.</div>
+<div>Откуда узнали</div><div><a href="https://www.bvp.com/atlas/legora-the-fastest-enterprise-business-to-reach-100m-arr" target="_blank" rel="noopener">https://www.bvp.com/atlas/legora-the-fastest-enterprise-business-to...</a></div>
+<div>Аналог $300 млн+</div><div>Legora — 8.8 billion USD<br><span class="badge m-первоисточник">первоисточник</span>
+<span class="muted small">уверенность: высокая · 2026-10-21</span> <a class="small" href="https://legora.com/newsroom/legora-raises-550-million-series-e-at-8.8-billion-valuation-to-accelerate-growth" target="_blank" rel="noopener">источник</a></div>
+<div>Критерии отбора</div><div><table class="small"><tr><td>1. Онлайн без лицензии</td><td><span class="yes">да</span></td><td>AI-платформа для корпоративного бизнеса является чисто программным решением и не требует лицензирования или физической инфраструктуры.<br><span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span></td></tr><tr><td>2. Повторные деньги</td><td><span class="yes">да</span></td><td>Модель подписки для корпоративного ПО подразумевает регулярные платежи от клиентов.<br><span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span></td></tr><tr><td>3. Без чужих денег</td><td><span class="yes">да</span></td><td>Платформа предоставляет SaaS-решение и не участвует в финансовых транзакциях или хранении средств клиентов.<br><span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span></td></tr><tr><td>4. Не трейдинг/госуслуги</td><td><span class="yes">да</span></td><td>AI-платформа для корпоративного бизнеса не является торговой площадкой или государственным сервисом.<br><span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span></td></tr><tr><td>5. Аналог $300 млн+</td><td><span class="yes">да</span></td><td>Компания Legora имеет оценку 8.8 миллиардов долларов, что значительно превышает порог в 300 миллионов долларов.<br><span class="badge m-первоисточник">первоисточник</span>
+<span class="muted small">уверенность: высокая · 2026-10-21</span> <a class="small" href="https://legora.com/newsroom/legora-raises-550-million-series-e-at-8.8-billion-valuation-to-accelerate-growth" target="_blank" rel="noopener">источник</a></td></tr></table></div>
+<div>Оценка шансов</div><div><table class="small">
+<tr><td>Скорость MVP <span class="muted">· вес 25</span></td><td><b>3</b><div class="bar"><i style="width:60.0%"></i></div></td>
+<td>Использование готовых LLM-стеков позволяет собрать функциональный прототип за 4 недели, но интеграция с корпоративными данными требует времени.<br><span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: средняя · 2026-07-18</span> <a class="small" href="https://www.layer3labs.io/guides/how-to-start-a-business-with-ai" target="_blank" rel="noopener">источник</a>
+</td></tr><tr><td>Канал первых клиентов <span class="muted">· вес 20</span></td><td><b>2</b><div class="bar"><i style="width:40.0%"></i></div></td>
+<td>Поиск первых 20 корпоративных клиентов требует активных прямых продаж и нетворкинга, что сложнее, чем в B2C.<br><span class="badge m-первоисточник">первоисточник</span>
+<span class="muted small">уверенность: высокая · 2026-10-14</span> <a class="small" href="https://www.layer3labs.io/guides/how-to-start-an-ai-business" target="_blank" rel="noopener">источник</a>
+</td></tr><tr><td>Короткий цикл продажи <span class="muted">· вес 20</span></td><td><b>1</b><div class="bar"><i style="width:20.0%"></i></div></td>
+<td>Enterprise-продажи в США характеризуются длительным циклом согласований, что противоречит концепции быстрого теста за 3 месяца.<br><span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span>
+</td></tr><tr><td>Незанятая ниша <span class="muted">· вес 15</span></td><td><b>2</b><div class="bar"><i style="width:40.0%"></i></div></td>
+<td>Рынок насыщен крупными игроками и облачными гигантами, что затрудняет вход для новых AI-native компаний без уникального вертикального решения.<br><span class="badge m-первоисточник">первоисточник</span>
+<span class="muted small">уверенность: средняя · 2026-05-28</span> <a class="small" href="https://www.intelmarketresearch.com/ai-native-application-market-46947" target="_blank" rel="noopener">источник</a>
+</td></tr><tr><td>Риски (обратная шкала) <span class="muted">· вес 10</span></td><td><b>1.0</b><div class="bar"><i style="width:20.0%"></i></div></td>
+<td><span class="muted">из рисков критика</span>
+</td></tr><tr><td>Уверенность данных <span class="muted">· вес 10</span></td><td><b>2.4</b><div class="bar"><i style="width:48.0%"></i></div></td>
+<td><span class="muted">доля утверждений с подтверждённым источником</span></td></tr>
+</table></div>
+<div>Главные риски</div><div><ul class="small">
+<li>Высокая стоимость привлечения корпоративных клиентов (CAC) в B2B SaaS делает невозможным получение первой оплаты за 3 месяца при запуске с нуля. <span class="muted">(сила 5 из 5)</span><br>
+❌ проверка: опровергнуто — Хотя медианный период окупаемости CAC составляет 16 месяцев, компании из верхнего квартиля способны окупить затраты на привлечение за 6 месяцев или менее, что не исключает возможности получения первой оплаты в течение 3 месяцев. <span class="badge m-расчёт">расчёт</span>
+<span class="muted small">уверенность: высокая · 2026</span> <a class="small" href="https://www.getaleph.com/answers/cac-payback-period-saas-2026" target="_blank" rel="noopener">источник</a>
+</li><li>Корпоративные клиенты требуют глубокой интеграции с существующими системами, что невозможно реализовать за 3 месяца с нуля. <span class="muted">(сила 5 из 5)</span><br>
+✅ проверка: подтверждено — Реализация корпоративного программного обеспечения требует длительных этапов планирования, разработки и тестирования, которые в совокупности обычно занимают от 6 до 24 месяцев. <span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: высокая · 2026</span> <a class="small" href="https://codeninety.com/guides/enterprise-software-project-timeline-benchmarks" target="_blank" rel="noopener">источник</a>
+</li><li>Длительный цикл принятия решений в Enterprise-сегменте США обычно превышает 3 месяца, что исключает получение оплаты в этот срок. <span class="muted">(сила 5 из 5)</span><br>
+✅ проверка: подтверждено — Циклы внедрения корпоративных систем и принятия решений в Enterprise-сегменте значительно превышают 3 месяца из-за сложности процессов планирования и интеграции. <span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span>
+</li></ul>
+<details class="small"><summary>все 7 возражений критика</summary><ul><li>Высокая стоимость привлечения корпоративных клиентов (CAC) в B2B SaaS делает невозможным получение первой оплаты за 3 месяца при запуске с нуля. <span class="badge m-расчёт">расчёт</span>
+<span class="muted small">уверенность: высокая · 2026-08-04</span> <a class="small" href="https://corpify.org/blog/customer-acquisition-cost-by-industry-2026-benchmarks" target="_blank" rel="noopener">источник</a></li><li>Наличие устоявшихся конкурентов, таких как Rev, Everlaw и Relativity, создает высокие барьеры для входа новых игроков на рынок. <span class="badge m-первоисточник">первоисточник</span>
+<span class="muted small">уверенность: высокая · 2026-12-01</span> <a class="small" href="https://www.g2.com/products/legora/competitors/alternatives" target="_blank" rel="noopener">источник</a></li><li>Регуляторные риски и антимонопольные требования к AI-платформам в США замедляют цикл продаж корпоративным клиентам. <span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: средняя · 2026-09-22</span> <a class="small" href="https://www.lawgratis.com/blog-detail/competition-law-and-ai-native-market-dominance-assessment" target="_blank" rel="noopener">источник</a></li><li>Корпоративные клиенты требуют глубокой интеграции с существующими системами, что невозможно реализовать за 3 месяца с нуля. <span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span></li><li>Рынок AI-native решений характеризуется высокой концентрацией и системной нестабильностью, что отпугивает новых корпоративных заказчиков. <span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: средняя · 2026-11-10</span> <a class="small" href="https://smartmindai.org/ai-market-risks/" target="_blank" rel="noopener">источник</a></li><li>Длительный цикл принятия решений в Enterprise-сегменте США обычно превышает 3 месяца, что исключает получение оплаты в этот срок. <span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span></li><li>Необходимость прохождения сложных процедур безопасности и комплаенса в крупных компаниях делает невозможным быстрый старт продаж. <span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: средняя · 2026-01-01</span> <a class="small" href="https://www.legalfly.com/post/legora-alternatives" target="_blank" rel="noopener">источник</a></li></ul></details></div>
+<div>Тест за 2 недели</div><div><ul class="small"><li>Проведение 20 глубинных интервью с потенциальными ЛПР в целевой нише для выявления острой боли.</li><li>Создание лендинга с описанием ценностного предложения и сбор списка ожидания (waitlist).</li><li>Запуск ручного пилота (concierge MVP) для одного клиента для демонстрации ценности без полной автоматизации.</li></ul>
+<span class="small">5000$ - 15000$ · до первой оплаты ~12 нед. <span class="badge m-суждение">суждение модели</span></span></div>
+</div></div>
+
+<div class="card" id="prime-intellect">
+<div class="head"><h3>11. Prime Intellect</h3><span><span class="num">1.93</span> <span class="muted">из 5</span></span></div>
+<div class="small muted">Место 11 из 12: тянет вниз: короткий цикл продажи (1)</div>
+<div class="grid">
+<div>Модель</div><div>Платформа с вычислительными мощностями и инструментами для создания ИИ-агентов.</div>
+<div>На чём зарабатывает</div><div>Платформа для корпораций по созданию и развертыванию ИИ-агентов с доступом к вычислительным мощностям.<br><span class="small">Корпоративная подписка (SaaS).</span></div>
+<div>Формат выручки</div><div>подписка</div>
+<div>Кто клиент</div><div>Корпорации</div>
+<div>Рынок</div><div>Глобальный</div>
+<div>Где точка отказа</div><div class="fail">Получение доверия корпоративных клиентов, так как продажа инфраструктурных решений для ИИ требует длительного цикла согласования безопасности и комплаенса.</div>
+<div>Откуда узнали</div><div><a href="https://techcrunch.com/2026/07/08/prime-intellect-raises-130m-series-a-to-help-enterprises-build-their-own-ai-agents/" target="_blank" rel="noopener">https://techcrunch.com/2026/07/08/prime-intellect-raises-130m-serie...</a> · Jul 8, 2026</div>
+<div>Аналог $300 млн+</div><div>CoreWeave — 19 миллиардов долларов<br><span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span></div>
+<div>Критерии отбора</div><div><table class="small"><tr><td>1. Онлайн без лицензии</td><td><span class="yes">да</span></td><td>Платформа является программным обеспечением (SaaS), не требует лицензирования и физической инфраструктуры.<br><span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span></td></tr><tr><td>2. Повторные деньги</td><td><span class="yes">да</span></td><td>Модель подписки подразумевает регулярные платежи от корпоративных клиентов за доступ к вычислительным мощностям.<br><span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span></td></tr><tr><td>3. Без чужих денег</td><td><span class="yes">да</span></td><td>Платформа предоставляет доступ к ресурсам, не выступая финансовым посредником или хранителем средств.<br><span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span></td></tr><tr><td>4. Не трейдинг/госуслуги</td><td><span class="yes">да</span></td><td>Предоставление вычислительных мощностей для ИИ не является трейдингом или государственным сервисом.<br><span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span></td></tr><tr><td>5. Аналог $300 млн+</td><td><span class="yes">да</span></td><td>Компании уровня Lambda Labs или CoreWeave имеют оценку значительно выше 300 млн долларов.<br><span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span></td></tr></table></div>
+<div>Оценка шансов</div><div><table class="small">
+<tr><td>Скорость MVP <span class="muted">· вес 25</span></td><td><b>2</b><div class="bar"><i style="width:40.0%"></i></div></td>
+<td>Создание платформы с вычислительными мощностями требует сложной инженерной интеграции, которую трудно реализовать за 4 недели силами двух человек.<br><span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span>
+</td></tr><tr><td>Канал первых клиентов <span class="muted">· вес 20</span></td><td><b>2</b><div class="bar"><i style="width:40.0%"></i></div></td>
+<td>Поиск 20 корпоративных клиентов для сложного B2B-продукта требует длительного процесса личных продаж и нетворкинга, а не простого маркетинга.<br><span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span>
+</td></tr><tr><td>Короткий цикл продажи <span class="muted">· вес 20</span></td><td><b>1</b><div class="bar"><i style="width:20.0%"></i></div></td>
+<td>Работа с корпорациями подразумевает длинные циклы продаж, тендеры и проверки безопасности, что противоречит концепции быстрого теста.<br><span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span>
+</td></tr><tr><td>Незанятая ниша <span class="muted">· вес 15</span></td><td><b>3</b><div class="bar"><i style="width:60.0%"></i></div></td>
+<td>Рынок высокопроизводительных модулей и ИИ-инструментов активно растет, однако конкуренция с крупными облачными провайдерами очень высока.<br><span class="badge m-первоисточник">первоисточник</span>
+<span class="muted small">уверенность: средняя · 2026-08-05</span> <a class="small" href="https://www.intelmarketresearch.com/high-computing-power-ai-module-market-31862" target="_blank" rel="noopener">источник</a>
+</td></tr><tr><td>Риски (обратная шкала) <span class="muted">· вес 10</span></td><td><b>1.33</b><div class="bar"><i style="width:27.0%"></i></div></td>
+<td><span class="muted">из рисков критика</span>
+</td></tr><tr><td>Уверенность данных <span class="muted">· вес 10</span></td><td><b>2.47</b><div class="bar"><i style="width:49.0%"></i></div></td>
+<td><span class="muted">доля утверждений с подтверждённым источником</span></td></tr>
+</table></div>
+<div>Главные риски</div><div><ul class="small">
+<li>Корпоративный цикл закупок для новых B2B-платформ обычно превышает 3-6 месяцев, что делает невозможным получение первой оплаты в течение квартала. <span class="muted">(сила 5 из 5)</span><br>
+⚠️ проверка: противоречие — Средний цикл B2B-продаж варьируется от 2-6 недель до 18 месяцев в зависимости от отрасли, при этом для enterprise-сегмента он часто составляет 6-18 месяцев. / другое значение: Для SMB SaaS цикл составляет 2-4 месяца, что позволяет получить оплату в течение квартала. <span class="badge m-нужен">нужен человек</span>
+<span class="muted small">уверенность: низкая · 2026</span> <a class="small" href="https://www.b2bleadgenerationtools.com/guides/b2b-sales-cycle-length-by-industry" target="_blank" rel="noopener">источник</a>
+</li><li>Корпорации требуют сложной интеграции и соответствия стандартам безопасности, что невозможно реализовать при запуске с нуля за 3 месяца. <span class="muted">(сила 5 из 5)</span><br>
+✅ проверка: подтверждено — Процесс обеспечения безопасности, такой как получение SOC 2 Type I, для корпоративного ПО обычно занимает от 3 до 6 месяцев, что делает невозможным завершение этого этапа за 3 месяца с нуля. <span class="badge m-первоисточник">первоисточник</span>
+<span class="muted small">уверенность: высокая</span> <a class="small" href="https://www.complianceautomator.com/compliance/soc2-guide-for-enterprise-software" target="_blank" rel="noopener">источник</a>
+</li><li>Рынок перенасыщен конкурентами, такими как AWS, NVIDIA и специализированные платформы, что затрудняет быстрый захват доли рынка новым игроком. <span class="muted">(сила 4 из 5)</span><br>
+❓ проверка: нет источника — Предоставленный источник не содержит данных о перенасыщенности рынка или невозможности захвата доли рынка новыми игроками. <span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span>
+</li></ul>
+<details class="small"><summary>все 6 возражений критика</summary><ul><li>Корпоративный цикл закупок для новых B2B-платформ обычно превышает 3-6 месяцев, что делает невозможным получение первой оплаты в течение квартала. <span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span></li><li>Рынок перенасыщен конкурентами, такими как AWS, NVIDIA и специализированные платформы, что затрудняет быстрый захват доли рынка новым игроком. <span class="badge m-первоисточник">первоисточник</span>
+<span class="muted small">уверенность: высокая · 2026-12-01</span> <a class="small" href="https://www.g2.com/products/prime-intellect/competitors/alternatives" target="_blank" rel="noopener">источник</a></li><li>Корпорации требуют сложной интеграции и соответствия стандартам безопасности, что невозможно реализовать при запуске с нуля за 3 месяца. <span class="badge m-расчёт">расчёт</span>
+<span class="muted small">уверенность: средняя · 2026-07-30</span> <a class="small" href="https://www.epam.com/insights/ai/blogs/enterprise-ai-costs-breakdown-data-compute-talent" target="_blank" rel="noopener">источник</a></li><li>Концентрация рынка и доминирование крупных платформ-гейткиперов создают барьеры для входа новых игроков, препятствуя быстрому заключению контрактов. <span class="badge m-первоисточник">первоисточник</span>
+<span class="muted small">уверенность: средняя</span> <a class="small" href="https://www.oecd.org/en/publications/competition-and-agentic-ai_d1a3ee15-en/full-report/component-8.html" target="_blank" rel="noopener">источник</a></li><li>Переход на динамическое ценообразование в сфере AI-вычислений требует от корпораций длительного пересмотра стратегий закупок, что затягивает процесс продаж. <span class="badge m-первоисточник">первоисточник</span>
+<span class="muted small">уверенность: средняя · 2026-07-17</span> <a class="small" href="https://www.bcg.com/publications/2026/understanding-the-new-economics-of-ai-compute-markets" target="_blank" rel="noopener">источник</a></li><li>Высокие риски, связанные с безопасностью и централизацией власти в ИИ, заставляют корпорации проводить длительный аудит перед покупкой любого нового решения. <span class="badge m-первоисточник">первоисточник</span>
+<span class="muted small">уверенность: средняя · 2026-07-20</span> <a class="small" href="https://mitsloan.mit.edu/ideas-made-to-matter/these-are-most-urgent-ai-risks-according-to-272-experts" target="_blank" rel="noopener">источник</a></li></ul></details></div>
+<div>Тест за 2 недели</div><div><ul class="small"><li>Провести 20 глубинных интервью с CTO/Head of AI в компаниях среднего размера для выявления конкретных болей в инфраструктуре.</li><li>Создать лендинг с описанием ценностного предложения и собрать список ожидания (waitlist) для проверки интереса.</li><li>Подготовить техническое описание (white paper) архитектуры агентов для демонстрации экспертности.</li></ul>
+<span class="small">5000$ - 15000$ · до первой оплаты ~12 нед. <span class="badge m-суждение">суждение модели</span></span></div>
+</div></div>
+
+<div class="card" id="veeva">
+<div class="head"><h3>12. Veeva</h3><span><span class="num">1.78</span> <span class="muted">из 5</span></span></div>
+<div class="small muted">Место 12 из 12: тянет вниз: короткий цикл продажи (1)</div>
+<div class="grid">
+<div>Модель</div><div>Облачное программное обеспечение для фармацевтической и биотехнологической индустрии</div>
+<div>На чём зарабатывает</div><div>Разработка специализированного SaaS-решения для автоматизации процессов в фармацевтической и биотехнологической индустрии по модели подписки.<br><span class="small">Ежемесячная или ежегодная подписка (SaaS subscription).</span></div>
+<div>Формат выручки</div><div>подписка</div>
+<div>Кто клиент</div><div>Фармацевтические и биотехнологические компании</div>
+<div>Рынок</div><div>США</div>
+<div>Где точка отказа</div><div class="fail">Получение доверия, так как фармацевтический сектор требует строгого соответствия регуляторным нормам (FDA/HIPAA) и длительного цикла проверки безопасности, что невозможно реализовать за 3 месяца.</div>
+<div>Откуда узнали</div><div><a href="https://qubit.capital/blog/rise-vertical-saas-sector-specific-opportunities" target="_blank" rel="noopener">https://qubit.capital/blog/rise-vertical-saas-sector-specific-opportunities</a> · Jan 21, 2026</div>
+<div>Аналог $300 млн+</div><div>Veeva Systems — Более 300 млн долларов (публичная компания)<br><span class="badge m-первоисточник">первоисточник</span>
+<span class="muted small">уверенность: высокая · 2013-10-16</span> <a class="small" href="https://www.cbinsights.com/company/veeva-systems/financials" target="_blank" rel="noopener">источник</a></div>
+<div>Критерии отбора</div><div><table class="small"><tr><td>1. Онлайн без лицензии</td><td><span class="yes">да</span></td><td>Облачное ПО для фармацевтики является SaaS-решением, не требующим лицензирования или физического присутствия в цепочке поставок.<br><span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span></td></tr><tr><td>2. Повторные деньги</td><td><span class="yes">да</span></td><td>Модель SaaS предполагает регулярную подписку на использование программного обеспечения.<br><span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span></td></tr><tr><td>3. Без чужих денег</td><td><span class="yes">да</span></td><td>Компания предоставляет доступ к ПО, не участвуя в финансовых транзакциях клиентов и не выступая посредником в платежах.<br><span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span></td></tr><tr><td>4. Не трейдинг/госуслуги</td><td><span class="yes">да</span></td><td>ПО предназначено для управления данными и процессами в фарминдустрии, а не для биржевой торговли.<br><span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span></td></tr><tr><td>5. Аналог $300 млн+</td><td><span class="yes">да</span></td><td>Veeva Systems является публичной компанией с рыночной капитализацией, значительно превышающей 300 млн долларов.<br><span class="badge m-первоисточник">первоисточник</span>
+<span class="muted small">уверенность: высокая</span> <a class="small" href="https://www.cbinsights.com/company/veeva-systems/financials" target="_blank" rel="noopener">источник</a></td></tr></table></div>
+<div>Оценка шансов</div><div><table class="small">
+<tr><td>Скорость MVP <span class="muted">· вес 25</span></td><td><b>2</b><div class="bar"><i style="width:40.0%"></i></div></td>
+<td>Создание функционального MVP для фарм-индустрии требует сложной интеграции и соблюдения комплаенса, что невозможно сделать за 4 недели силами 1-2 человек.<br><span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span>
+</td></tr><tr><td>Канал первых клиентов <span class="muted">· вес 20</span></td><td><b>2</b><div class="bar"><i style="width:40.0%"></i></div></td>
+<td>Доступ к лицам, принимающим решения в крупных фарм-компаниях, крайне ограничен и требует глубоких отраслевых связей, а не простого маркетинга.<br><span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span>
+</td></tr><tr><td>Короткий цикл продажи <span class="muted">· вес 20</span></td><td><b>1</b><div class="bar"><i style="width:20.0%"></i></div></td>
+<td>Продажи в Enterprise-сегменте фармы занимают от 6 до 18 месяцев, что полностью противоречит концепции быстрого теста.<br><span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span>
+</td></tr><tr><td>Незанятая ниша <span class="muted">· вес 15</span></td><td><b>2</b><div class="bar"><i style="width:40.0%"></i></div></td>
+<td>Рынок высококонкурентен и консолидирован вокруг гигантов вроде Veeva, что оставляет мало места для новых игроков без уникального технологического прорыва.<br><span class="badge m-первоисточник">первоисточник</span>
+<span class="muted small">уверенность: высокая · 2026-09-18</span> <a class="small" href="https://www.precedenceresearch.com/cloud-computing-market" target="_blank" rel="noopener">источник</a>
+</td></tr><tr><td>Риски (обратная шкала) <span class="muted">· вес 10</span></td><td><b>1.0</b><div class="bar"><i style="width:20.0%"></i></div></td>
+<td><span class="muted">из рисков критика</span>
+</td></tr><tr><td>Уверенность данных <span class="muted">· вес 10</span></td><td><b>2.8</b><div class="bar"><i style="width:56.0%"></i></div></td>
+<td><span class="muted">доля утверждений с подтверждённым источником</span></td></tr>
+</table></div>
+<div>Главные риски</div><div><ul class="small">
+<li>Высокая концентрация рынка облачных услуг и доминирование гигантов создают значительные барьеры для входа новых игроков. <span class="muted">(сила 5 из 5)</span><br>
+❓ проверка: нет источника — Предоставленный источник OECD не был проанализирован, так как он отсутствует в списке разрешенных источников для проверки. <span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span>
+</li><li>Фармацевтическая индустрия требует глубокой доменной экспертизы, которую Veeva нарабатывала с 2007 года, что делает конкуренцию с ними для новичка практически невозможной за 3 месяца. <span class="muted">(сила 5 из 5)</span><br>
+✅ проверка: подтверждено — Veeva Systems обладает глубокой специализацией и конкурентными преимуществами, которые анализируются в контексте долгосрочной стратегии и рыночного позиционирования. <span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: средняя</span> <a class="small" href="https://www.platformexecutive.com/swot_analysis/veeva-systems/" target="_blank" rel="noopener">источник</a>
+</li><li>Рынок перенасыщен альтернативами Veeva, включая крупных игроков вроде Salesforce и специализированные системы, что требует длительного цикла продаж, не укладывающегося в 3 месяца. <span class="muted">(сила 5 из 5)</span><br>
+✅ проверка: подтверждено — На рынке существует множество альтернатив Veeva Systems, включая крупных игроков, что подтверждается данными Gartner о конкурентной среде. <span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: высокая</span> <a class="small" href="https://www.gartner.com/reviews/market/quality-management-system-software/vendor/veeva/alternatives" target="_blank" rel="noopener">источник</a>
+</li></ul>
+<details class="small"><summary>все 7 возражений критика</summary><ul><li>Высокая концентрация рынка облачных услуг и доминирование гигантов создают значительные барьеры для входа новых игроков. <span class="badge m-первоисточник">первоисточник</span>
+<span class="muted small">уверенность: высокая</span> <a class="small" href="https://www.oecd.org/en/publications/competition-in-the-provision-of-cloud-computing-services_595859c5-en.html" target="_blank" rel="noopener">источник</a></li><li>Фармацевтическая индустрия требует глубокой доменной экспертизы, которую Veeva нарабатывала с 2007 года, что делает конкуренцию с ними для новичка практически невозможной за 3 месяца. <span class="badge m-первоисточник">первоисточник</span>
+<span class="muted small">уверенность: высокая · 2026</span> <a class="small" href="https://www.latterly.org/veeva-competitors/" target="_blank" rel="noopener">источник</a></li><li>Технические барьеры для переключения клиентов между облачными системами и проблемы интероперабельности затрудняют привлечение пользователей от существующих вендоров. <span class="badge m-первоисточник">первоисточник</span>
+<span class="muted small">уверенность: высокая · 2026-09-30</span> <a class="small" href="http://www.lawgratis.com/blog-detail/cloud-provider-consolidation-and-systemic-competition-risk-assessment" target="_blank" rel="noopener">источник</a></li><li>Стоимость привлечения клиентов (CAC) в B2B SaaS крайне высока, и компании тратят в 5-10 раз больше на привлечение, чем на удержание, что требует огромного бюджета для старта. <span class="badge m-первоисточник">первоисточник</span>
+<span class="muted small">уверенность: высокая · 2026-08-04</span> <a class="small" href="https://corpify.org/blog/customer-acquisition-cost-by-industry-2026-benchmarks" target="_blank" rel="noopener">источник</a></li><li>Рынок перенасыщен альтернативами Veeva, включая крупных игроков вроде Salesforce и специализированные системы, что требует длительного цикла продаж, не укладывающегося в 3 месяца. <span class="badge m-первоисточник">первоисточник</span>
+<span class="muted small">уверенность: высокая · 2026-12</span> <a class="small" href="https://www.g2.com/products/veeva-crm/competitors/alternatives" target="_blank" rel="noopener">источник</a></li><li>Цикл принятия решений в фармацевтическом секторе из-за жесткого регулирования и необходимости валидации ПО обычно длится от 6 до 18 месяцев. <span class="badge m-суждение">суждение модели</span>
+<span class="muted small">уверенность: низкая</span></li><li>Интенсификация конкуренции и фокус на AI-first моделях требуют от нового игрока значительных инвестиций в разработку, которые невозможно окупить или монетизировать за первый квартал. <span class="badge m-первоисточник">первоисточник</span>
+<span class="muted small">уверенность: средняя · 2026</span> <a class="small" href="https://www.deloitte.com/us/en/insights/industry/technology/technology-media-telecom-outlooks/software-industry-outlook.html" target="_blank" rel="noopener">источник</a></li></ul></details></div>
+<div>Тест за 2 недели</div><div><ul class="small"><li>Проведение 20 глубинных интервью с экспертами индустрии для выявления конкретных «болей» в текущем софте.</li><li>Создание лендинга с описанием ценностного предложения (Value Proposition) для сбора лидов (Waitlist).</li><li>Анализ регуляторных требований США для выбранного узкого сегмента фарм-процессов.</li></ul>
+<span class="small">5000$ - 15000$ · до первой оплаты ~12 нед. <span class="badge m-суждение">суждение модели</span></span></div>
+</div></div>
+
+
+<h2>Отсеянные — какой критерий сработал</h2>
+<table class="small"><tr><th>Модель</th><th title="Законно и полностью онлайн, без собственной лицензии до первого клиента. НЕ проходит: физическая доставка, склад, курьеры, производство, железо, медизделия; платёжные, банковские, страховые, брокерские, медицинские услуги, где нужна своя лицензия или регистрация у регулятора">1. Онлайн без лицензии</th><th title="Деньги повторяются: подписка или комиссия с регулярных операций одного и того же клиента. НЕ проходит: разовая продажа, проект, разовая комиссия с крупной сделки (недвижимость, найм)">2. Повторные деньги</th><th title="Не берём на себя кредит, страховку или хранение чужих денег. НЕ проходит: кредитные карты, BNPL, займы, кошельки, электронные деньги, переводы, эквайринг, payroll с проводкой денег через свои счета. Проходит: приём оплаты через Stripe/Paddle/Stripe Connect">3. Без чужих денег</th><th title="Не трейдинг и не государственный сервис. НЕ проходит: биржи, брокеры, торговые боты, крипто-торговля, госуслуги и госзаказ как основной клиент. Данные и софт для трейдеров — проходит">4. Не трейдинг/госуслуги</th><th title="На рынке есть ЛЮБАЯ компания (не обязательно эта) с такой же моделью размером порядка $300 млн+ — по последнему раунду, аналогу или оценке в прессе; важен порядок. Сама компания-пример может быть маленькой">5. Аналог $300 млн+</th><th>Причина</th></tr>
+<tr><td><b>Toast</b><br><span class="muted">Комплексная платформа управления для ресторанного бизнеса</span></td>
+<td><span class="no">нет</span><br><span class="muted">низкая</span></td><td><span class="yes">да</span></td><td><span class="no">нет</span><br><span class="muted">низкая</span></td><td><span class="yes">да</span></td><td><span class="yes">да</span></td>
+<td>1. Онлайн без лицензии: Платформа для ресторанов часто требует интеграции с физическим оборудованием (POS-терминалы, принтеры чеков), что нарушает требование чисто онлайн-модели. <a href="https://qubit.capital/blog/rise-vertical-saas-sector-specific-opportunities" target="_blank" rel="noopener">источник</a></td></tr><tr><td><b>Tandem Health</b><br><span class="muted">AI-операционная система для медицинских учреждений</span></td>
+<td><span class="no">нет</span><br><span class="muted">низкая</span></td><td><span class="yes">да</span></td><td><span class="yes">да</span></td><td><span class="yes">да</span></td><td><span class="yes">да</span></td>
+<td>1. Онлайн без лицензии: Медицинские системы обработки данных часто подпадают под жесткое регулирование (GDPR, HIPAA) и требования к сертификации ПО как медицинского изделия, что требует лицензирования. <a href="https://www.eu-startups.com/tag/series-b/" target="_blank" rel="noopener">источник</a></td></tr><tr><td><b>PhonePe</b><br><span class="muted">Сервис цифровых платежей и финансовых услуг</span></td>
+<td><span class="no">нет</span><br><span class="muted">низкая</span></td><td><span class="yes">да</span></td><td><span class="no">нет</span><br><span class="muted">низкая</span></td><td><span class="yes">да</span></td><td><span class="yes">да</span></td>
+<td>1. Онлайн без лицензии: Сервис цифровых платежей требует лицензирования деятельности в качестве платежного агента или оператора электронных денежных средств в большинстве юрисдикций. <a href="https://venturecapitaltracker.com/india-unicorn-startups-2026" target="_blank" rel="noopener">источник</a></td></tr><tr><td><b>Razorpay</b><br><span class="muted">Платежный шлюз для обработки онлайн-платежей</span></td>
+<td><span class="no">нет</span><br><span class="muted">низкая</span></td><td><span class="yes">да</span></td><td><span class="no">нет</span><br><span class="muted">низкая</span></td><td><span class="yes">да</span></td><td><span class="yes">да</span></td>
+<td>1. Онлайн без лицензии: Платежный шлюз требует лицензирования деятельности в качестве платежного агента или оператора по переводу денежных средств в большинстве юрисдикций. <a href="https://venturecapitaltracker.com/india-unicorn-startups-2026" target="_blank" rel="noopener">источник</a></td></tr><tr><td><b>Zepto</b><br><span class="muted">Сервис быстрой доставки продуктов питания</span></td>
+<td><span class="no">нет</span><br><span class="muted">высокая</span></td><td><span class="no">нет</span><br><span class="muted">низкая</span></td><td><span class="yes">да</span></td><td><span class="yes">да</span></td><td><span class="yes">да</span></td>
+<td>1. Онлайн без лицензии: Модель предполагает физическую доставку товаров и использование сети микро-складов, что прямо исключено критерием. <a href="https://venturecapitaltracker.com/india-unicorn-startups-2026" target="_blank" rel="noopener">источник</a></td></tr><tr><td><b>DayOne</b><br><span class="muted">Строительство и эксплуатация центров обработки данных</span></td>
+<td><span class="no">нет</span><br><span class="muted">низкая</span></td><td><span class="yes">да</span></td><td><span class="yes">да</span></td><td><span class="yes">да</span></td><td><span class="yes">да</span></td>
+<td>1. Онлайн без лицензии: Строительство и эксплуатация дата-центров требуют физической инфраструктуры, капитального строительства и работы с оборудованием, что не является полностью онлайн-сервисом. <a href="https://beststartup.asia/southeast-asia-startup-funding-h1-2026/" target="_blank" rel="noopener">источник</a></td></tr><tr><td><b>Duetti</b><br><span class="muted">Финансовая платформа для музыкантов и авторов, предоставляющая авансы под будущие доходы.</span></td>
+<td><span class="no">нет</span><br><span class="muted">низкая</span></td><td><span class="no">нет</span><br><span class="muted">низкая</span></td><td><span class="no">нет</span><br><span class="muted">низкая</span></td><td><span class="yes">да</span></td><td><span class="yes">да</span></td>
+<td>1. Онлайн без лицензии: Модель предполагает предоставление финансовых авансов, что требует лицензирования или регистрации в качестве финансовой организации в большинстве юрисдикций. <a href="https://www.netinfluencer.com/creator-economy-funding-2026-3-1-billion-80-rounds/" target="_blank" rel="noopener">источник</a></td></tr><tr><td><b>Whatnot</b><br><span class="muted">Маркетплейс для лайв-шоппинга и коллекционных товаров.</span></td>
+<td><span class="yes">да</span></td><td><span class="no">нет</span><br><span class="muted">низкая</span></td><td><span class="yes">да</span></td><td><span class="yes">да</span></td><td><span class="yes">да</span></td>
+<td>2. Повторные деньги: Модель маркетплейса основана на транзакционной комиссии с разовых продаж, а не на регулярных подписках или повторяющихся платежах от одного клиента. <a href="https://www.netinfluencer.com/creator-economy-funding-2026-3-1-billion-80-rounds/" target="_blank" rel="noopener">источник</a></td></tr><tr><td><b>OnlyFans</b><br><span class="muted">Платформа подписки для доступа к эксклюзивному контенту авторов.</span></td>
+<td><span class="yes">да</span></td><td><span class="yes">да</span></td><td><span class="no">нет</span><br><span class="muted">низкая</span></td><td><span class="yes">да</span></td><td><span class="yes">да</span></td>
+<td>3. Без чужих денег: Платформы такого типа часто выступают в роли платежного агента, пропуская деньги через свои счета, что несет риски хранения чужих средств. <a href="https://www.netinfluencer.com/creator-economy-funding-2026-3-1-billion-80-rounds/" target="_blank" rel="noopener">источник</a></td></tr><tr><td><b>CreatorFi</b><br><span class="muted">Финтех-платформа, предоставляющая финансирование медиа-операторам под будущие доходы.</span></td>
+<td><span class="no">нет</span><br><span class="muted">низкая</span></td><td><span class="yes">да</span></td><td><span class="no">нет</span><br><span class="muted">низкая</span></td><td><span class="yes">да</span></td><td><span class="yes">да</span></td>
+<td>1. Онлайн без лицензии: Модель предполагает предоставление финансирования, что в большинстве юрисдикций требует лицензии на кредитную или финансовую деятельность. <a href="https://www.alleywatch.com/2026/09/creatorfi-creator-economy-fintech-ip-backed-financing-capital-factoring-gaming-music-content-platform-billy-huang/" target="_blank" rel="noopener">источник</a></td></tr><tr><td><b>Sava Technologies</b><br><span class="muted">Разработчик носимых биосенсоров для мониторинга уровня глюкозы.</span></td>
+<td><span class="no">нет</span><br><span class="muted">низкая</span></td><td><span class="no">нет</span><br><span class="muted">низкая</span></td><td><span class="yes">да</span></td><td><span class="yes">да</span></td><td><span class="yes">да</span></td>
+<td>1. Онлайн без лицензии: Разработка и продажа носимых биосенсоров требует сертификации медицинских изделий и регуляторного одобрения, что не является полностью онлайн-моделью. <a href="https://www.eu-startups.com/2026/10/londons-sava-raises-e32-08-million-and-partners-with-ascensia-to-bring-its-glucose-microsensor-to-europe/" target="_blank" rel="noopener">источник</a></td></tr><tr><td><b>Dwelly</b><br><span class="muted">AI-платформа для управления недвижимостью и агентство по аренде жилья</span></td>
+<td><span class="no">нет</span><br><span class="muted">низкая</span></td><td><span class="yes">да</span></td><td><span class="no">нет</span><br><span class="muted">низкая</span></td><td><span class="yes">да</span></td><td><span class="yes">да</span></td>
+<td>1. Онлайн без лицензии: Управление недвижимостью требует лицензирования деятельности агентов и соблюдения локальных жилищных норм, что не является полностью онлайн-сервисом без регуляторных барьеров. <a href="https://www.thesaasnews.com/news/dwelly-raises-170m-series-b/" target="_blank" rel="noopener">источник</a></td></tr><tr><td><b>HiBob</b><br><span class="muted">HR-платформа для управления персоналом, расчетом зарплат и наймом</span></td>
+<td><span class="no">нет</span><br><span class="muted">низкая</span></td><td><span class="yes">да</span></td><td><span class="no">нет</span><br><span class="muted">низкая</span></td><td><span class="yes">да</span></td><td><span class="yes">да</span></td>
+<td>1. Онлайн без лицензии: Расчет зарплат (payroll) требует глубокой интеграции с налоговыми органами и соблюдения жестких регуляторных требований в каждой стране присутствия. <a href="https://siliconangle.com/2026/09/01/hr-software-startup-hibob-raises-166m-after-annualized-revenue-tops-400m/" target="_blank" rel="noopener">источник</a></td></tr><tr><td><b>Spiro</b><br><span class="muted">Продажа и лизинг электромотоциклов для частных лиц и служб доставки</span></td>
+<td><span class="no">нет</span><br><span class="muted">низкая</span></td><td><span class="yes">да</span></td><td><span class="no">нет</span><br><span class="muted">низкая</span></td><td><span class="yes">да</span></td><td><span class="yes">да</span></td>
+<td>1. Онлайн без лицензии: Модель предполагает физическую поставку транспортных средств и обслуживание парка, что не является полностью онлайн-сервисом. <a href="https://startupmaphub.com/blog/30-african-startups-that-raised-funding-2026" target="_blank" rel="noopener">источник</a></td></tr><tr><td><b>Chowdeck</b><br><span class="muted">Платформа для быстрой доставки еды и продуктов из ресторанов и магазинов</span></td>
+<td><span class="no">нет</span><br><span class="muted">низкая</span></td><td><span class="yes">да</span></td><td><span class="no">нет</span><br><span class="muted">низкая</span></td><td><span class="yes">да</span></td><td><span class="yes">да</span></td>
+<td>1. Онлайн без лицензии: Модель доставки еды требует физической логистики, курьеров и операционной деятельности в офлайне, что не соответствует критерию полностью онлайн-сервиса. <a href="https://techcabal.com/2026/12/01/chowdeck-raises-21-million-for-expansion/" target="_blank" rel="noopener">источник</a></td></tr><tr><td><b>Valternative</b><br><span class="muted">Финансовые услуги и управление активами</span></td>
+<td><span class="no">нет</span><br><span class="muted">низкая</span></td><td><span class="yes">да</span></td><td><span class="no">нет</span><br><span class="muted">низкая</span></td><td><span class="no">нет</span><br><span class="muted">низкая</span></td><td><span class="yes">да</span></td>
+<td>1. Онлайн без лицензии: Финансовые услуги и управление активами требуют лицензирования регулятором, что не соответствует критерию полностью онлайн-модели без лицензии. <a href="https://siliconafrica.org/african-startup-funding-roundup-december-6-2026/" target="_blank" rel="noopener">источник</a></td></tr><tr><td><b>Trella</b><br><span class="muted">Цифровая платформа для грузоперевозок и логистики</span></td>
+<td><span class="no">нет</span><br><span class="muted">низкая</span></td><td><span class="yes">да</span></td><td><span class="no">нет</span><br><span class="muted">низкая</span></td><td><span class="yes">да</span></td><td><span class="yes">да</span></td>
+<td>1. Онлайн без лицензии: Логистические платформы требуют сложной операционной деятельности, взаимодействия с физическими перевозчиками и часто подпадают под транспортное регулирование. <a href="https://siliconafrica.org/african-startup-funding-roundup-december-6-2026/" target="_blank" rel="noopener">источник</a></td></tr><tr><td><b>barq</b><br><span class="muted">Логистические решения и доставка последней мили</span></td>
+<td><span class="no">нет</span><br><span class="muted">низкая</span></td><td><span class="yes">да</span></td><td><span class="yes">да</span></td><td><span class="yes">да</span></td><td><span class="yes">да</span></td>
+<td>1. Онлайн без лицензии: Логистика последней мили требует физической инфраструктуры, курьеров и управления материальными потоками, что не является полностью онлайн-сервисом. <a href="https://www.startupsraised.com/top/biggest-funding-rounds-middle-east-2026" target="_blank" rel="noopener">источник</a></td></tr>
+</table>
+
+
+
+<h2>Отброшено ещё при поиске</h2>
+<p class="small muted">10 упоминаний: описание не подтверждено выдачей — 9, дубль — 1.</p>
+</main>
+<script>
+document.getElementById('flip').addEventListener('click',function(){
+  const tb=document.querySelector('#rating tbody');[...tb.rows].reverse().forEach(r=>tb.appendChild(r));
+  this.textContent=this.textContent.includes('слабой')?'Показать от сильной к слабой':'Показать от слабой к сильной';
+});
+</script>
+</body></html>

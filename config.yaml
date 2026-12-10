@@ -6,6 +6,32 @@ providers:            # порядок = цепочка отказоустойч
 retry_delays: [2, 8, 30]   # секунды между попытками у одного провайдера
 max_text_len: 300          # обрезка текстов от LLM в отчёте
 
+discover:                  # этап 0 — система сама ищет кандидатов
+  max_models: 30           # сколько кандидатов прогонять за раз
+  chunk: 20                # результатов поиска на один вызов LLM
+  results: 10              # результатов на запрос
+  queries:                 # разные рынки и типы моделей; правьте свободно
+    - "startup raises Series B subscription software 2026"
+    - "vertical SaaS for small businesses raises funding 2026"
+    - "marketplace startup raises Series C take rate"
+    - "startup reaches $100 million ARR 2026"
+    - "Y Combinator companies valuation 2026"
+    - "European startup raises Series B 2026"
+    - "Latin America startup raises Series B 2026"
+    - "India SaaS startup becomes unicorn"
+    - "Southeast Asia startup raises funding 2026"
+    - "creator economy platform raises funding subscription"
+    - "fintech startup raises 2026"
+    - "healthtech startup raises Series B 2026"
+    - "AI agent startup raises Series A subscription 2026"
+    - "B2B marketplace raises funding 2026 Europe"
+    - "edtech subscription startup raises 2026"
+    - "proptech SaaS raises Series B"
+    - "HR software startup valuation 2026"
+    - "e-commerce tools SaaS raises funding Shopify apps"
+    - "Africa startup raises Series B 2026"
+    - "Middle East startup raises Series B 2026"
+
 search:
   results: 5               # результатов на запрос
   filter_queries: ["{name} valuation funding round"]
@@ -21,11 +47,11 @@ verifier:
   top_k: 3                 # сколько сильнейших утверждений критика проверять
 
 filter_criteria:           # проходит, если верно ВСЁ
-  - {id: online_legal, text: "Законно и полностью онлайн, без собственной лицензии до первого клиента"}
-  - {id: recurring,    text: "Деньги повторяются: подписка или комиссия с регулярных операций"}
-  - {id: no_balance,   text: "Не берём на себя кредит, страховку или хранение чужих денег (платежи через провайдера вроде Stripe Connect — допустимо)"}
-  - {id: no_trading,   text: "Не трейдинг и не государственный сервис"}
-  - {id: big_analog,   text: "Есть компания с такой моделью порядка $300 млн+ (раунд, аналог, оценка в прессе — важен порядок)"}
+  - {id: online_legal, short: "1. Онлайн без лицензии", text: "Законно и полностью онлайн, без собственной лицензии до первого клиента. НЕ проходит: физическая доставка, склад, курьеры, производство, железо, медизделия; платёжные, банковские, страховые, брокерские, медицинские услуги, где нужна своя лицензия или регистрация у регулятора"}
+  - {id: recurring, short: "2. Повторные деньги",    text: "Деньги повторяются: подписка или комиссия с регулярных операций одного и того же клиента. НЕ проходит: разовая продажа, проект, разовая комиссия с крупной сделки (недвижимость, найм)"}
+  - {id: no_balance, short: "3. Без чужих денег",   text: "Не берём на себя кредит, страховку или хранение чужих денег. НЕ проходит: кредитные карты, BNPL, займы, кошельки, электронные деньги, переводы, эквайринг, payroll с проводкой денег через свои счета. Проходит: приём оплаты через Stripe/Paddle/Stripe Connect"}
+  - {id: no_trading, short: "4. Не трейдинг/госуслуги",   text: "Не трейдинг и не государственный сервис. НЕ проходит: биржи, брокеры, торговые боты, крипто-торговля, госуслуги и госзаказ как основной клиент. Данные и софт для трейдеров — проходит"}
+  - {id: big_analog, short: "5. Аналог $300 млн+",   text: "На рынке есть ЛЮБАЯ компания (не обязательно эта) с такой же моделью размером порядка $300 млн+ — по последнему раунду, аналогу или оценке в прессе; важен порядок. Сама компания-пример может быть маленькой"}
 
 llm_criteria:              # оценивает LLM, 1–5, 5 — лучше для первой оплаты за 3 месяца
   mvp_speed:   "Скорость MVP: можно ли за ≤4 недели собрать тест силами 1–2 человек"

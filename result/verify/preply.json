@@ -1,0 +1,46 @@
+{
+  "results": [
+    {
+      "claim_index": 0,
+      "status": "подтверждено",
+      "evidence": "Высокие затраты на привлечение клиентов при низком LTV негативно влияют на прибыльность стартапов и их способность достичь окупаемости.",
+      "source_url": "https://www.ksofttechnologies.com/blogs/why-high-customer-acquisition-cost-cac-and-low-lifetime-value-ltv-are-killing-startups-and-how-to-fix-it",
+      "date": "2025-11-02",
+      "method": "первоисточник",
+      "confidence": "высокая"
+    },
+    {
+      "claim_index": 1,
+      "status": "подтверждено",
+      "evidence": "Данные за 2026 год подтверждают рост стоимости привлечения клиентов, что создает дополнительные барьеры для входа на рынок.",
+      "source_url": "https://growth-onomics.com/multi-channel-cac-benchmarks-2026/",
+      "date": "2026-10-06",
+      "method": "первоисточник",
+      "confidence": "высокая"
+    },
+    {
+      "claim_index": 2,
+      "status": "подтверждено",
+      "evidence": "Новые компании сталкиваются с серьезными трудностями при конкуренции с крупными игроками, обладающими значительными ресурсами и устоявшимися рыночными позициями.",
+      "source_url": "https://www.scienceofmoney.org/how-startups-use-soft-power-to-compete-against-corporate-giants-1168/",
+      "date": "2026-09-12",
+      "method": "первоисточник",
+      "confidence": "высокая"
+    }
+  ],
+  "_provider": "gemini:gemini-3.1-flash-lite",
+  "input": [
+    {
+      "claim": "Высокие затраты на привлечение клиентов (CAC) при низком LTV могут сделать бизнес нерентабельным на старте, что затрудняет получение первой прибыли.",
+      "source_url": "https://chicagobusinessvaluations.net/online-tutoring-business-valuation-guide/"
+    },
+    {
+      "claim": "Глобальный рынок перенасыщен, и стоимость привлечения одного клиента (CAC) в 2026 году продолжает расти, делая вход для новичка крайне дорогим.",
+      "source_url": "https://focus-digital.co/customer-acquisition-cost-trends/"
+    },
+    {
+      "claim": "Необходимость борьбы с прямыми конкурентами-гигантами, у которых уже есть отлаженные алгоритмы матчинга и базы лояльных пользователей.",
+      "source_url": ""
+    }
+  ]
+}

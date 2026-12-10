@@ -5,6 +5,7 @@ from .search import format_sources
 
 METHODS = ["первоисточник", "расчёт", "суждение модели", "нужен человек"]
 CONFIDENCE = ["высокая", "средняя", "низкая"]
+REVENUE_FORMATS = ["подписка", "комиссия с операций", "подписка + комиссия", "использование (pay-as-you-go)", "другое"]
 STATUSES = ["подтверждено", "опровергнуто", "противоречие", "нет источника"]
 
 
@@ -16,11 +17,13 @@ PASSPORT = {"source_url": _s("string"), "date": _s("string"),
             "method": _s("string", enum=METHODS), "confidence": _s("string", enum=CONFIDENCE)}
 PASSPORT_REQ = ["source_url", "method", "confidence"]
 
+CRITERION = _s("object", properties={"id": _s("string"), "passed": _s("boolean"), "note": _s("string"), **PASSPORT},
+              required=["id", "passed", "note", *PASSPORT_REQ])
 FILTER_SCHEMA = _s("object", properties={
-    "passed": _s("boolean"), "failed_criterion": _s("string"), "reason": _s("string"),
+    "criteria": _s("array", items=CRITERION),
     "analog": _s("object", properties={"name": _s("string"), "valuation": _s("string"), **PASSPORT},
                  required=["name", "valuation", *PASSPORT_REQ]),
-}, required=["passed", "failed_criterion", "reason", "analog"])
+}, required=["criteria", "analog"])
 
 CRITIC_SCHEMA = _s("object", properties={"claims": _s("array", items=_s("object", properties={
     "claim": _s("string"), "severity": _s("integer"), **PASSPORT}, required=["claim", "severity", *PASSPORT_REQ]))},
@@ -42,32 +45,54 @@ def score_schema(keys):
               required=["score", "rationale", *PASSPORT_REQ])
     return _s("object", properties={
         "summary": _s("string"), "payment": _s("string"),
+        "revenue_format": _s("string", enum=REVENUE_FORMATS), "failure_point": _s("string"),
         "scores": _s("object", properties={k: crit for k in keys}, required=list(keys)),
         "test_plan": _s("array", items=_s("string")), "test_cost": _s("string"), "test_weeks": _s("integer"),
-    }, required=["summary", "payment", "scores", "test_plan", "test_cost", "test_weeks"])
+    }, required=["summary", "payment", "revenue_format", "failure_point", "scores", "test_plan", "test_cost", "test_weeks"])
 
 
 def model_brief(m):
     return (f"Бизнес-модель: {m['model']}\nПример компании: {m['name']}\n"
-            f"Рынок: {m['market']}\nКак платят: {m['revenue']}")
+            f"Кто платит: {m.get('customer', '—')}\nРынок: {m['market']}\nКак платят: {m['revenue']}")
 
 
 def _urls(sources):
     return {s["url"] for s in sources}
 
 
+def judge_criteria(answers, criteria):
+    """Решает код, а не модель: проходит, только если по каждому критерию из конфига явное «да».
+    Критерий, на который модель не ответила, считается не пройденным — молча не пропускаем."""
+    by_id = {a.get("id"): a for a in answers}
+    ordered = []
+    for c in criteria:
+        a = by_id.get(c["id"]) or {"id": c["id"], "passed": False, "note": "модель не ответила по критерию",
+                                  "source_url": "", "method": "нужен человек", "confidence": "низкая"}
+        ordered.append({**a, "text": c["text"]})
+    failed = [a for a in ordered if a.get("passed") is not True]
+    return {"criteria": ordered, "passed": not failed,
+            "failed_criterion": failed[0]["id"] if failed else "",
+            "failed_all": [a["id"] for a in failed],
+            "reason": failed[0]["note"] if failed else ""}
+
+
 def run_filter(m, cfg, ask_fn, search_fn):
     def go():
         sources = search_fn([q.format(**m) for q in cfg["search"]["filter_queries"]], "filter", m["id"])
         crit = "\n".join(f"- {c['id']}: {c['text']}" for c in cfg["filter_criteria"])
-        prompt = (f"Ты аналитик холдинга. Проверь бизнес-модель по критериям отбора; она проходит, только если верны ВСЕ.\n"
+        prompt = (f"Ты аналитик холдинга. Проверь бизнес-модель по КАЖДОМУ критерию отбора отдельно. Оценивай не саму "
+                  f"компанию-пример, а запуск ТАКОЙ ЖЕ модели нашей командой с нуля. passed=true только если критерий "
+                  f"точно выполняется; при сомнении — passed=false и confidence «низкая».\n"
                   f"{crit}\n\n{model_brief(m)}\n\n{SOURCES_RULE}{format_sources(sources)}\n\n"
-                  "Если не проходит: failed_criterion — id первого нарушенного критерия, reason — одно предложение по-русски. "
-                  "Если проходит: failed_criterion — пустая строка. analog — компания с такой моделью и оценкой порядка "
-                  "$300 млн+ (раунд, оценка в прессе) с паспортом источника.")
+                  "criteria — по одному элементу на каждый id из списка, в том же порядке: passed — выполняется ли; "
+                  "note — одно предложение по-русски почему; confidence — насколько уверен; source_url и method — "
+                  "на чём основан ответ. analog — самая крупная известная компания с такой же моделью (может быть не компания-пример) с оценкой порядка $300 млн+ (раунд, "
+                  "оценка в прессе, выручка × мультипликатор) с паспортом источника; если такой нет — name пустой.")
         r = ask_fn(prompt, FILTER_SCHEMA, "filter", m["id"])
         if r:
             r["analog"] = enforce_url(r["analog"], _urls(sources))
+            r["criteria"] = [enforce_url(c, _urls(sources)) for c in r["criteria"]]
+            r.update(judge_criteria(r["criteria"], cfg["filter_criteria"]))
         return r
 
     r = cached("filter", m["id"], go)
@@ -131,7 +156,9 @@ def run_score(m, cfg, ask_fn, search_fn):
                   f"и получит первую оплату. Рынок — вне СНГ.\n\n{model_brief(m)}\n\n"
                   f"Критерии (score 1–5, 5 — лучше для первой оплаты; rationale — одно предложение):\n{crit}\n\n"
                   f"{SOURCES_RULE}{format_sources(sources)}\n\n"
-                  "summary — суть модели одной строкой; payment — как платят; test_plan — 2–3 действия на первые 2 недели; "
+                  "summary — суть модели одной строкой; payment — как платят; revenue_format — формат выручки; "
+                  "failure_point — где именно тест скорее всего сломается (один конкретный шаг: найти клиентов, "
+                  "собрать продукт, получить доверие, удержать и т. п.) и почему, одно предложение; test_plan — 2–3 действия на первые 2 недели; "
                   "test_cost — стоимость теста в $ диапазоном; test_weeks — недель до первой оплаты. Всё по-русски.")
         r = ask_fn(prompt, score_schema(cfg["llm_criteria"].keys()), "score", m["id"])
         if r:

@@ -1,0 +1,47 @@
+{
+  "results": [
+    {
+      "claim_index": 0,
+      "status": "подтверждено",
+      "evidence": "Рыночное насыщение создает значительные трудности для новых компаний, так как рынок перестает поддерживать дополнительный рост из-за высокой конкуренции.",
+      "source_url": "https://www.marketingadvisor.org/issues-with-market-saturation-understanding-the-challenges-and-opportunities/",
+      "date": "2026-10-13",
+      "method": "первоисточник",
+      "confidence": "высокая"
+    },
+    {
+      "claim_index": 1,
+      "status": "нет источника",
+      "evidence": "В предоставленных источниках отсутствует информация о том, что отсутствие отзывов на Gartner Peer Insights делает невозможным быстрый цикл продаж.",
+      "source_url": "",
+      "method": "суждение модели",
+      "confidence": "низкая",
+      "date": "",
+      "url_rejected": ""
+    },
+    {
+      "claim_index": 2,
+      "status": "подтверждено",
+      "evidence": "Для успешного выхода на рынок B2B SaaS компаниям критически важно выбрать конкретный сценарий использования, основанный на частоте рабочих процессов и оценке результатов.",
+      "source_url": "https://www.codebridge.tech/articles/how-to-choose-the-first-ai-use-case-for-a-b2b-saas-company",
+      "date": "2026-07-13",
+      "method": "первоисточник",
+      "confidence": "высокая"
+    }
+  ],
+  "_provider": "gemini:gemini-3.1-flash-lite",
+  "input": [
+    {
+      "claim": "Рынок перенасыщен устоявшимися конкурентами, такими как HubSpot и Fin, что затрудняет привлечение первых клиентов для нового игрока.",
+      "source_url": "https://www.g2.com/products/capacity-2026-08-21/competitors/alternatives"
+    },
+    {
+      "claim": "Отсутствие репутации и верифицированных отзывов на платформах вроде Gartner Peer Insights делает невозможным быстрый цикл продаж B2B-клиентам.",
+      "source_url": "https://www.gartner.com/reviews/product/capacity-platform/alternatives"
+    },
+    {
+      "claim": "Платформы узко специализированы, и попытка выйти на рынок без доказанных кейсов использования для конкретных рабочих процессов обречена на провал.",
+      "source_url": "https://agentic.ai/best/agentic-ai-platforms"
+    }
+  ]
+}

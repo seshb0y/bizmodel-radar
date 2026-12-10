@@ -1,0 +1,62 @@
+{
+  "claims": [
+    {
+      "claim": "Высокая концентрация рынка облачных услуг и доминирование гигантов создают значительные барьеры для входа новых игроков.",
+      "severity": 5,
+      "source_url": "https://www.oecd.org/en/publications/competition-in-the-provision-of-cloud-computing-services_595859c5-en.html",
+      "date": "",
+      "method": "первоисточник",
+      "confidence": "высокая"
+    },
+    {
+      "claim": "Фармацевтическая индустрия требует глубокой доменной экспертизы, которую Veeva нарабатывала с 2007 года, что делает конкуренцию с ними для новичка практически невозможной за 3 месяца.",
+      "severity": 5,
+      "source_url": "https://www.latterly.org/veeva-competitors/",
+      "date": "2026",
+      "method": "первоисточник",
+      "confidence": "высокая"
+    },
+    {
+      "claim": "Технические барьеры для переключения клиентов между облачными системами и проблемы интероперабельности затрудняют привлечение пользователей от существующих вендоров.",
+      "severity": 4,
+      "source_url": "http://www.lawgratis.com/blog-detail/cloud-provider-consolidation-and-systemic-competition-risk-assessment",
+      "date": "2026-09-30",
+      "method": "первоисточник",
+      "confidence": "высокая"
+    },
+    {
+      "claim": "Стоимость привлечения клиентов (CAC) в B2B SaaS крайне высока, и компании тратят в 5-10 раз больше на привлечение, чем на удержание, что требует огромного бюджета для старта.",
+      "severity": 4,
+      "source_url": "https://corpify.org/blog/customer-acquisition-cost-by-industry-2026-benchmarks",
+      "date": "2026-08-04",
+      "method": "первоисточник",
+      "confidence": "высокая"
+    },
+    {
+      "claim": "Рынок перенасыщен альтернативами Veeva, включая крупных игроков вроде Salesforce и специализированные системы, что требует длительного цикла продаж, не укладывающегося в 3 месяца.",
+      "severity": 5,
+      "source_url": "https://www.g2.com/products/veeva-crm/competitors/alternatives",
+      "date": "2026-12",
+      "method": "первоисточник",
+      "confidence": "высокая"
+    },
+    {
+      "claim": "Цикл принятия решений в фармацевтическом секторе из-за жесткого регулирования и необходимости валидации ПО обычно длится от 6 до 18 месяцев.",
+      "severity": 5,
+      "source_url": "",
+      "date": "",
+      "method": "суждение модели",
+      "confidence": "низкая",
+      "url_rejected": ""
+    },
+    {
+      "claim": "Интенсификация конкуренции и фокус на AI-first моделях требуют от нового игрока значительных инвестиций в разработку, которые невозможно окупить или монетизировать за первый квартал.",
+      "severity": 4,
+      "source_url": "https://www.deloitte.com/us/en/insights/industry/technology/technology-media-telecom-outlooks/software-industry-outlook.html",
+      "date": "2026",
+      "method": "первоисточник",
+      "confidence": "средняя"
+    }
+  ],
+  "_provider": "gemini:gemini-3.1-flash-lite"
+}

@@ -1,0 +1,63 @@
+{
+  "claims": [
+    {
+      "claim": "Высокая стоимость привлечения корпоративных клиентов (CAC) в B2B SaaS делает невозможным получение первой оплаты за 3 месяца при запуске с нуля.",
+      "severity": 5,
+      "source_url": "https://corpify.org/blog/customer-acquisition-cost-by-industry-2026-benchmarks",
+      "date": "2026-08-04",
+      "method": "расчёт",
+      "confidence": "высокая"
+    },
+    {
+      "claim": "Наличие устоявшихся конкурентов, таких как Rev, Everlaw и Relativity, создает высокие барьеры для входа новых игроков на рынок.",
+      "severity": 4,
+      "source_url": "https://www.g2.com/products/legora/competitors/alternatives",
+      "date": "2026-12-01",
+      "method": "первоисточник",
+      "confidence": "высокая"
+    },
+    {
+      "claim": "Регуляторные риски и антимонопольные требования к AI-платформам в США замедляют цикл продаж корпоративным клиентам.",
+      "severity": 4,
+      "source_url": "https://www.lawgratis.com/blog-detail/competition-law-and-ai-native-market-dominance-assessment",
+      "date": "2026-09-22",
+      "method": "суждение модели",
+      "confidence": "средняя"
+    },
+    {
+      "claim": "Корпоративные клиенты требуют глубокой интеграции с существующими системами, что невозможно реализовать за 3 месяца с нуля.",
+      "severity": 5,
+      "source_url": "",
+      "date": "",
+      "method": "суждение модели",
+      "confidence": "низкая",
+      "url_rejected": ""
+    },
+    {
+      "claim": "Рынок AI-native решений характеризуется высокой концентрацией и системной нестабильностью, что отпугивает новых корпоративных заказчиков.",
+      "severity": 3,
+      "source_url": "https://smartmindai.org/ai-market-risks/",
+      "date": "2026-11-10",
+      "method": "суждение модели",
+      "confidence": "средняя"
+    },
+    {
+      "claim": "Длительный цикл принятия решений в Enterprise-сегменте США обычно превышает 3 месяца, что исключает получение оплаты в этот срок.",
+      "severity": 5,
+      "source_url": "",
+      "date": "",
+      "method": "суждение модели",
+      "confidence": "низкая",
+      "url_rejected": ""
+    },
+    {
+      "claim": "Необходимость прохождения сложных процедур безопасности и комплаенса в крупных компаниях делает невозможным быстрый старт продаж.",
+      "severity": 4,
+      "source_url": "https://www.legalfly.com/post/legora-alternatives",
+      "date": "2026-01-01",
+      "method": "суждение модели",
+      "confidence": "средняя"
+    }
+  ],
+  "_provider": "gemini:gemini-3.1-flash-lite"
+}

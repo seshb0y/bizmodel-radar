@@ -5,6 +5,7 @@ import sys
 from dotenv import load_dotenv
 
 from pipeline import common
+from pipeline.discover import discover
 from pipeline.evaluate import safe_evaluate
 from pipeline.llm import ask, make_providers
 from pipeline.render import render
@@ -17,21 +18,32 @@ def main():
     if missing:
         sys.exit(f"Нет ключей в .env: {', '.join(missing)}. Скопируйте .env.example в .env и заполните.")
     cfg = common.load_yaml(common.ROOT / "config.yaml")
-    models = common.load_yaml(common.ROOT / "data" / "models.yaml")
     providers = make_providers(cfg)
 
     def ask_fn(prompt, schema, stage, item_id):
         return ask(prompt, schema, providers, cfg["retry_delays"], stage, item_id)
 
     def search_fn(queries, stage, item_id):
-        return search(queries, cfg["search"]["results"], stage, item_id)
+        n = cfg["discover"]["results"] if stage == "discover" else cfg["search"]["results"]
+        return search(queries, n, stage, item_id)
+
+    dropped = []
+    if "--manual" in sys.argv:  # запасной путь: ручной список, если поиск недоступен
+        models = common.load_yaml(common.ROOT / "data" / "models.yaml")
+    else:
+        print("Ищу кандидатов в интернете...", flush=True)
+        found = discover(cfg, ask_fn, search_fn)
+        if not found:
+            sys.exit("Поиск не дал кандидатов (нет сети или LLM недоступна). Запасной путь: python run.py --manual")
+        models, dropped = found["candidates"], found["dropped"]
+        print(f"Найдено {len(models)}, отброшено при поиске {len(found['dropped'])} (дубли, СНГ, без ссылки).")
 
     common.log("run_start", models=len(models), providers=[p["model"] for p in cfg["providers"]])
     results = []
     for i, m in enumerate(models, 1):
         print(f"[{i}/{len(models)}] {m['name']}...", flush=True)
         results.append(safe_evaluate(m, cfg, ask_fn, search_fn))
-    path = render(results, cfg)
+    path = render(results, cfg, dropped)
     counts = {s: sum(r["status"] == s for r in results) for s in ("scored", "rejected", "unverified")}
     common.log("run_end", **counts)
     print(f"Всего {len(models)}: оценено {counts['scored']}, отсеяно {counts['rejected']}, "

@@ -67,3 +67,16 @@ def test_search_error_log_scrubbed(tmp_env, monkeypatch):
     search.search(["q"], 5, "critic", "m1", text_fn=boom)
     err = [e for e in read_log(tmp_env) if e["event"] == "search_error"][0]["error"]
     assert "supersecretvalue99" not in err and "abc123" not in err
+
+
+def test_retry_once_after_empty_error(tmp_env):
+    calls = []
+
+    def flaky(q, n):
+        calls.append(q)
+        if len(calls) == 1:
+            raise RuntimeError("No results found.")
+        return [{"href": "https://ok.com", "title": "t", "body": "b"}]
+
+    out = search.search(["q"], 5, "discover", "all", text_fn=flaky, sleep=lambda s: None)
+    assert calls == ["q", "q"] and [s["url"] for s in out] == ["https://ok.com"]
