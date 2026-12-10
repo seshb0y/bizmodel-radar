@@ -6,7 +6,7 @@
 
 ## Результат последнего прогона (10.12.2026)
 
-Откройте [`result/report.html`](result/report.html) в браузере, ничего устанавливать не нужно.
+**Отчёт: https://seshb0y.github.io/bizmodel-radar/** (или локально [`result/report.html`](result/report.html)).
 Скринкаст с титрами (2:02): [`screencast.mp4`](screencast.mp4).
 
 - **30 моделей** система нашла сама по 20 поисковым запросам (США, Европа, Индия, Латинская Америка,
