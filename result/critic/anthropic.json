@@ -1,0 +1,62 @@
+{
+  "claims": [
+    {
+      "claim": "Контроль над критически важными вычислительными ресурсами и чипами создает непреодолимый барьер для входа новых игроков на рынок ИИ.",
+      "severity": 5,
+      "source_url": "https://www.oecd.org/en/publications/competition-in-artificial-intelligence-infrastructure_623d1874-en.html",
+      "date": "",
+      "method": "первоисточник",
+      "confidence": "высокая"
+    },
+    {
+      "claim": "Крупные компании удерживают монополию на огромные массивы данных, необходимых для обучения моделей, что делает невозможным конкуренцию для стартапа с нуля.",
+      "severity": 5,
+      "source_url": "https://www.mercatus.org/research/working-papers/data-really-barrier-entry-rethinking-competition-regulation-generative-ai",
+      "date": "2025-03-31",
+      "method": "первоисточник",
+      "confidence": "высокая"
+    },
+    {
+      "claim": "Рынок ИИ характеризуется скрытыми рисками конкуренции, где доминирующие игроки контролируют входные ресурсы, подавляя любые попытки новых компаний привлечь клиентов.",
+      "severity": 4,
+      "source_url": "https://thedocs.worldbank.org/en/doc/0ca2bca6f3a6ee0c91a10296a4bc3624-0050062026/original/Competition-in-AI-Markets.pdf",
+      "date": "",
+      "method": "первоисточник",
+      "confidence": "высокая"
+    },
+    {
+      "claim": "Появление новых типов «привратников» (gatekeepers) в секторе ИИ ограничивает возможности для монетизации независимых моделей в первые месяцы работы.",
+      "severity": 4,
+      "source_url": "https://www.sciencedirect.com/science/article/pii/S0167718725000013",
+      "date": "2025-12-01",
+      "method": "первоисточник",
+      "confidence": "высокая"
+    },
+    {
+      "claim": "Сложность разработки и развертывания ИИ-систем требует длительного цикла подготовки данных и обучения, что физически не позволяет выйти на доход за 3 месяца.",
+      "severity": 5,
+      "source_url": "https://www.intuz.com/blog/customer-churn-prediction/",
+      "date": "2026-12-01",
+      "method": "первоисточник",
+      "confidence": "высокая"
+    },
+    {
+      "claim": "Отсутствие у нового игрока узнаваемого бренда и доверия со стороны корпоративных клиентов в США делает невозможным подписание контрактов в столь сжатые сроки.",
+      "severity": 3,
+      "source_url": "",
+      "date": "",
+      "method": "суждение модели",
+      "confidence": "низкая",
+      "url_rejected": ""
+    },
+    {
+      "claim": "Высокие затраты на облачную инфраструктуру при отсутствии входящего потока оплат приведут к исчерпанию бюджета стартапа до получения первой прибыли.",
+      "severity": 4,
+      "source_url": "https://www.oecd.org/en/publications/artificial-intelligence-markets_d531d73f-en/full-report.html",
+      "date": "",
+      "method": "суждение модели",
+      "confidence": "средняя"
+    }
+  ],
+  "_provider": "gemini:gemini-3.1-flash-lite"
+}

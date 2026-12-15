@@ -2,45 +2,45 @@
   "results": [
     {
       "claim_index": 0,
-      "status": "нет источника",
-      "evidence": "Указанный источник https://researchintelo.com/report/ai-enabled-municipal-permitting-platform-software-market отсутствует в предоставленном списке литературы.",
-      "source_url": "",
-      "method": "суждение модели",
-      "confidence": "низкая",
-      "date": "",
-      "url_rejected": ""
+      "status": "подтверждено",
+      "evidence": "Строительная отрасль характеризуется высокой степенью фрагментации, что создает значительные барьеры для интеграции процессов и генерации ценности.",
+      "source_url": "https://www.researchgate.net/publication/265376388_Impact_of_Fragmentation_Issue_in_Construction_Industry_An_Overview",
+      "method": "первоисточник",
+      "confidence": "высокая",
+      "date": ""
     },
     {
       "claim_index": 1,
       "status": "подтверждено",
-      "evidence": "Стартапы, выходящие на рынок государственных закупок, сталкиваются с необходимостью преодоления бюрократических барьеров, соблюдения строгих регуляторных требований и длительного процесса формирования доверия.",
-      "source_url": "https://fastercapital.com/content/Government-Procurement-Services-Unlocking-Opportunities--How-Startups-Can-Navigate-Government-Procurement.html",
-      "method": "суждение модели",
+      "evidence": "Использование ИИ в строительстве влечет за собой новые юридические риски и вопросы ответственности, требующие тщательного распределения рисков в контрактах.",
+      "source_url": "https://www.legal500.com/intelligence/united-states/real-estate-and-construction/addressing-the-ai-liability-gap-in-construction-contracts",
+      "method": "первоисточник",
       "confidence": "высокая",
       "date": ""
     },
     {
       "claim_index": 2,
-      "status": "подтверждено",
-      "evidence": "Интеграция в муниципальные системы требует системного подхода и преодоления значительных операционных сложностей, что делает невозможным быструю реализацию проектов без учета длительных циклов внедрения.",
-      "source_url": "https://link.springer.com/article/10.1007/s44243-025-00056-3",
-      "method": "суждение модели",
-      "confidence": "средняя",
+      "status": "противоречие",
+      "evidence": "Типичные циклы B2B-продаж в недвижимости варьируются от 21 до 180+ дней в зависимости от сегмента (SMB, mid-market или enterprise).",
+      "conflict_value": "Сделки в сегменте SMB могут закрываться за 21-45 дней, что опровергает невозможность получения оплаты в течение 90 дней для всех сделок.",
+      "source_url": "https://preclose.ai/benchmarks/sales-cycle-length-b2b",
+      "method": "нужен человек",
+      "confidence": "низкая",
       "date": ""
     }
   ],
   "_provider": "gemini:gemini-3.1-flash-lite",
   "input": [
     {
-      "claim": "Рынок перенасыщен конкуренцией со стороны устоявшихся govtech-игроков с широким портфелем решений, что затрудняет вход для новых AI-стартапов.",
-      "source_url": "https://researchintelo.com/report/ai-enabled-municipal-permitting-platform-software-market"
+      "claim": "Рынок разрешительной документации остается крайне фрагментированным, что требует огромных затрат времени на интеграцию с каждой отдельной юрисдикцией, делая быстрый запуск невозможным.",
+      "source_url": "https://worldmetrics.org/ai-permitting-industry-statistics/"
     },
     {
-      "claim": "Для стартапа с нуля критически не хватает времени на выстраивание доверия и прохождение комплаенс-процедур, требуемых крупными девелоперами.",
-      "source_url": ""
+      "claim": "Высокие юридические риски и ответственность за ошибки ИИ в строительной документации заставляют девелоперов избегать новых решений без длительного периода проверки.",
+      "source_url": "https://rbj.net/2025/10/13/ai-commercial-real-estate-risks-rewards/"
     },
     {
-      "claim": "Сложность интеграции с разрозненными муниципальными системами разрешений требует значительных временных затрат на разработку, несовместимых с трехмесячным циклом до первой оплаты.",
+      "claim": "Длинный цикл принятия решений в B2B-сегменте недвижимости в США не позволяет закрыть сделку и получить оплату в течение первых 90 дней с нуля.",
       "source_url": ""
     }
   ]

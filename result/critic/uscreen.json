@@ -1,0 +1,54 @@
+{
+  "claims": [
+    {
+      "claim": "Рынок перенасыщен устоявшимися конкурентами, такими как Uscreen, Vimeo, Muvi One и Kajabi, что затрудняет привлечение первых клиентов.",
+      "severity": 5,
+      "source_url": "https://www.g2.com/products/uscreen/competitors/alternatives",
+      "date": "Jun 9, 2026",
+      "method": "первоисточник",
+      "confidence": "высокая"
+    },
+    {
+      "claim": "Высокий уровень оттока (churn rate) на платформах подписки требует сложной стратегии удержания, которую невозможно выстроить с нуля за 3 месяца.",
+      "severity": 4,
+      "source_url": "https://www.highlife.media/blog/average-churn-rate-for-creator-subscription-platforms.html",
+      "date": "Sep 6, 2026",
+      "method": "первоисточник",
+      "confidence": "высокая"
+    },
+    {
+      "claim": "Для выхода на рынок США требуется создание уникального стека функций, так как авторы уже выбирают из 10+ топовых инструментов с проверенной репутацией.",
+      "severity": 4,
+      "source_url": "https://creatoreconomytools.com/best-tools/monetization",
+      "date": "",
+      "method": "суждение модели",
+      "confidence": "средняя"
+    },
+    {
+      "claim": "Отсутствие доверия к новому игроку в сфере выплат авторам делает невозможным получение первой оплаты в короткий срок, так как надежность выплат является критическим фактором.",
+      "severity": 5,
+      "source_url": "https://www.passes.com/blog/posts/best-creator-subscription-platforms",
+      "date": "Feb 19, 2026",
+      "method": "суждение модели",
+      "confidence": "средняя"
+    },
+    {
+      "claim": "Стоимость привлечения клиента (CAC) в США крайне высока из-за агрессивного маркетинга существующих платформ, что делает нерентабельным быстрый старт без огромного бюджета.",
+      "severity": 4,
+      "source_url": "",
+      "date": "",
+      "method": "суждение модели",
+      "confidence": "низкая",
+      "url_rejected": ""
+    },
+    {
+      "claim": "Авторы контента в 2026 году ориентируются на бенчмарки доходности, которые у новых платформ отсутствуют, что лишает их аргументов для привлечения пользователей.",
+      "severity": 3,
+      "source_url": "https://creaticalc.com/creator-economy-benchmarks",
+      "date": "Nov 21, 2026",
+      "method": "первоисточник",
+      "confidence": "средняя"
+    }
+  ],
+  "_provider": "gemini:gemini-3.1-flash-lite"
+}

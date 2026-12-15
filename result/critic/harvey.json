@@ -1,0 +1,54 @@
+{
+  "claims": [
+    {
+      "claim": "Рынок перенасыщен конкурентами, такими как Harvey, CoCounsel и Lexis+ AI, что затрудняет привлечение новых клиентов для стартапа без имени.",
+      "severity": 5,
+      "source_url": "https://www.g2.com/products/harvey-ai/competitors/alternatives",
+      "date": "2026-12-01",
+      "method": "первоисточник",
+      "confidence": "высокая"
+    },
+    {
+      "claim": "Юридические фирмы проявляют осторожность из-за опасений формирования «пузыря ИИ», что заставляет их пересматривать инвестиции и замедлять принятие новых решений.",
+      "severity": 4,
+      "source_url": "https://www.thomsonreuters.com/en/institute/articles/legal-market-report-2026-analysis-ai-bubble",
+      "date": "2026-01-14",
+      "method": "первоисточник",
+      "confidence": "высокая"
+    },
+    {
+      "claim": "Высокие этические и юридические риски использования генеративного ИИ требуют длительного процесса проверки (due diligence) со стороны юридических фирм, что исключает быстрые продажи.",
+      "severity": 5,
+      "source_url": "https://pro.bloomberglaw.com/insights/technology/what-are-the-risks-of-ai-in-law-firms/",
+      "date": "2024-05-23",
+      "method": "первоисточник",
+      "confidence": "высокая"
+    },
+    {
+      "claim": "Антимонопольные риски, связанные с использованием агентного ИИ, создают дополнительные барьеры для внедрения новых технологий в консервативной юридической среде.",
+      "severity": 3,
+      "source_url": "https://www.linklaters.com/insights/blogs/linkingcompetition/2026/april/agentic-ai",
+      "date": "2026-04-29",
+      "method": "первоисточник",
+      "confidence": "средняя"
+    },
+    {
+      "claim": "Отсутствие у нового игрока верифицированных отзывов и репутации на платформах вроде Gartner делает невозможным прохождение тендерных процедур крупных фирм за 3 месяца.",
+      "severity": 4,
+      "source_url": "https://www.gartner.com/reviews/product/harvey/alternatives",
+      "date": "",
+      "method": "суждение модели",
+      "confidence": "высокая"
+    },
+    {
+      "claim": "Длинный цикл B2B-продаж в юридическом секторе США, включающий согласование безопасности данных и комплаенса, физически не укладывается в трехмесячный период с нуля.",
+      "severity": 5,
+      "source_url": "",
+      "date": "",
+      "method": "суждение модели",
+      "confidence": "низкая",
+      "url_rejected": ""
+    }
+  ],
+  "_provider": "gemini:gemini-3.1-flash-lite"
+}

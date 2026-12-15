@@ -1,0 +1,63 @@
+{
+  "claims": [
+    {
+      "claim": "Рынок перенасыщен сильными конкурентами, такими как Anthropic, Google DeepMind и Mistral AI, что затрудняет привлечение первых платящих клиентов для нового игрока.",
+      "severity": 5,
+      "source_url": "https://startupbootedfinancial.com/openai-competitors/",
+      "date": "2026-08-29",
+      "method": "первоисточник",
+      "confidence": "высокая"
+    },
+    {
+      "claim": "Крупные игроки контролируют критически важные ресурсы, такие как вычислительные мощности и передовые чипы, создавая непреодолимый барьер для входа новых компаний.",
+      "severity": 5,
+      "source_url": "https://www.oecd.org/en/publications/competition-in-artificial-intelligence-infrastructure_623d1874-en.html",
+      "date": "",
+      "method": "первоисточник",
+      "confidence": "высокая"
+    },
+    {
+      "claim": "Доминирующие компании используют контроль над огромными массивами данных для обучения моделей, что блокирует возможности для инноваций и конкуренции со стороны стартапов.",
+      "severity": 4,
+      "source_url": "https://www.mercatus.org/research/working-papers/data-really-barrier-entry-rethinking-competition-regulation-generative-ai",
+      "date": "2025-03-31",
+      "method": "первоисточник",
+      "confidence": "высокая"
+    },
+    {
+      "claim": "Рынок AI-приложений не является по-настоящему состязательным, так как конкуренция смещена в сторону контроля над входными данными и инфраструктурой, а не пользовательского опыта.",
+      "severity": 4,
+      "source_url": "https://thedocs.worldbank.org/en/doc/0ca2bca6f3a6ee0c91a10296a4bc3624-0050062026/original/Competition-in-AI-Markets.pdf",
+      "date": "",
+      "method": "первоисточник",
+      "confidence": "средняя"
+    },
+    {
+      "claim": "Отсутствие у нового стартапа узнаваемого бренда и доверия со стороны корпоративного сектора в США делает невозможным получение оплат в течение первых 90 дней.",
+      "severity": 5,
+      "source_url": "",
+      "date": "",
+      "method": "суждение модели",
+      "confidence": "низкая",
+      "url_rejected": ""
+    },
+    {
+      "claim": "Высокие затраты на привлечение клиентов (CAC) в условиях агрессивного маркетинга со стороны гигантов индустрии приведут к исчерпанию бюджета до момента первой продажи.",
+      "severity": 4,
+      "source_url": "",
+      "date": "",
+      "method": "суждение модели",
+      "confidence": "низкая",
+      "url_rejected": ""
+    },
+    {
+      "claim": "Сложность интеграции AI-решений в существующие CRM-системы требует длительного цикла продаж, который физически не укладывается в трехмесячный срок.",
+      "severity": 3,
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12705654/",
+      "date": "",
+      "method": "суждение модели",
+      "confidence": "средняя"
+    }
+  ],
+  "_provider": "gemini:gemini-3.1-flash-lite"
+}

@@ -1,0 +1,48 @@
+{
+  "results": [
+    {
+      "claim_index": 0,
+      "status": "нет источника",
+      "evidence": "Указанный источник https://www.scoutzos.com/blog/ai-native-property-management-2026 не был предоставлен в списке доступных данных для проверки.",
+      "source_url": "",
+      "method": "суждение модели",
+      "confidence": "низкая",
+      "date": "",
+      "url_rejected": ""
+    },
+    {
+      "claim_index": 1,
+      "status": "опровергнуто",
+      "evidence": "Согласно данным для B2B сектора в Великобритании, циклы сделок для малого бизнеса (SMB) составляют от 21 до 45 дней, что позволяет получить оплату в течение первых 3 месяцев.",
+      "source_url": "https://preclose.ai/benchmarks/sales-cycle-length-b2b",
+      "date": "Apr 20, 2026",
+      "method": "расчёт",
+      "confidence": "высокая"
+    },
+    {
+      "claim_index": 2,
+      "status": "нет источника",
+      "evidence": "Указанный источник https://b2bnotes.com/blog/the-ai-churn-wave-why-ai-native-saas-is-retaining-customers-at-half-the-rate-of-traditional-b2b-and-the-upmarket-playbook-that-fixes-it не был предоставлен в списке доступных данных для проверки.",
+      "source_url": "",
+      "method": "суждение модели",
+      "confidence": "низкая",
+      "date": "",
+      "url_rejected": ""
+    }
+  ],
+  "_provider": "gemini:gemini-3.1-flash-lite",
+  "input": [
+    {
+      "claim": "Рынок PropTech в 2026 году консолидируется вокруг крупных игроков, что делает практически невозможным выход на рынок для новых стартапов без глубокой интеграции и накопленных данных.",
+      "source_url": "https://www.scoutzos.com/blog/ai-native-property-management-2026"
+    },
+    {
+      "claim": "Длительный цикл принятия решений в B2B секторе недвижимости Великобритании делает нереалистичным получение первой оплаты в течение первых 3 месяцев с нуля.",
+      "source_url": ""
+    },
+    {
+      "claim": "AI-native SaaS продукты в 2026 году демонстрируют крайне низкий уровень удержания клиентов (48% NRR) по сравнению с традиционным B2B, что затрудняет быстрый выход на окупаемость.",
+      "source_url": "https://b2bnotes.com/blog/the-ai-churn-wave-why-ai-native-saas-is-retaining-customers-at-half-the-rate-of-traditional-b2b-and-the-upmarket-playbook-that-fixes-it"
+    }
+  ]
+}
