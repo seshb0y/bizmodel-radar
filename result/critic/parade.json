@@ -1,0 +1,54 @@
+{
+  "claims": [
+    {
+      "claim": "Высокая конкуренция на рынке маркетинговых платформ для креаторов затрудняет быстрый захват доли рынка новым игроком.",
+      "severity": 4,
+      "source_url": "https://www.researchandmarkets.com/reports/6215223/creator-marketing-platform-market-report",
+      "date": "2026-02-07",
+      "method": "первоисточник",
+      "confidence": "высокая"
+    },
+    {
+      "claim": "Креаторы и бренды сильно зависят от алгоритмов социальных сетей, что создает нестабильность для сторонних маркетинговых платформ.",
+      "severity": 5,
+      "source_url": "https://compoundingpost.com/posts/creator-economy-monetization-stability-risks-2026",
+      "date": "2026-11-01",
+      "method": "первоисточник",
+      "confidence": "высокая"
+    },
+    {
+      "claim": "Риски блокировки (lock-in) и жесткие условия платформ-гигантов ограничивают возможности новых сервисов по доступу к данным и монетизации.",
+      "severity": 5,
+      "source_url": "https://www.lawgratis.com/blog-detail/creator-monetisation-platform-lock-in-risks",
+      "date": "2026-10-01",
+      "method": "первоисточник",
+      "confidence": "высокая"
+    },
+    {
+      "claim": "Волатильность доходов в экономике креаторов заставляет бренды с осторожностью подходить к новым долгосрочным подпискам.",
+      "severity": 4,
+      "source_url": "https://www.grandviewresearch.com/industry-analysis/creator-economy-market-report",
+      "date": "",
+      "method": "суждение модели",
+      "confidence": "средняя"
+    },
+    {
+      "claim": "Отсутствие у нового игрока накопленной базы данных и репутации делает невозможным прохождение длинных циклов B2B-продаж за 3 месяца.",
+      "severity": 5,
+      "source_url": "",
+      "date": "",
+      "method": "суждение модели",
+      "confidence": "низкая",
+      "url_rejected": ""
+    },
+    {
+      "claim": "Необходимость интеграции с существующими экосистемами платформ требует времени, превышающего трехмесячный период запуска.",
+      "severity": 4,
+      "source_url": "https://thecreatoreconomy.com/post/the-state-of-the-creator-economy-2026",
+      "date": "2026-02-07",
+      "method": "суждение модели",
+      "confidence": "средняя"
+    }
+  ],
+  "_provider": "gemini:gemini-3.1-flash-lite"
+}

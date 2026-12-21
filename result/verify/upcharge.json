@@ -1,0 +1,49 @@
+{
+  "results": [
+    {
+      "claim_index": 0,
+      "status": "нет источника",
+      "evidence": "Нет подтверждающих данных о снижении спроса на сторонние приложения для надбавок.",
+      "source_url": "",
+      "method": "суждение модели",
+      "confidence": "низкая",
+      "date": "",
+      "url_rejected": ""
+    },
+    {
+      "claim_index": 1,
+      "status": "нет источника",
+      "evidence": "Нет подтверждающих данных о критике альтернатив UpCharge за высокую цену и сложную настройку.",
+      "source_url": "",
+      "method": "суждение модели",
+      "confidence": "низкая",
+      "date": "",
+      "url_rejected": ""
+    },
+    {
+      "claim_index": 2,
+      "status": "нет источника",
+      "evidence": "Нет подтверждающих данных о среднем CAC для Shopify‑приложений в несколько сотен долларов и его влиянии на экономическую целесообразность привлечения магазинов за 3 месяца.",
+      "source_url": "",
+      "method": "суждение модели",
+      "confidence": "низкая",
+      "date": "",
+      "url_rejected": ""
+    }
+  ],
+  "_provider": "groq:openai/gpt-oss-120b",
+  "input": [
+    {
+      "claim": "Shopify уже предоставляет встроенные инструменты для локализации цен и расчёта пошлин через Shopify Markets, поэтому спрос на стороннее приложение для надбавок снижается",
+      "source_url": "https://shopify.dev/docs/apps/build/markets"
+    },
+    {
+      "claim": "Альтернативы UpCharge (см. обзор) критикуются за высокую цену и сложную настройку, что делает продавцов скептичными к добавлению ещё одного платного приложения",
+      "source_url": "https://fixmystore.com/shopify-apps/alternatives/upcharge-fees-addons-surcharge"
+    },
+    {
+      "claim": "Средний CAC для Shopify‑приложений по отрасли высок (от нескольких сотен долларов), что делает привлечение достаточного количества магазинов за 3 месяца экономически нецелесообразным",
+      "source_url": "https://www.shopify.com/blog/customer-acquisition-cost-by-industry"
+    }
+  ]
+}

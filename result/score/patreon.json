@@ -1,0 +1,48 @@
+{
+  "summary": "Платформа, позволяющая креаторам получать регулярные доходы от подписок и донатов, беря комиссию с платежей.",
+  "payment": "Комиссия с платежей (например, 5‑10% от суммы транзакции)",
+  "revenue_format": "комиссия с операций",
+  "failure_point": "Сложнее всего будет привлечь первых платящих креаторов, так как рынок фрагментирован и требуется убедить их перейти с уже известных платформ.",
+  "scores": {
+    "mvp_speed": {
+      "score": 4,
+      "rationale": "Базовый сервис с Stripe Checkout и профилем креатора можно собрать за 2–3 недели силами 1–2 разработчиков.",
+      "source_url": "https://postion.app/en/blog/creator-subscription-business-guide",
+      "date": "2026-05-16",
+      "method": "первоисточник",
+      "confidence": "высокая"
+    },
+    "channel": {
+      "score": 3,
+      "rationale": "Первых 20 платящих можно найти через целевые сообщества креаторов в Discord и Telegram, как описано в руководствах по привлечению первых клиентов.",
+      "source_url": "https://www.subbly.co/blog/the-subscription-first-guide-to-how-to-get-your-first-customer/",
+      "date": "2026-06-01",
+      "method": "первоисточник",
+      "confidence": "средняя"
+    },
+    "sales_cycle": {
+      "score": 5,
+      "rationale": "Подписка – типичный self‑serve B2C продукт, оплата происходит мгновенно через онлайн‑форму без длительных переговоров.",
+      "source_url": "https://stripe.com/resources/more/how-to-start-a-subscription-business-key-considerations-and-best-practices",
+      "date": "2026-10-15",
+      "method": "первоисточник",
+      "confidence": "высокая"
+    },
+    "niche": {
+      "score": 3,
+      "rationale": "Рынок подписок для креаторов уже насыщен крупными игроками, но фрагментация и рост локальных ниш (например, в Европе) создают возможности.",
+      "source_url": "https://thecreatoreconomy.com/post/the-state-of-the-creator-economy-2026",
+      "date": "2026-02-07",
+      "method": "первоисточник",
+      "confidence": "средняя"
+    }
+  },
+  "test_plan": [
+    "Собрать MVP с Stripe Checkout и базовым профилем креатора (Week 1‑2).",
+    "Провести прямой outreach к 30 микро‑креаторам в нишевых Discord/Telegram‑сообществах и предложить бесплатный пробный период (Week 2‑3).",
+    "Запустить таргетированную рекламную кампанию в Instagram и TikTok с призывом к подписке и собрать первые платежи (Week 3‑4)."
+  ],
+  "test_cost": "$5,000–$8,000",
+  "test_weeks": 4,
+  "_provider": "groq:openai/gpt-oss-120b"
+}

@@ -1,0 +1,54 @@
+{
+  "claims": [
+    {
+      "claim": "Высокий уровень оттока подписчиков (14 % в месяц) делает невозможным собрать достаточное количество платежей за первые три месяца.",
+      "severity": 5,
+      "source_url": "https://www.highlife.media/blog/creator-churn-rate-14-percent-costs.html",
+      "date": "May 6, 2026",
+      "method": "первоисточник",
+      "confidence": "высокая"
+    },
+    {
+      "claim": "Средний месячный отток 5,13 % приводит к потере почти половины пользователей за год, что усложняет достижение первых доходов.",
+      "severity": 4,
+      "source_url": "https://focus-digital.co/average-churn-rate-subscription-services/",
+      "date": "Nov 16, 2026",
+      "method": "первоисточник",
+      "confidence": "высокая"
+    },
+    {
+      "claim": "Стоимость привлечения клиентов в подобных сервисах часто превышает доход от первых подписок, особенно без известного бренда.",
+      "severity": 5,
+      "source_url": "https://www.deloitte.com/us/en/insights/industry/technology/video-streaming-services-churn-rate.html",
+      "date": "Jan 19, 2021",
+      "method": "первоисточник",
+      "confidence": "высокая"
+    },
+    {
+      "claim": "На глобальном рынке уже существует множество альтернатив Patreon, что затрудняет привлечение креаторов и их аудитории.",
+      "severity": 4,
+      "source_url": "https://bloggingwizard.com/patreon-alternatives/",
+      "date": "Feb 12, 2026",
+      "method": "первоисточник",
+      "confidence": "высокая"
+    },
+    {
+      "claim": "Несоответствие обещаний при привлечении и реального опыта платных подписок приводит к оттоку и отказу от оплаты.",
+      "severity": 4,
+      "source_url": "https://www.highlife.media/blog/average-churn-rate-for-creator-subscription-platforms.html",
+      "date": "Sep 6, 2026",
+      "method": "первоисточник",
+      "confidence": "высокая"
+    },
+    {
+      "claim": "Трудности с интеграцией международных платёжных систем могут задержать первые транзакции и снизить вероятность получения оплаты в первые три месяца.",
+      "severity": 3,
+      "source_url": "",
+      "date": "",
+      "method": "суждение модели",
+      "confidence": "низкая",
+      "url_rejected": ""
+    }
+  ],
+  "_provider": "groq:openai/gpt-oss-120b"
+}

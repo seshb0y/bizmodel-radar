@@ -1,0 +1,49 @@
+{
+  "results": [
+    {
+      "claim_index": 0,
+      "status": "нет источника",
+      "evidence": "В предоставленных источниках нет данных, подтверждающих данное утверждение.",
+      "source_url": "",
+      "method": "суждение модели",
+      "confidence": "низкая",
+      "date": "",
+      "url_rejected": ""
+    },
+    {
+      "claim_index": 1,
+      "status": "нет источника",
+      "evidence": "В предоставленных источниках нет данных, подтверждающих данное утверждение.",
+      "source_url": "",
+      "method": "суждение модели",
+      "confidence": "низкая",
+      "date": "",
+      "url_rejected": ""
+    },
+    {
+      "claim_index": 2,
+      "status": "нет источника",
+      "evidence": "В предоставленных источниках нет данных, подтверждающих данное утверждение.",
+      "source_url": "",
+      "method": "суждение модели",
+      "confidence": "низкая",
+      "date": "",
+      "url_rejected": ""
+    }
+  ],
+  "_provider": "groq:openai/gpt-oss-120b",
+  "input": [
+    {
+      "claim": "Высокий уровень оттока подписчиков (14 % в месяц) делает невозможным собрать достаточное количество платежей за первые три месяца.",
+      "source_url": "https://www.highlife.media/blog/creator-churn-rate-14-percent-costs.html"
+    },
+    {
+      "claim": "Стоимость привлечения клиентов в подобных сервисах часто превышает доход от первых подписок, особенно без известного бренда.",
+      "source_url": "https://www.deloitte.com/us/en/insights/industry/technology/video-streaming-services-churn-rate.html"
+    },
+    {
+      "claim": "Средний месячный отток 5,13 % приводит к потере почти половины пользователей за год, что усложняет достижение первых доходов.",
+      "source_url": "https://focus-digital.co/average-churn-rate-subscription-services/"
+    }
+  ]
+}

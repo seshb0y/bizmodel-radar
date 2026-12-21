@@ -1,0 +1,63 @@
+{
+  "claims": [
+    {
+      "claim": "Shopify уже предоставляет встроенные инструменты для локализации цен и расчёта пошлин через Shopify Markets, поэтому спрос на стороннее приложение для надбавок снижается",
+      "severity": 4,
+      "source_url": "https://shopify.dev/docs/apps/build/markets",
+      "method": "первоисточник",
+      "confidence": "высокая",
+      "date": ""
+    },
+    {
+      "claim": "Средний CAC для Shopify‑приложений по отрасли высок (от нескольких сотен долларов), что делает привлечение достаточного количества магазинов за 3 месяца экономически нецелесообразным",
+      "severity": 3,
+      "source_url": "https://www.shopify.com/blog/customer-acquisition-cost-by-industry",
+      "method": "первоисточник",
+      "confidence": "высокая",
+      "date": ""
+    },
+    {
+      "claim": "Бенчмарк 2026 показывает, что типичный churn для SMB‑ориентированных Shopify‑приложений составляет 3‑5 % в месяц, а конверсия пробных пользователей в платных часто ниже 5 %, что затрудняет быстрый рост доходов",
+      "severity": 3,
+      "source_url": "https://taylorsicard.com/blog/shopify-ecosystem-benchmark-report-2026",
+      "method": "первоисточник",
+      "confidence": "высокая",
+      "date": "2026-12-03"
+    },
+    {
+      "claim": "Альтернативы UpCharge (см. обзор) критикуются за высокую цену и сложную настройку, что делает продавцов скептичными к добавлению ещё одного платного приложения",
+      "severity": 4,
+      "source_url": "https://fixmystore.com/shopify-apps/alternatives/upcharge-fees-addons-surcharge",
+      "method": "первоисточник",
+      "confidence": "высокая",
+      "date": ""
+    },
+    {
+      "claim": "Продавцы уже платят за обработку платежей, конверсию валют и расчёт пошлин (Shopify Payments fee, currency conversion fee), поэтому дополнительная подписка воспринимается как лишний расход",
+      "severity": 3,
+      "source_url": "https://help.shopify.com/en/manual/international/pricing/fees",
+      "method": "первоисточник",
+      "confidence": "высокая",
+      "date": ""
+    },
+    {
+      "claim": "Глобальный рынок Shopify‑мерчантов сильно фрагментирован, а выход за пределы СНГ требует локализованных маркетинговых кампаний и поддержки на разных языках, что удлиняет цикл продаж более чем до 3 месяцев",
+      "severity": 2,
+      "source_url": "",
+      "method": "суждение модели",
+      "confidence": "низкая",
+      "date": "",
+      "url_rejected": ""
+    },
+    {
+      "claim": "Интеграция с API Shopify Markets может занять длительное время из‑за процесса проверки и одобрения приложения, что откладывает получение первой оплаты",
+      "severity": 2,
+      "source_url": "",
+      "method": "суждение модели",
+      "confidence": "низкая",
+      "date": "",
+      "url_rejected": ""
+    }
+  ],
+  "_provider": "groq:openai/gpt-oss-120b"
+}

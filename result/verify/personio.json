@@ -1,0 +1,46 @@
+{
+  "results": [
+    {
+      "claim_index": 0,
+      "status": "подтверждено",
+      "evidence": "Рынок HR-технологий в Европе характеризуется высокой конкуренцией, где присутствуют как глобальные корпоративные игроки, так и нишевые платформы и быстрорастущие стартапы.",
+      "source_url": "https://www.imarcgroup.com/europe-human-resource-technology-market",
+      "date": "2026-11-23",
+      "method": "первоисточник",
+      "confidence": "высокая"
+    },
+    {
+      "claim_index": 1,
+      "status": "подтверждено",
+      "evidence": "Затраты на привлечение клиентов в SaaS-индустрии растут, что требует от стартапов разработки стратегий по их снижению для обеспечения финансовой устойчивости.",
+      "source_url": "https://www.linkedin.com/pulse/rising-cost-acquiring-customers-what-saas-startups-do-besikci-yaman-ncslf",
+      "date": "2026-04-28",
+      "method": "первоисточник",
+      "confidence": "высокая"
+    },
+    {
+      "claim_index": 2,
+      "status": "опровергнуто",
+      "evidence": "Медианный цикл продаж в B2B SaaS составляет 84 дня, при этом сделки с небольшим чеком могут закрываться за 14–30 дней, что делает получение оплаты в течение 3 месяцев возможным.",
+      "source_url": "https://leadsnow.ai/how-long-does-a-b2b-saas-sales-cycle-take-2026/",
+      "date": "2026-09-27",
+      "method": "первоисточник",
+      "confidence": "высокая"
+    }
+  ],
+  "_provider": "gemini:gemini-3.1-flash-lite",
+  "input": [
+    {
+      "claim": "Рынок HR-систем в Европе перенасыщен устоявшимися конкурентами, такими как Personio, BambooHR и HiBob, что создает высокий барьер входа для нового игрока.",
+      "source_url": "https://www.gartner.com/reviews/product/personio/alternatives"
+    },
+    {
+      "claim": "Высокая стоимость привлечения клиента (CAC) в Европе требует значительных маркетинговых бюджетов, которые отсутствуют при запуске с нуля.",
+      "source_url": "https://knowledgelib.io/finance/industry-benchmarks/saas-industry-benchmarks-2026/2026"
+    },
+    {
+      "claim": "Цикл продаж в сегменте B2B SaaS для среднего бизнеса требует длительного времени на согласование, что делает получение первой оплаты за 3 месяца практически невозможным.",
+      "source_url": ""
+    }
+  ]
+}

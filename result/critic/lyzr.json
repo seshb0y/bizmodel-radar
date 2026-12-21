@@ -1,0 +1,53 @@
+{
+  "claims": [
+    {
+      "claim": "В США корпоративные закупки ИИ‑решений обычно занимают 4‑6 месяцев, что отодвигает первую оплату за пределы трёх месяцев",
+      "severity": 4,
+      "source_url": "https://www.marktechpost.com/2026/05/19/best-enterprise-level-agentic-ai-platforms-for-2026/",
+      "date": "May 19, 2026",
+      "method": "первоисточник",
+      "confidence": "высокая"
+    },
+    {
+      "claim": "Стоимость полностью кастомных AI‑агентов может превышать $200 000, что выходит за рамки типовых бюджетов пилотных проектов и задерживает утверждение контракта",
+      "severity": 4,
+      "source_url": "https://thecrunch.io/ai-agents-price/",
+      "date": "Jan 17, 2026",
+      "method": "первоисточник",
+      "confidence": "высокая"
+    },
+    {
+      "claim": "Требования к безопасности и соответствию (zero‑trust, мониторинг в реальном времени) требуют длительных аудитов и согласований, добавляя несколько месяцев к процессу подписания",
+      "severity": 3,
+      "source_url": "https://www.obsidiansecurity.com/blog/ai-agent-market-landscape",
+      "date": "Aug 2, 2026",
+      "method": "первоисточник",
+      "confidence": "высокая"
+    },
+    {
+      "claim": "Рекомендованный в отрасли 8‑недельный пилотный запуск, после которого следует оценка результатов и переговоры о полном контракте, уже занимает почти весь трёхмесячный срок",
+      "severity": 3,
+      "source_url": "https://www.domo.com/learn/article/enterprise-ai-agents",
+      "date": "",
+      "method": "первоисточник",
+      "confidence": "высокая"
+    },
+    {
+      "claim": "Анализ данных о внедрении AI‑агентов показывает среднее время до первой оплаченной подписки от 5 до 7 месяцев для новых платформ",
+      "severity": 4,
+      "source_url": "https://planetarylabour.com/articles/enterprise-ai-agents",
+      "date": "Dec 10, 2026",
+      "method": "первоисточник",
+      "confidence": "высокая"
+    },
+    {
+      "claim": "Покупатели часто недооценивают скрытые расходы (интеграция, плата за задачу), что приводит к повторным переговорам и задержкам в получении первой оплаты",
+      "severity": 3,
+      "source_url": "https://www.ema.ai/additional-blogs/addition-blogs/ai-agents-pricing-strategies-models-guide",
+      "date": "Dec 1, 2025",
+      "method": "первоисточник",
+      "confidence": "высокая"
+    }
+  ],
+  "_provider": "groq:openai/gpt-oss-120b"
+}

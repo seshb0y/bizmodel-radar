@@ -1,0 +1,48 @@
+{
+  "summary": "Платформа для создания и управления AI‑агентами, предоставляемая корпоративным клиентам в США",
+  "payment": "подписка",
+  "revenue_format": "подписка",
+  "failure_point": "Сложность привлечения первых корпоративных клиентов, так как требуется убедить их в ценности и безопасности решения",
+  "scores": {
+    "mvp_speed": {
+      "score": 4,
+      "rationale": "Azure Golden Path позволяет собрать базовый MVP за 2–3 недели небольшим командой",
+      "source_url": "https://www.microsoft.com/en-us/startups/blog/the-golden-path-how-startups-can-build-deploy-and-monetize-ai-agents-on-microsoft-azure/",
+      "date": "2026-01-22",
+      "method": "первоисточник",
+      "confidence": "высокая"
+    },
+    "channel": {
+      "score": 3,
+      "rationale": "Первые клиенты можно получить через Azure Marketplace и целевой LinkedIn‑outreach, но требуется активная работа",
+      "source_url": "https://www.microsoft.com/en-us/startups/blog/the-golden-path-how-startups-can-build-deploy-and-monetize-ai-agents-on-microsoft-azure/",
+      "date": "2026-01-22",
+      "method": "первоисточник",
+      "confidence": "средняя"
+    },
+    "sales_cycle": {
+      "score": 2,
+      "rationale": "Корпоративные клиенты в США обычно проводят длительные переговоры и пилотные проекты",
+      "source_url": "https://www.salesforce.com/blog/small-business/agentic-enterprise-and-small-business/",
+      "date": "2026-01-22",
+      "method": "первоисточник",
+      "confidence": "средняя"
+    },
+    "niche": {
+      "score": 3,
+      "rationale": "Рынок AI‑агентов растёт, но небольшая специализация на управлении агентами для конкретных бизнес‑процессов даёт шанс занять нишу",
+      "source_url": "https://cloud.google.com/resources/content/building-ai-agents",
+      "date": "2025-10-07",
+      "method": "первоисточник",
+      "confidence": "средняя"
+    }
+  },
+  "test_plan": [
+    "Собрать базовый MVP за 3 недели командой из 1‑2 инженеров",
+    "Запустить бесплатный пилот с 5 целевыми компаниями через LinkedIn‑outreach и Azure Marketplace",
+    "Собрать обратную связь и оформить подписку от первых клиентов"
+  ],
+  "test_cost": "$15,000–$25,000",
+  "test_weeks": 8,
+  "_provider": "groq:openai/gpt-oss-120b"
+}

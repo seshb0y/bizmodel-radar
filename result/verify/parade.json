@@ -1,0 +1,47 @@
+{
+  "results": [
+    {
+      "claim_index": 0,
+      "status": "нет источника",
+      "evidence": "В предоставленных источниках отсутствует информация о влиянии алгоритмов социальных сетей на нестабильность сторонних маркетинговых платформ.",
+      "source_url": "",
+      "method": "суждение модели",
+      "confidence": "низкая",
+      "date": "",
+      "url_rejected": ""
+    },
+    {
+      "claim_index": 1,
+      "status": "подтверждено",
+      "evidence": "Платформы-гиганты ограничивают доступ к данным, монетизации и условиям взаимодействия, что создает риски для конкуренции и новых сервисов.",
+      "source_url": "https://www.lawgratis.com/blog-detail/creator-monetisation-platform-lock-in-risks",
+      "method": "первоисточник",
+      "confidence": "высокая",
+      "date": ""
+    },
+    {
+      "claim_index": 2,
+      "status": "подтверждено",
+      "evidence": "Отсутствие накопленных данных и доверия клиентов затрудняет создание повторяемых решений для B2B-продаж, что делает нереалистичными короткие циклы сделок.",
+      "source_url": "https://startupik.com/what-every-startup-should-know-about-data-monetization/",
+      "method": "суждение модели",
+      "confidence": "средняя",
+      "date": ""
+    }
+  ],
+  "_provider": "gemini:gemini-3.1-flash-lite",
+  "input": [
+    {
+      "claim": "Креаторы и бренды сильно зависят от алгоритмов социальных сетей, что создает нестабильность для сторонних маркетинговых платформ.",
+      "source_url": "https://compoundingpost.com/posts/creator-economy-monetization-stability-risks-2026"
+    },
+    {
+      "claim": "Риски блокировки (lock-in) и жесткие условия платформ-гигантов ограничивают возможности новых сервисов по доступу к данным и монетизации.",
+      "source_url": "https://www.lawgratis.com/blog-detail/creator-monetisation-platform-lock-in-risks"
+    },
+    {
+      "claim": "Отсутствие у нового игрока накопленной базы данных и репутации делает невозможным прохождение длинных циклов B2B-продаж за 3 месяца.",
+      "source_url": ""
+    }
+  ]
+}
