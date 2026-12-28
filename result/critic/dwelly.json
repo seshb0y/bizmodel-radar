@@ -1,0 +1,53 @@
+{
+  "claims": [
+    {
+      "claim": "Управляющие компании в недвижимости крайне медленно внедряют ИИ из-за фрагментированных операций, регуляторных рисков и культурного сопротивления.",
+      "severity": 5,
+      "source_url": "https://www.linkedin.com/pulse/ai-gap-property-management-barriers-today-risks-paul-pennacchio-8tt1e",
+      "date": "2026-04-22",
+      "method": "первоисточник",
+      "confidence": "высокая"
+    },
+    {
+      "claim": "Рынок PropTech консолидируется вокруг крупных игроков, что делает практически невозможным для новых стартапов догнать их по данным и глубине интеграции.",
+      "severity": 5,
+      "source_url": "https://www.scoutzos.com/blog/ai-native-property-management-2026",
+      "date": "2026-02-21",
+      "method": "первоисточник",
+      "confidence": "высокая"
+    },
+    {
+      "claim": "AI-native SaaS продукты удерживают клиентов в два раза хуже, чем традиционные B2B решения, что критически затрудняет получение стабильной выручки на старте.",
+      "severity": 4,
+      "source_url": "https://b2bnotes.com/blog/the-ai-churn-wave-why-ai-native-saas-is-retaining-customers-at-half-the-rate-of-traditional-b2b-and-the-upmarket-playbook-that-fixes-it",
+      "date": "2026-05-15",
+      "method": "первоисточник",
+      "confidence": "высокая"
+    },
+    {
+      "claim": "Высокие затраты на привлечение клиентов (CAC) в условиях гиперконкуренции SaaS-рынка делают невозможным быстрый выход на окупаемость без значительных маркетинговых бюджетов.",
+      "severity": 4,
+      "source_url": "https://www.gnani.ai/resources/blogs/how-agentic-ai-drives-40-customer-churn-reduction-in-saa-s",
+      "date": "",
+      "method": "суждение модели",
+      "confidence": "средняя"
+    },
+    {
+      "claim": "Неопределенность рынка из-за конкуренции между ИИ-стартапами и устоявшимися SaaS-гигантами создает барьер доверия для новых клиентов при выборе платформы.",
+      "severity": 3,
+      "source_url": "https://www.deloitte.com/us/en/insights/industry/technology/technology-media-and-telecom-predictions/2027/ai-agents-in-enterprise-software.html",
+      "date": "2026-12-03",
+      "method": "первоисточник",
+      "confidence": "средняя"
+    },
+    {
+      "claim": "Риск того, что ИИ-платформа может начать конкурировать со своими же клиентами, вызывает юридические опасения и недоверие со стороны управляющих компаний.",
+      "severity": 3,
+      "source_url": "https://news.bloomberglaw.com/legal-exchange-insights-and-commentary/ai-platforms-create-new-risks-when-they-compete-with-customers",
+      "date": "2026-11-09",
+      "method": "первоисточник",
+      "confidence": "средняя"
+    }
+  ],
+  "_provider": "gemini:gemini-3.1-flash-lite"
+}

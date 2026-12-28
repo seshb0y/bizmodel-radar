@@ -1,0 +1,54 @@
+{
+  "claims": [
+    {
+      "claim": "Высокая стоимость привлечения нового клиента в строительной индустрии (в среднем $4,200) делает невозможным быстрый выход на окупаемость при запуске с нуля.",
+      "severity": 5,
+      "source_url": "https://www.clearlyrated.ai/blog/project-level-feedback-predicts-long-term-client-churn",
+      "date": "Jul 16, 2026",
+      "method": "первоисточник",
+      "confidence": "высокая"
+    },
+    {
+      "claim": "Рынок перенасыщен устоявшимися конкурентами, такими как Procore и Autodesk, что требует огромных маркетинговых бюджетов для борьбы за долю рынка.",
+      "severity": 4,
+      "source_url": "https://www.unite.ai/best-ai-tools-for-the-construction-industry/",
+      "date": "Jul 7, 2024",
+      "method": "первоисточник",
+      "confidence": "высокая"
+    },
+    {
+      "claim": "Длительный цикл внедрения ИИ-решений в строительстве препятствует получению первой оплаты в течение первых 90 дней.",
+      "severity": 5,
+      "source_url": "",
+      "date": "",
+      "method": "суждение модели",
+      "confidence": "низкая",
+      "url_rejected": ""
+    },
+    {
+      "claim": "Необходимость создания сложных отраслевых фреймворков для управления рисками и данными замедляет процесс продаж и принятия решений клиентами.",
+      "severity": 4,
+      "source_url": "https://www.naocon.org/wp-content/uploads/Evolving-AI-Challenges-and-Risks-in-Construction.pdf",
+      "date": "",
+      "method": "первоисточник",
+      "confidence": "средняя"
+    },
+    {
+      "claim": "Наличие множества альтернатив и прямых конкурентов с уже подтвержденной репутацией вынуждает стартап конкурировать по цене, что снижает маржинальность.",
+      "severity": 3,
+      "source_url": "https://www.rfp.wiki/specialty-industries/construction-engineering/buildots/alternatives-and-competitors",
+      "date": "Dec 18, 2026",
+      "method": "первоисточник",
+      "confidence": "высокая"
+    },
+    {
+      "claim": "Сложность интеграции ИИ в существующие процессы управления проектами требует от клиентов длительного тестирования, что исключает быструю подписку.",
+      "severity": 4,
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13215357/",
+      "date": "Dec 4, 2025",
+      "method": "первоисточник",
+      "confidence": "средняя"
+    }
+  ],
+  "_provider": "gemini:gemini-3.1-flash-lite"
+}

@@ -3,7 +3,7 @@
     {
       "id": "online_legal",
       "passed": true,
-      "note": "Платформа полностью онлайн, не требует лицензий и не включает физическую доставку или производство",
+      "note": "Платформа является SaaS-решением, не требующим лицензирования или физического присутствия в процессах строительства.",
       "source_url": "",
       "method": "суждение модели",
       "confidence": "низкая",
@@ -14,7 +14,7 @@
     {
       "id": "recurring",
       "passed": true,
-      "note": "Доход формируется из подписок и регулярных донатов от тех же клиентов",
+      "note": "Модель монетизации основана на подписке, что обеспечивает регулярные платежи от клиентов.",
       "source_url": "",
       "method": "суждение модели",
       "confidence": "низкая",
@@ -25,7 +25,7 @@
     {
       "id": "no_balance",
       "passed": true,
-      "note": "Платформа лишь принимает оплату через Stripe/Paddle и не хранит средства клиентов",
+      "note": "Компания предоставляет программное обеспечение и не участвует в финансовых операциях или хранении средств клиентов.",
       "source_url": "",
       "method": "суждение модели",
       "confidence": "низкая",
@@ -36,7 +36,7 @@
     {
       "id": "no_trading",
       "passed": true,
-      "note": "Сервис не занимается трейдингом и не является госуслугой, а лишь предоставляет софт для креаторов",
+      "note": "Бизнес-модель ориентирована на управление строительными проектами, а не на финансовый трейдинг или государственные услуги.",
       "source_url": "",
       "method": "суждение модели",
       "confidence": "низкая",
@@ -47,8 +47,8 @@
     {
       "id": "big_analog",
       "passed": true,
-      "note": "Patreon – крупнейший игрок с аналогичной моделью, оценка около $4 млрд",
-      "source_url": "https://defillama.com/pre-ipo/patreon",
+      "note": "Компания Buildots имеет оценку в 1 миллиард долларов по состоянию на сентябрь 2026 года.",
+      "source_url": "https://multiples.vc/private-comps/buildots",
       "method": "первоисточник",
       "confidence": "высокая",
       "date": "",
@@ -56,14 +56,14 @@
     }
   ],
   "analog": {
-    "name": "Patreon",
-    "valuation": "≈ 4 B USD",
-    "source_url": "https://defillama.com/pre-ipo/patreon",
-    "date": "2021-04-05",
+    "name": "Buildots",
+    "valuation": "$1B",
+    "source_url": "https://multiples.vc/private-comps/buildots",
+    "date": "2026-09-01",
     "method": "первоисточник",
     "confidence": "высокая"
   },
-  "_provider": "groq:openai/gpt-oss-120b",
+  "_provider": "gemini:gemini-3.1-flash-lite",
   "passed": true,
   "failed_criterion": "",
   "failed_all": [],

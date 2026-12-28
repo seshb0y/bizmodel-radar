@@ -1,53 +1,54 @@
 {
   "claims": [
     {
-      "claim": "В США корпоративные закупки ИИ‑решений обычно занимают 4‑6 месяцев, что отодвигает первую оплату за пределы трёх месяцев",
-      "severity": 4,
-      "source_url": "https://www.marktechpost.com/2026/05/19/best-enterprise-level-agentic-ai-platforms-for-2026/",
-      "date": "May 19, 2026",
-      "method": "первоисточник",
-      "confidence": "высокая"
-    },
-    {
-      "claim": "Стоимость полностью кастомных AI‑агентов может превышать $200 000, что выходит за рамки типовых бюджетов пилотных проектов и задерживает утверждение контракта",
-      "severity": 4,
-      "source_url": "https://thecrunch.io/ai-agents-price/",
-      "date": "Jan 17, 2026",
-      "method": "первоисточник",
-      "confidence": "высокая"
-    },
-    {
-      "claim": "Требования к безопасности и соответствию (zero‑trust, мониторинг в реальном времени) требуют длительных аудитов и согласований, добавляя несколько месяцев к процессу подписания",
-      "severity": 3,
-      "source_url": "https://www.obsidiansecurity.com/blog/ai-agent-market-landscape",
-      "date": "Aug 2, 2026",
-      "method": "первоисточник",
-      "confidence": "высокая"
-    },
-    {
-      "claim": "Рекомендованный в отрасли 8‑недельный пилотный запуск, после которого следует оценка результатов и переговоры о полном контракте, уже занимает почти весь трёхмесячный срок",
-      "severity": 3,
-      "source_url": "https://www.domo.com/learn/article/enterprise-ai-agents",
+      "claim": "Корпоративный цикл продаж в США для сложных B2B решений обычно превышает 3-6 месяцев, что делает невозможным получение первой оплаты за 90 дней.",
+      "severity": 5,
+      "source_url": "",
       "date": "",
-      "method": "первоисточник",
-      "confidence": "высокая"
+      "method": "суждение модели",
+      "confidence": "низкая",
+      "url_rejected": ""
     },
     {
-      "claim": "Анализ данных о внедрении AI‑агентов показывает среднее время до первой оплаченной подписки от 5 до 7 месяцев для новых платформ",
+      "claim": "Рынок Enterprise AI агентов перенасыщен конкурентами, что требует длительного времени на проверку концепции (PoC) перед заключением контракта.",
       "severity": 4,
-      "source_url": "https://planetarylabour.com/articles/enterprise-ai-agents",
-      "date": "Dec 10, 2026",
-      "method": "первоисточник",
+      "source_url": "https://www.gartner.com/en/articles/enterprise-ai-coding-agent-market",
+      "date": "2026",
+      "method": "суждение модели",
       "confidence": "высокая"
     },
     {
-      "claim": "Покупатели часто недооценивают скрытые расходы (интеграция, плата за задачу), что приводит к повторным переговорам и задержкам в получении первой оплаты",
+      "claim": "Крупные корпорации требуют строгой интеграции с существующими системами и сложного управления данными, что невозможно реализовать с нуля за 3 месяца.",
+      "severity": 5,
+      "source_url": "https://www.analyticsinsight.net/artificial-intelligence/the-best-enterprise-agentic-ai-platforms-in-2026",
+      "date": "2026-07-30",
+      "method": "суждение модели",
+      "confidence": "высокая"
+    },
+    {
+      "claim": "Вопросы корпоративного управления (governance) и безопасности являются критическим барьером для входа новых игроков в Enterprise сегмент.",
+      "severity": 4,
+      "source_url": "https://www.dataiku.com/blog/best-enterprise-agentic-ai-platforms",
+      "date": "2026-08-26",
+      "method": "суждение модели",
+      "confidence": "высокая"
+    },
+    {
+      "claim": "Отсутствие верифицированных отзывов и репутации на рынке AI-платформ не позволяет быстро пройти процедуру закупок (procurement) в крупных компаниях.",
       "severity": 3,
-      "source_url": "https://www.ema.ai/additional-blogs/addition-blogs/ai-agents-pricing-strategies-models-guide",
-      "date": "Dec 1, 2025",
-      "method": "первоисточник",
+      "source_url": "https://www.gartner.com/reviews/market/ai-agent-development-platforms",
+      "date": "2026",
+      "method": "суждение модели",
+      "confidence": "средняя"
+    },
+    {
+      "claim": "Необходимость демонстрации измеримого ROI для корпораций требует длительного периода пилотного тестирования, который не укладывается в 3 месяца.",
+      "severity": 4,
+      "source_url": "https://databusinesscentral.com/ai-agents-enterprise-use-cases-roi-2026/",
+      "date": "2026-06-20",
+      "method": "суждение модели",
       "confidence": "высокая"
     }
   ],
-  "_provider": "groq:openai/gpt-oss-120b"
+  "_provider": "gemini:gemini-3.1-flash-lite"
 }

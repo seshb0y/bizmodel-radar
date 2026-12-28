@@ -1,0 +1,48 @@
+{
+  "results": [
+    {
+      "claim_index": 0,
+      "status": "подтверждено",
+      "evidence": "Рынок действительно насыщен крупными игроками, такими как Substack, Beehiiv и другие, что создает высокую конкуренцию для новых платформ.",
+      "source_url": "https://www.g2.com/products/substack-substack/competitors/alternatives",
+      "date": "2025-05-20",
+      "method": "первоисточник",
+      "confidence": "высокая"
+    },
+    {
+      "claim_index": 1,
+      "status": "нет источника",
+      "evidence": "Утверждение о невозможности достижения критической массы за 90 дней является оценочным суждением, не подтвержденным представленными данными.",
+      "source_url": "",
+      "method": "суждение модели",
+      "confidence": "низкая",
+      "date": "",
+      "url_rejected": ""
+    },
+    {
+      "claim_index": 2,
+      "status": "противоречие",
+      "evidence": "Рынок платформ для рассылок демонстрирует рост (CAGR 13.4% по данным Growth Market Reports), однако наблюдается эффект 'усталости от подписок' и замедление роста числа подписчиков у отдельных авторов.",
+      "conflict_value": "Рынок растет до 5.28 млрд долларов к 2033 году, что противоречит тезису о замедлении темпов роста всего рынка.",
+      "source_url": "https://growthmarketreports.com/report/newsletter-publishing-platform-market",
+      "date": "2024-01-01",
+      "method": "нужен человек",
+      "confidence": "низкая"
+    }
+  ],
+  "_provider": "gemini:gemini-3.1-flash-lite",
+  "input": [
+    {
+      "claim": "Рынок перенасыщен устоявшимися конкурентами, такими как Substack, Ghost, Beehiiv и Kit, что затрудняет привлечение первых платных авторов за короткий срок.",
+      "source_url": "https://www.g2.com/products/substack-substack/competitors/alternatives"
+    },
+    {
+      "claim": "Отсутствие сформированной базы лояльных пользователей у нового игрока делает невозможным достижение критической массы для монетизации за 90 дней.",
+      "source_url": ""
+    },
+    {
+      "claim": "Наблюдается замедление темпов роста рынка платформ для рассылок, что снижает приток новых авторов, готовых платить комиссию.",
+      "source_url": "https://www.editorandpublisher.com/stories/newsletter-platforms-face-slowing-growth-as-competition-intensifies,264706"
+    }
+  ]
+}

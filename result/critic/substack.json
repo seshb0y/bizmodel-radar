@@ -1,0 +1,63 @@
+{
+  "claims": [
+    {
+      "claim": "Рынок перенасыщен устоявшимися конкурентами, такими как Substack, Ghost, Beehiiv и Kit, что затрудняет привлечение первых платных авторов за короткий срок.",
+      "severity": 5,
+      "source_url": "https://www.g2.com/products/substack-substack/competitors/alternatives",
+      "date": "2026-09-14",
+      "method": "первоисточник",
+      "confidence": "высокая"
+    },
+    {
+      "claim": "Наблюдается замедление темпов роста рынка платформ для рассылок, что снижает приток новых авторов, готовых платить комиссию.",
+      "severity": 4,
+      "source_url": "https://www.editorandpublisher.com/stories/newsletter-platforms-face-slowing-growth-as-competition-intensifies,264706",
+      "date": "2026-11-30",
+      "method": "первоисточник",
+      "confidence": "высокая"
+    },
+    {
+      "claim": "Высокие затраты на переключение (switching costs) для авторов, уже использующих другие платформы, делают невозможным быстрый захват аудитории с нуля.",
+      "severity": 4,
+      "source_url": "https://smtpedia.com/platforms/substack/alternatives/",
+      "date": "2026-09-14",
+      "method": "первоисточник",
+      "confidence": "средняя"
+    },
+    {
+      "claim": "Для получения первой оплаты необходимо наличие у авторов дифференцированных инсайтов и нескольких потоков дохода, что требует времени на развитие, несовместимого с 3-месячным циклом.",
+      "severity": 3,
+      "source_url": "https://oraclesquare.com/directory/media/paid-newsletter",
+      "date": "2026-07-24",
+      "method": "первоисточник",
+      "confidence": "средняя"
+    },
+    {
+      "claim": "Риски антимонопольного регулирования из-за контроля платформы над данными, платежами и алгоритмами могут отпугнуть крупных авторов на этапе запуска.",
+      "severity": 3,
+      "source_url": "http://www.lawgratis.com/blog-detail/competition-concerns-in-newsletter-monetization-platforms",
+      "date": "2026-09-17",
+      "method": "первоисточник",
+      "confidence": "средняя"
+    },
+    {
+      "claim": "Отсутствие сформированной базы лояльных пользователей у нового игрока делает невозможным достижение критической массы для монетизации за 90 дней.",
+      "severity": 5,
+      "source_url": "",
+      "date": "",
+      "method": "суждение модели",
+      "confidence": "низкая",
+      "url_rejected": ""
+    },
+    {
+      "claim": "Необходимость создания сложной инфраструктуры (платежи, аналитика, рекомендации) требует длительного цикла разработки и тестирования, что исключает быстрый выход на выручку.",
+      "severity": 4,
+      "source_url": "",
+      "date": "",
+      "method": "суждение модели",
+      "confidence": "низкая",
+      "url_rejected": ""
+    }
+  ],
+  "_provider": "gemini:gemini-3.1-flash-lite"
+}

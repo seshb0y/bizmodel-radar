@@ -1,0 +1,53 @@
+{
+  "claims": [
+    {
+      "claim": "Высокая конкуренция на рынке решений для автоматизации, представленная множеством альтернатив Pulley, затрудняет быстрый захват доли рынка.",
+      "severity": 4,
+      "source_url": "https://www.saasworthy.com/product-alternative/31662/pulley-platform",
+      "date": "",
+      "method": "суждение модели",
+      "confidence": "высокая"
+    },
+    {
+      "claim": "Рост стоимости привлечения клиентов (CAC) из-за перенасыщения рынка ИИ-решений делает невозможным быстрый выход на окупаемость при запуске с нуля.",
+      "severity": 5,
+      "source_url": "https://www.entrepreneur.com/growing-a-business/ai-is-inflating-customer-acquisition-costs-heres-the-fix/503771",
+      "date": "2026-04-27",
+      "method": "первоисточник",
+      "confidence": "высокая"
+    },
+    {
+      "claim": "Риски галлюцинаций ИИ и вопросы безопасности данных требуют длительных циклов проверки и доверия, что несовместимо с 3-месячным циклом первой оплаты.",
+      "severity": 5,
+      "source_url": "https://noseberrydigitals.com/blog/risks-and-challenges-of-ai-in-real-estate",
+      "date": "2026-07-28",
+      "method": "первоисточник",
+      "confidence": "высокая"
+    },
+    {
+      "claim": "Необходимость интеграции с существующими сложными системами девелоперов создает фрагментированные процессы, затягивающие цикл продаж.",
+      "severity": 4,
+      "source_url": "https://www.gartner.com/en/documents/8293321",
+      "date": "2026-08-21",
+      "method": "первоисточник",
+      "confidence": "средняя"
+    },
+    {
+      "claim": "Угроза ИИ-ассоциированного мошенничества и дезинформации заставляет корпоративных клиентов проводить длительный аудит безопасности перед покупкой.",
+      "severity": 4,
+      "source_url": "https://www.nar.realtor/news/real-estate-news/technology/for-real-estate-pros-ai-opportunity-comes-with-risk",
+      "date": "2026-11-09",
+      "method": "первоисточник",
+      "confidence": "высокая"
+    },
+    {
+      "claim": "Нестабильность ниши, подтвержденная закрытием крупных игроков вроде Pulley, отпугивает консервативных девелоперов от новых SaaS-платформ.",
+      "severity": 5,
+      "source_url": "https://www.qapita.com/blog/pulley-alternatives",
+      "date": "2026-11-16",
+      "method": "первоисточник",
+      "confidence": "высокая"
+    }
+  ],
+  "_provider": "gemini:gemini-3.1-flash-lite"
+}

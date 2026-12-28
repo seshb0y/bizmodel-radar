@@ -1,0 +1,49 @@
+{
+  "results": [
+    {
+      "claim_index": 0,
+      "status": "нет источника",
+      "evidence": "Ни один из предоставленных источников не содержит информации о перенасыщенности рынка CRM или сложностях захвата доли рынка новым игроком.",
+      "source_url": "",
+      "method": "суждение модели",
+      "confidence": "низкая",
+      "date": "",
+      "url_rejected": ""
+    },
+    {
+      "claim_index": 1,
+      "status": "нет источника",
+      "evidence": "В приведенных источниках отсутствуют данные о смещении рынка CRM в сторону Enterprise-решений и невозможности их закрытия за квартал с нуля.",
+      "source_url": "",
+      "method": "суждение модели",
+      "confidence": "низкая",
+      "date": "",
+      "url_rejected": ""
+    },
+    {
+      "claim_index": 2,
+      "status": "нет источника",
+      "evidence": "В предоставленных текстах не упоминается ограничение на запуск SaaS-бизнеса с нуля за 3 месяца из-за высокой стоимости привлечения клиентов (CAC).",
+      "source_url": "",
+      "method": "суждение модели",
+      "confidence": "низкая",
+      "date": "",
+      "url_rejected": ""
+    }
+  ],
+  "_provider": "gemini:gemini-3.5-flash",
+  "input": [
+    {
+      "claim": "Рынок CRM перенасыщен конкурентами, что затрудняет быстрый захват доли рынка новым игроком без узнаваемого бренда.",
+      "source_url": "https://www.leadsquared.com/learn/sales/leadsquared-alternatives/"
+    },
+    {
+      "claim": "Рынок CRM смещается в сторону Enterprise-решений, требующих сложных циклов продаж, которые невозможно закрыть за квартал при старте с нуля.",
+      "source_url": "https://www.linkedin.com/pulse/saas-customer-relationship-management-crm-market-business-hfnbf"
+    },
+    {
+      "claim": "Высокая стоимость привлечения клиента (CAC) в SaaS-сегменте требует значительных инвестиций до получения первой прибыли, что несовместимо с запуском с нуля за 3 месяца.",
+      "source_url": "https://www.finmodelbuilder.com/blog/saas-metrics-guide.html"
+    }
+  ]
+}

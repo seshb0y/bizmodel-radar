@@ -1,0 +1,57 @@
+{
+  "claims": [
+    {
+      "claim": "Институциональные финансовые компании требуют длительных циклов продаж и строгих проверок безопасности, что делает невозможным получение первой оплаты за 3 месяца.",
+      "severity": 5,
+      "source_url": "",
+      "date": "",
+      "method": "суждение модели",
+      "confidence": "низкая",
+      "url_rejected": ""
+    },
+    {
+      "claim": "Рынок перенасыщен конкурентами, такими как Quantexa, DataRobot и H2O.ai, что вынуждает новичка тратить месяцы на доказательство надежности продукта.",
+      "severity": 4,
+      "source_url": "",
+      "date": "",
+      "method": "суждение модели",
+      "confidence": "низкая",
+      "url_rejected": "https://www.distillintelligence.com/competitors/obin | Dec 8, 2026"
+    },
+    {
+      "claim": "Потенциальные клиенты активно сравнивают Obin AI с десятками альтернатив, что удлиняет процесс принятия решения о покупке.",
+      "severity": 3,
+      "source_url": "https://www.g2.com/products/obin-ai/competitors/alternatives",
+      "date": "",
+      "method": "первоисточник",
+      "confidence": "высокая"
+    },
+    {
+      "claim": "Финансовые организации сталкиваются с высоким уровнем комплаенс-рисков, что требует многомесячного аудита любого нового ИИ-решения перед внедрением.",
+      "severity": 5,
+      "source_url": "",
+      "date": "",
+      "method": "суждение модели",
+      "confidence": "низкая",
+      "url_rejected": "https://www.wedigtech.com/resources/insights/10-ai-agents-financial-institutions-increase-profits | Sep 3, 2026"
+    },
+    {
+      "claim": "Отсутствие у стартапа с нуля репутации и кейсов внедрения в институциональном секторе делает невозможным прохождение закупочных процедур за 90 дней.",
+      "severity": 4,
+      "source_url": "",
+      "date": "",
+      "method": "суждение модели",
+      "confidence": "низкая",
+      "url_rejected": ""
+    },
+    {
+      "claim": "Высокая стоимость привлечения клиентов (CAC) в финансовом секторе требует значительных маркетинговых бюджетов, которых нет у стартапа на старте.",
+      "severity": 4,
+      "source_url": "https://inferensys.com/automate/predictive-churn-modeling-and-retention-intervention/ai-agentic-workflow-for-reducing-customer-acquisition-cost-cac-via-retention",
+      "date": "",
+      "method": "первоисточник",
+      "confidence": "средняя"
+    }
+  ],
+  "_provider": "gemini:gemini-3.1-flash-lite"
+}

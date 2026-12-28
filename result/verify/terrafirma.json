@@ -1,0 +1,46 @@
+{
+  "results": [
+    {
+      "claim_index": 0,
+      "status": "подтверждено",
+      "evidence": "Индустрия недвижимости отстает от других секторов из-за сопротивления изменениям и нежелания делиться данными, что замедляет внедрение инноваций.",
+      "source_url": "https://www.emerald.com/jerer/article/19/1/1/1357969/Guest-editorial-Digital-technology-and-innovation",
+      "method": "первоисточник",
+      "confidence": "высокая",
+      "date": ""
+    },
+    {
+      "claim_index": 1,
+      "status": "подтверждено",
+      "evidence": "Высокие затраты на переключение, включающие переобучение персонала, миграцию данных и риск простоев, создают барьеры для внедрения новых программных решений в недвижимости.",
+      "source_url": "https://riooapp.com/blog/property-software-switching-costs",
+      "method": "первоисточник",
+      "confidence": "высокая",
+      "date": ""
+    },
+    {
+      "claim_index": 2,
+      "status": "подтверждено",
+      "evidence": "Стартапы в сфере недвижимости сталкиваются с трудностями при доказательстве эффективности продукта из-за отсутствия истории успеха и необходимости подтверждения соответствия продукта рынку.",
+      "source_url": "https://www.landbase.com/blog/b2b-lead-generation-real-estate",
+      "method": "суждение модели",
+      "confidence": "средняя",
+      "date": ""
+    }
+  ],
+  "_provider": "gemini:gemini-3.1-flash-lite",
+  "input": [
+    {
+      "claim": "Историческая сопротивляемость индустрии недвижимости к технологическим инновациям замедляет циклы продаж и принятия решений клиентами.",
+      "source_url": "https://www.troliv.com/resources/proptech-data-driven-development"
+    },
+    {
+      "claim": "Для получения первой оплаты за 3 месяца необходимо преодолеть высокие затраты на переключение (switching costs), так как клиенты предпочитают решения, глубоко интегрированные в их текущие рабочие процессы.",
+      "source_url": "https://www.objectiveibv.com/resources/technology/customer-retention-as-a-value-driver-in-proptech-what-founders-need-to-know-before-selling/"
+    },
+    {
+      "claim": "Отсутствие у стартапа с нуля базы данных и истории успеха делает невозможным демонстрацию мгновенной эффективности, необходимой для B2B-продаж в недвижимости.",
+      "source_url": ""
+    }
+  ]
+}

@@ -1,48 +1,49 @@
 {
-  "summary": "Платформа для создания и управления AI‑агентами, предоставляемая корпоративным клиентам в США",
-  "payment": "подписка",
+  "summary": "Разработка и внедрение специализированных ИИ-агентов для автоматизации бизнес-процессов в крупных корпорациях США.",
+  "payment": "Корпоративная подписка (SaaS).",
   "revenue_format": "подписка",
-  "failure_point": "Сложность привлечения первых корпоративных клиентов, так как требуется убедить их в ценности и безопасности решения",
+  "failure_point": "Получение доверия корпоративного клиента, так как внедрение ИИ-агентов в критические бизнес-системы требует длительного процесса проверки безопасности и соответствия стандартам.",
   "scores": {
     "mvp_speed": {
       "score": 4,
-      "rationale": "Azure Golden Path позволяет собрать базовый MVP за 2–3 недели небольшим командой",
+      "rationale": "Современные платформы и инструменты позволяют собрать функциональный прототип агента за 4 недели силами небольшой команды.",
       "source_url": "https://www.microsoft.com/en-us/startups/blog/the-golden-path-how-startups-can-build-deploy-and-monetize-ai-agents-on-microsoft-azure/",
       "date": "2026-01-22",
+      "method": "суждение модели",
+      "confidence": "средняя"
+    },
+    "channel": {
+      "score": 2,
+      "rationale": "Поиск первых клиентов в корпоративном сегменте крайне сложен и редко происходит через прямой запуск, требуя глубокого нетворкинга.",
+      "source_url": "https://www.venturecurator.com/p/ai-startups-first-customers",
+      "date": "2026-11-17",
       "method": "первоисточник",
       "confidence": "высокая"
     },
-    "channel": {
-      "score": 3,
-      "rationale": "Первые клиенты можно получить через Azure Marketplace и целевой LinkedIn‑outreach, но требуется активная работа",
-      "source_url": "https://www.microsoft.com/en-us/startups/blog/the-golden-path-how-startups-can-build-deploy-and-monetize-ai-agents-on-microsoft-azure/",
-      "date": "2026-01-22",
-      "method": "первоисточник",
-      "confidence": "средняя"
-    },
     "sales_cycle": {
-      "score": 2,
-      "rationale": "Корпоративные клиенты в США обычно проводят длительные переговоры и пилотные проекты",
-      "source_url": "https://www.salesforce.com/blog/small-business/agentic-enterprise-and-small-business/",
-      "date": "2026-01-22",
-      "method": "первоисточник",
-      "confidence": "средняя"
+      "score": 1,
+      "rationale": "Работа с корпорациями подразумевает длинные циклы продаж, сложные согласования и многоуровневое принятие решений.",
+      "source_url": "",
+      "date": "",
+      "method": "суждение модели",
+      "confidence": "низкая",
+      "url_rejected": ""
     },
     "niche": {
       "score": 3,
-      "rationale": "Рынок AI‑агентов растёт, но небольшая специализация на управлении агентами для конкретных бизнес‑процессов даёт шанс занять нишу",
-      "source_url": "https://cloud.google.com/resources/content/building-ai-agents",
-      "date": "2025-10-07",
+      "rationale": "Рынок агентного ИИ быстро растет, но конкуренция со стороны крупных игроков и специализированных стартапов очень высока.",
+      "source_url": "https://www.grandviewresearch.com/industry-analysis/enterprise-agentic-ai-market-report",
+      "date": "2026-01-22",
       "method": "первоисточник",
-      "confidence": "средняя"
+      "confidence": "высокая"
     }
   },
   "test_plan": [
-    "Собрать базовый MVP за 3 недели командой из 1‑2 инженеров",
-    "Запустить бесплатный пилот с 5 целевыми компаниями через LinkedIn‑outreach и Azure Marketplace",
-    "Собрать обратную связь и оформить подписку от первых клиентов"
+    "Проведение 20 глубинных интервью с потенциальными заказчиками (IT-директорами) для выявления конкретной «боли» в автоматизации.",
+    "Создание лендинга с описанием одного узкого сценария использования агента для сбора заявок на пилот.",
+    "Подготовка технического демо-прототипа на базе Azure/OpenAI для демонстрации ценности на реальных данных клиента."
   ],
-  "test_cost": "$15,000–$25,000",
-  "test_weeks": 8,
-  "_provider": "groq:openai/gpt-oss-120b"
+  "test_cost": "5000-15000$",
+  "test_weeks": 12,
+  "_provider": "gemini:gemini-3.1-flash-lite"
 }

@@ -1,0 +1,49 @@
+{
+  "results": [
+    {
+      "claim_index": 0,
+      "status": "подтверждено",
+      "evidence": "Использование ИИ привело к неожиданному росту стоимости привлечения новых клиентов, что требует поиска новых стратегий для обхода этой проблемы.",
+      "source_url": "https://www.entrepreneur.com/growing-a-business/ai-is-inflating-customer-acquisition-costs-heres-the-fix/503771",
+      "method": "первоисточник",
+      "confidence": "высокая",
+      "date": ""
+    },
+    {
+      "claim_index": 1,
+      "status": "нет источника",
+      "evidence": "Источники подтверждают наличие рисков галлюцинаций и необходимость контроля в корпоративной среде, однако связь с невозможностью 3-месячного цикла оплаты не подтверждена.",
+      "source_url": "",
+      "method": "суждение модели",
+      "confidence": "низкая",
+      "date": "",
+      "url_rejected": ""
+    },
+    {
+      "claim_index": 2,
+      "status": "противоречие",
+      "evidence": "Компания Pulley действительно закрывается, однако источники связывают это с особенностями рынка управления реестрами акционеров (cap-table), а не с общим отпугиванием девелоперов от SaaS-платформ.",
+      "conflict_value": "Закрытие Pulley является специфическим кейсом рынка cap-table, а не доказательством системного недоверия к SaaS-платформам в девелопменте.",
+      "source_url": "",
+      "method": "нужен человек",
+      "confidence": "низкая",
+      "date": "",
+      "url_rejected": "https://www.softwareandcapital.com/articles/pulley-shutdown-carta-cap-table"
+    }
+  ],
+  "_provider": "gemini:gemini-3.1-flash-lite",
+  "input": [
+    {
+      "claim": "Рост стоимости привлечения клиентов (CAC) из-за перенасыщения рынка ИИ-решений делает невозможным быстрый выход на окупаемость при запуске с нуля.",
+      "source_url": "https://www.entrepreneur.com/growing-a-business/ai-is-inflating-customer-acquisition-costs-heres-the-fix/503771"
+    },
+    {
+      "claim": "Риски галлюцинаций ИИ и вопросы безопасности данных требуют длительных циклов проверки и доверия, что несовместимо с 3-месячным циклом первой оплаты.",
+      "source_url": "https://noseberrydigitals.com/blog/risks-and-challenges-of-ai-in-real-estate"
+    },
+    {
+      "claim": "Нестабильность ниши, подтвержденная закрытием крупных игроков вроде Pulley, отпугивает консервативных девелоперов от новых SaaS-платформ.",
+      "source_url": "https://www.qapita.com/blog/pulley-alternatives"
+    }
+  ]
+}

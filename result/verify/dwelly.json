@@ -1,0 +1,48 @@
+{
+  "results": [
+    {
+      "claim_index": 0,
+      "status": "нет источника",
+      "evidence": "В предоставленных источниках отсутствует информация о темпах внедрения ИИ в управляющих компаниях недвижимости и причинах этого процесса.",
+      "source_url": "",
+      "method": "суждение модели",
+      "confidence": "низкая",
+      "date": "",
+      "url_rejected": ""
+    },
+    {
+      "claim_index": 1,
+      "status": "нет источника",
+      "evidence": "В предоставленных источниках нет данных о консолидации рынка PropTech и невозможности стартапов конкурировать с крупными игроками по данным.",
+      "source_url": "",
+      "method": "суждение модели",
+      "confidence": "низкая",
+      "date": "",
+      "url_rejected": ""
+    },
+    {
+      "claim_index": 2,
+      "status": "подтверждено",
+      "evidence": "Данные подтверждают, что AI-native SaaS компании имеют значительно более низкие показатели удержания (NRR 48% против 82% у традиционных B2B), что соответствует утверждению о двукратной разнице.",
+      "source_url": "https://b2bnotes.com/blog/the-ai-churn-wave-why-ai-native-saas-is-retaining-customers-at-half-the-rate-of-traditional-b2b-and-the-upmarket-playbook-that-fixes-it",
+      "date": "2026-05-15",
+      "method": "первоисточник",
+      "confidence": "высокая"
+    }
+  ],
+  "_provider": "gemini:gemini-3.1-flash-lite",
+  "input": [
+    {
+      "claim": "Управляющие компании в недвижимости крайне медленно внедряют ИИ из-за фрагментированных операций, регуляторных рисков и культурного сопротивления.",
+      "source_url": "https://www.linkedin.com/pulse/ai-gap-property-management-barriers-today-risks-paul-pennacchio-8tt1e"
+    },
+    {
+      "claim": "Рынок PropTech консолидируется вокруг крупных игроков, что делает практически невозможным для новых стартапов догнать их по данным и глубине интеграции.",
+      "source_url": "https://www.scoutzos.com/blog/ai-native-property-management-2026"
+    },
+    {
+      "claim": "AI-native SaaS продукты удерживают клиентов в два раза хуже, чем традиционные B2B решения, что критически затрудняет получение стабильной выручки на старте.",
+      "source_url": "https://b2bnotes.com/blog/the-ai-churn-wave-why-ai-native-saas-is-retaining-customers-at-half-the-rate-of-traditional-b2b-and-the-upmarket-playbook-that-fixes-it"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "claims": [
+    {
+      "claim": "Корпоративный цикл продаж в сфере кибербезопасности для крупных предприятий в США значительно превышает 3 месяца, требуя длительных этапов тестирования и согласования.",
+      "severity": 5,
+      "source_url": "",
+      "date": "",
+      "method": "суждение модели",
+      "confidence": "низкая",
+      "url_rejected": ""
+    },
+    {
+      "claim": "Рынок перенасыщен признанными игроками, такими как CrowdStrike, которые уже предлагают готовые решения для агентных рабочих процессов, что затрудняет вход для новичка.",
+      "severity": 4,
+      "source_url": "https://www.crowdstrike.com/en-us/platform/charlotte-ai/agentic-security-workforce/",
+      "date": "2025-09-16",
+      "method": "первоисточник",
+      "confidence": "высокая"
+    },
+    {
+      "claim": "Потенциальные клиенты уже сравнивают существующие решения, такие как Straiker, с множеством альтернатив, что создает высокий порог входа для нового бренда без репутации.",
+      "severity": 4,
+      "source_url": "https://www.peerspot.com/products/straiker-alternatives-and-competitors",
+      "date": "2026-12-20",
+      "method": "первоисточник",
+      "confidence": "высокая"
+    },
+    {
+      "claim": "Для внедрения систем безопасности ИИ-агентов требуется прохождение сложных процедур комплаенса и оценки рисков, которые невозможно завершить за 90 дней.",
+      "severity": 5,
+      "source_url": "https://www.mckinsey.com/capabilities/risk-and-resilience/our-insights/deploying-agentic-ai-with-safety-and-security-a-playbook-for-technology-leaders",
+      "date": "2025-10-16",
+      "method": "первоисточник",
+      "confidence": "средняя"
+    },
+    {
+      "claim": "Стандартная практика закупок в enterprise-сегменте включает обязательный 30-60-90 дневный период POC (пилотного тестирования), что делает получение первой оплаты до истечения этого срока невозможным.",
+      "severity": 5,
+      "source_url": "https://underdefense.com/blog/agentic-soc-platforms/",
+      "date": "2026-10-09",
+      "method": "первоисточник",
+      "confidence": "высокая"
+    },
+    {
+      "claim": "Отсутствие у стартапа с нуля верифицированных кейсов и отзывов на платформах вроде Gartner или G2 лишает его доверия, необходимого для принятия решений корпоративными CISO.",
+      "severity": 4,
+      "source_url": "https://www.gartner.com/reviews/product/straiker-1710967177/alternatives",
+      "date": "",
+      "method": "суждение модели",
+      "confidence": "средняя"
+    }
+  ],
+  "_provider": "gemini:gemini-3.1-flash-lite"
+}

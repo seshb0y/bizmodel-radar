@@ -3,7 +3,7 @@
     {
       "claim_index": 0,
       "status": "нет источника",
-      "evidence": "В предоставленных источниках отсутствует информация о влиянии алгоритмов социальных сетей на нестабильность сторонних маркетинговых платформ.",
+      "evidence": "Указанный источник не был предоставлен в списке доступных материалов для проверки данного утверждения.",
       "source_url": "",
       "method": "суждение модели",
       "confidence": "низкая",
@@ -13,8 +13,8 @@
     {
       "claim_index": 1,
       "status": "подтверждено",
-      "evidence": "Платформы-гиганты ограничивают доступ к данным, монетизации и условиям взаимодействия, что создает риски для конкуренции и новых сервисов.",
-      "source_url": "https://www.lawgratis.com/blog-detail/creator-monetisation-platform-lock-in-risks",
+      "evidence": "Отсутствие доверия в B2B-секторе приводит к затягиванию циклов продаж, которые в технологической сфере часто занимают от шести до двенадцати месяцев.",
+      "source_url": "https://winstonfrancois.com/blog/brand-strategy-for-adtech/",
       "method": "первоисточник",
       "confidence": "высокая",
       "date": ""
@@ -22,26 +22,26 @@
     {
       "claim_index": 2,
       "status": "подтверждено",
-      "evidence": "Отсутствие накопленных данных и доверия клиентов затрудняет создание повторяемых решений для B2B-продаж, что делает нереалистичными короткие циклы сделок.",
-      "source_url": "https://startupik.com/what-every-startup-should-know-about-data-monetization/",
-      "method": "суждение модели",
-      "confidence": "средняя",
+      "evidence": "Данные за 2026 год подтверждают рост стоимости привлечения клиентов (CAC) на 222% за последние 8 лет, что создает значительные финансовые барьеры для стартапов.",
+      "source_url": "https://corpify.org/blog/customer-acquisition-cost-by-industry-2026-benchmarks",
+      "method": "первоисточник",
+      "confidence": "высокая",
       "date": ""
     }
   ],
   "_provider": "gemini:gemini-3.1-flash-lite",
   "input": [
     {
-      "claim": "Креаторы и бренды сильно зависят от алгоритмов социальных сетей, что создает нестабильность для сторонних маркетинговых платформ.",
-      "source_url": "https://compoundingpost.com/posts/creator-economy-monetization-stability-risks-2026"
+      "claim": "Высокая концентрация рынка креативной экономики затрудняет вход для новых игроков, так как доминирующие платформы уже контролируют значительную долю сделок.",
+      "source_url": "https://unctad.org/system/files/official-document/ditctsce2024d2_ch04_en.pdf"
     },
     {
-      "claim": "Риски блокировки (lock-in) и жесткие условия платформ-гигантов ограничивают возможности новых сервисов по доступу к данным и монетизации.",
-      "source_url": "https://www.lawgratis.com/blog-detail/creator-monetisation-platform-lock-in-risks"
+      "claim": "Отсутствие доверия со стороны брендов к новому игроку на рынке с высокой долей мошенничества и проблем с регулированием приведет к длинному циклу продаж, превышающему 3 месяца.",
+      "source_url": "https://thecreatoreconomy.com/post/the-state-of-the-creator-economy-2026"
     },
     {
-      "claim": "Отсутствие у нового игрока накопленной базы данных и репутации делает невозможным прохождение длинных циклов B2B-продаж за 3 месяца.",
-      "source_url": ""
+      "claim": "Стоимость привлечения клиентов (CAC) в 2026 году значительно выросла, что делает нерентабельным быстрый выход на рынок для стартапа с ограниченным бюджетом.",
+      "source_url": "https://genesysgrowth.com/blog/customer-acquisition-cost-benchmarks-for-marketing-leaders"
     }
   ]
 }

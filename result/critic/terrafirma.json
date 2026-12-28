@@ -1,0 +1,64 @@
+{
+  "claims": [
+    {
+      "claim": "Высокая рыночная неопределенность и конкуренция в секторе PropTech создают значительные барьеры для входа новых игроков без устоявшейся репутации.",
+      "severity": 4,
+      "source_url": "https://www.linkedin.com/advice/1/what-risks-rewards-investing-proptech-startups",
+      "date": "",
+      "method": "первоисточник",
+      "confidence": "высокая"
+    },
+    {
+      "claim": "Историческая сопротивляемость индустрии недвижимости к технологическим инновациям замедляет циклы продаж и принятия решений клиентами.",
+      "severity": 5,
+      "source_url": "https://www.troliv.com/resources/proptech-data-driven-development",
+      "date": "",
+      "method": "первоисточник",
+      "confidence": "высокая"
+    },
+    {
+      "claim": "Для получения первой оплаты за 3 месяца необходимо преодолеть высокие затраты на переключение (switching costs), так как клиенты предпочитают решения, глубоко интегрированные в их текущие рабочие процессы.",
+      "severity": 5,
+      "source_url": "https://www.objectiveibv.com/resources/technology/customer-retention-as-a-value-driver-in-proptech-what-founders-need-to-know-before-selling/",
+      "date": "2025-11-20",
+      "method": "первоисточник",
+      "confidence": "высокая"
+    },
+    {
+      "claim": "Замедление рынка недвижимости напрямую снижает транзакционную активность, что заставляет потенциальных клиентов сокращать расходы на новые программные инструменты.",
+      "severity": 4,
+      "source_url": "https://retentioncheck.com/churn-benchmarks/proptech",
+      "date": "2026-05-06",
+      "method": "первоисточник",
+      "confidence": "высокая"
+    },
+    {
+      "claim": "Отсутствие у стартапа с нуля базы данных и истории успеха делает невозможным демонстрацию мгновенной эффективности, необходимой для B2B-продаж в недвижимости.",
+      "severity": 5,
+      "source_url": "",
+      "date": "",
+      "method": "суждение модели",
+      "confidence": "низкая",
+      "url_rejected": ""
+    },
+    {
+      "claim": "Длительный цикл согласования сделок в корпоративном секторе недвижимости (Enterprise) обычно превышает 3-месячный период, что делает нереалистичным получение оплаты в столь короткий срок.",
+      "severity": 5,
+      "source_url": "",
+      "date": "",
+      "method": "суждение модели",
+      "confidence": "низкая",
+      "url_rejected": ""
+    },
+    {
+      "claim": "Необходимость сложной интеграции с существующими системами управления данными (Legacy systems) требует времени, превышающего квартальный цикл запуска.",
+      "severity": 4,
+      "source_url": "",
+      "date": "",
+      "method": "суждение модели",
+      "confidence": "низкая",
+      "url_rejected": ""
+    }
+  ],
+  "_provider": "gemini:gemini-3.1-flash-lite"
+}
